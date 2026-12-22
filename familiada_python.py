@@ -39,6 +39,7 @@ import math
 import os
 import random
 import re
+import sys
 import time
 import unicodedata
 from dataclasses import dataclass
@@ -2450,10 +2451,27 @@ def get_strike_row_elapsed(row: int, x_starts: List[int], elapsed_sec: float, st
 # ---------------------------------------------------------------------------
 # Dialog Open & Save File (.json) dengan Fallback Aman
 # ---------------------------------------------------------------------------
+def get_app_dir() -> str:
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(os.path.abspath(sys.executable))
+    if "__file__" in globals():
+        return os.path.dirname(os.path.abspath(__file__))
+    return os.getcwd()
+
+
+def get_bundle_dir() -> str:
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        return os.path.abspath(meipass)
+    return get_app_dir()
+
+
 DEFAULT_SAVE_FILENAME = "familiada_save.json"
 
 
 def pick_open_file_dialog(initial_path: str = "") -> Optional[str]:
+    app_dir = get_app_dir()
+    fallback_save = os.path.join(app_dir, DEFAULT_SAVE_FILENAME)
     try:
         import tkinter as tk
         from tkinter import filedialog
@@ -2464,19 +2482,20 @@ def pick_open_file_dialog(initial_path: str = "") -> Optional[str]:
             root.attributes("-topmost", True)
         except Exception:
             pass
-        init_dir = os.path.dirname(initial_path) if initial_path else os.getcwd()
+        init_dir = os.path.dirname(initial_path) if initial_path else app_dir
         path = filedialog.askopenfilename(
             title="Buka File Familiada LED (.json)",
-            initialdir=init_dir or os.getcwd(),
+            initialdir=init_dir or app_dir,
             filetypes=[("Familiada JSON", "*.json"), ("Semua File", "*.*")],
         )
         root.destroy()
         return path if path else None
     except Exception:
-        return DEFAULT_SAVE_FILENAME if os.path.exists(DEFAULT_SAVE_FILENAME) else None
+        return fallback_save if os.path.exists(fallback_save) else (DEFAULT_SAVE_FILENAME if os.path.exists(DEFAULT_SAVE_FILENAME) else None)
 
 
 def pick_save_file_dialog(initial_path: str = "") -> Optional[str]:
+    app_dir = get_app_dir()
     try:
         import tkinter as tk
         from tkinter import filedialog
@@ -2487,11 +2506,11 @@ def pick_save_file_dialog(initial_path: str = "") -> Optional[str]:
             root.attributes("-topmost", True)
         except Exception:
             pass
-        init_dir = os.path.dirname(initial_path) if initial_path else os.getcwd()
+        init_dir = os.path.dirname(initial_path) if initial_path else app_dir
         init_file = os.path.basename(initial_path) if initial_path else DEFAULT_SAVE_FILENAME
         path = filedialog.asksaveasfilename(
             title="Simpan File Familiada LED (.json)",
-            initialdir=init_dir or os.getcwd(),
+            initialdir=init_dir or app_dir,
             initialfile=init_file,
             defaultextension=".json",
             filetypes=[("Familiada JSON", "*.json"), ("Semua File", "*.*")],
@@ -2499,7 +2518,7 @@ def pick_save_file_dialog(initial_path: str = "") -> Optional[str]:
         root.destroy()
         return path if path else None
     except Exception:
-        return initial_path or DEFAULT_SAVE_FILENAME
+        return initial_path or os.path.join(app_dir, DEFAULT_SAVE_FILENAME)
 
 
 def pick_audio_file_dialog() -> Optional[str]:
@@ -2550,14 +2569,17 @@ def pick_font_file_dialog() -> Optional[str]:
 # Manajemen Font familiada.ttf & Rasterisasi Dot-Matrix
 # ---------------------------------------------------------------------------
 def find_familiada_font_path() -> Optional[str]:
-    script_dir = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
+    app_dir = get_app_dir()
+    bundle_dir = get_bundle_dir()
     candidates = [
-        os.path.join(script_dir, "familiada.ttf"),
+        os.path.join(app_dir, "familiada.ttf"),
+        os.path.join(bundle_dir, "familiada.ttf"),
         os.path.join(os.getcwd(), "familiada.ttf"),
-        os.path.join(script_dir, "assets", "familiada.ttf"),
+        os.path.join(app_dir, "assets", "familiada.ttf"),
+        os.path.join(bundle_dir, "assets", "familiada.ttf"),
         os.path.join(os.getcwd(), "assets", "familiada.ttf"),
         os.path.join(os.getcwd(), "public", "assets", "familiada.ttf"),
-        os.path.join(script_dir, "..", "public", "assets", "familiada.ttf"),
+        os.path.join(app_dir, "..", "public", "assets", "familiada.ttf"),
     ]
     for cand in candidates:
         norm = os.path.normpath(cand)
@@ -2803,8 +2825,13 @@ class SynthAudio:
         self._autoload_sfx_folder()
 
     def _autoload_sfx_folder(self) -> None:
-        script_dir = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
-        for folder in (os.path.join(script_dir, "sfx"), os.path.join(os.getcwd(), "sfx")):
+        app_dir = get_app_dir()
+        bundle_dir = get_bundle_dir()
+        for folder in (
+            os.path.join(app_dir, "sfx"),
+            os.path.join(bundle_dir, "sfx"),
+            os.path.join(os.getcwd(), "sfx"),
+        ):
             if not os.path.isdir(folder):
                 continue
             for key, _ in SFX_SLOTS:
