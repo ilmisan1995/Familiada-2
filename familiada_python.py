@@ -49,15 +49,15 @@ import pygame
 # ---------------------------------------------------------------------------
 # Konfigurasi Bawaan (Diekspor dari Familiada LED)
 # ---------------------------------------------------------------------------
-DEFAULT_LEFT_TEAM = "TIM GARUDA"
-DEFAULT_RIGHT_TEAM = "TIM RAJAWALI"
+DEFAULT_LEFT_TEAM = "A"
+DEFAULT_RIGHT_TEAM = "B"
 
 THEME_TITLE = "FAMILIADA"
 THEME_SUBTITLE = ""
-THEME_LED_HEX = "#eeee36"
+THEME_LED_HEX = "#ffff00"
 THEME_OFF_HEX = "#262621"
-THEME_BG_HEX = "#0b0c0e"
-THEME_ANIMATION = "shimmer"
+THEME_BG_HEX = "#000000"
+THEME_ANIMATION = "static"
 THEME_GLOW = False
 
 TOP_TOTAL_COLS = 35
@@ -2439,6 +2439,14 @@ def is_familiada_logo_dot_lit(mod_col: int, mod_row: int, dx: int, dy: int) -> b
     return False
 
 
+def get_strike_row_elapsed(row: int, x_starts: List[int], elapsed_sec: float, step_sec: float = 0.09) -> float:
+    if not x_starts:
+        return 0.0
+    bottom_row = x_starts[-1] + 2
+    delay = max(0, bottom_row - row) * step_sec
+    return max(0.0, elapsed_sec - delay)
+
+
 # ---------------------------------------------------------------------------
 # Dialog Open & Save File (.json) dengan Fallback Aman
 # ---------------------------------------------------------------------------
@@ -3073,6 +3081,8 @@ class FamiliadaGame:
         self.reveal_times: List[float] = []
         self.bank_awarded = False
         self.strike_flash: Optional[Tuple[str, float]] = None
+        self.left_strike_at = 0.0
+        self.right_strike_at = 0.0
 
         self.fm_set_idx = 0
         self.fm_player = 1
@@ -3148,6 +3158,8 @@ class FamiliadaGame:
         self.reveal_times = [0.0] * len(self.round_answers)
         self.left_strikes = 0
         self.right_strikes = 0
+        self.left_strike_at = 0.0
+        self.right_strike_at = 0.0
         self.bank_awarded = False
         self.strike_flash = None
         self.screen_entered_at = time.perf_counter()
@@ -3274,9 +3286,11 @@ class FamiliadaGame:
 
     def add_strike(self, side: str) -> None:
         self.audio.play_key("buzzer")
-        self.strike_flash = (side, time.perf_counter())
+        now_t = time.perf_counter()
+        self.strike_flash = (side, now_t)
         if side == "left":
             self.left_strikes = min(3, self.left_strikes + 1)
+            self.left_strike_at = now_t
             if self.left_strikes >= 3 and self.right_strikes == 0:
                 self.active_team = "right"
                 self.feedback = f"3x Salah! Kesempatan rebut poin untuk {self.right_name}."
@@ -3284,6 +3298,7 @@ class FamiliadaGame:
                 self.feedback = f"Salah! {self.left_name} ({self.left_strikes}/3)."
         else:
             self.right_strikes = min(3, self.right_strikes + 1)
+            self.right_strike_at = now_t
             if self.right_strikes >= 3 and self.left_strikes == 0:
                 self.active_team = "left"
                 self.feedback = f"3x Salah! Kesempatan rebut poin untuk {self.left_name}."
@@ -3781,6 +3796,8 @@ def main() -> None:
                             elif key == "clear_strikes":
                                 game.left_strikes = 0
                                 game.right_strikes = 0
+                                game.left_strike_at = 0.0
+                                game.right_strike_at = 0.0
                             elif key == "swap_teams":
                                 game.swap_team_names()
                             elif key.startswith("del_row_"):
@@ -3869,6 +3886,8 @@ def main() -> None:
                         elif event.key == pygame.K_c:
                             game.left_strikes = 0
                             game.right_strikes = 0
+                            game.left_strike_at = 0.0
+                            game.right_strike_at = 0.0
                     elif game.screen_mode == "FAST_MONEY" and event.key == pygame.K_t:
                         if game.fm_timer <= 0:
                             game.fm_timer = 20.0 if game.fm_player == 1 else 25.0
@@ -4071,46 +4090,48 @@ def main() -> None:
 
             lx_starts = x_rows(game.left_strikes)
             rx_starts = x_rows(game.right_strikes)
-            flash_l = game.strike_flash is not None and game.strike_flash[0] == "left" and (now - game.strike_flash[1]) < 0.78 and int((now - game.strike_flash[1]) / 0.12) % 2 == 0
-            flash_r = game.strike_flash is not None and game.strike_flash[0] == "right" and (now - game.strike_flash[1]) < 0.78 and int((now - game.strike_flash[1]) / 0.12) % 2 == 0
+            left_strike_el = max(0.0, now - max(game.left_strike_at, game.screen_entered_at))
+            right_strike_el = max(0.0, now - max(game.right_strike_at, game.screen_entered_at))
 
-            # Animasi baris 1 hingga baris 10 secara bergantian (berurutan)
+            # Animasi baris 1-10 untuk papan jawaban; strike X dari bawah ke atas (baris 10 hingga baris 2)
             for r in range(BOARD_ROWS):
                 my = board_y + r * cell_py
                 row_delay = r * 0.11
                 row_el = max(0.0, elapsed - row_delay)
-                if row_el <= 0:
-                    for c in range(BOARD_COLS):
-                        draw_char_module(screen, board_x + c * cell_px, my, mod_w, mod_h, " ", led_on, led_off, led_hot)
-                    continue
-                is_row_loading = row_el < 0.28
+                is_row_loading = 0 < row_el < 0.28
+                lx_row_el = get_strike_row_elapsed(r, lx_starts, left_strike_el, 0.09)
+                rx_row_el = get_strike_row_elapsed(r, rx_starts, right_strike_el, 0.09)
+
                 for c in range(BOARD_COLS):
                     mx = board_x + c * cell_px
-                    drew_x = False
-                    if c <= 2:
-                        for xr in lx_starts:
-                            if xr <= r < xr + 3:
-                                draw_led_module(
-                                    screen, mx, my, mod_w, mod_h,
-                                    lambda dx, dy, cc=c, rr=r - xr: is_big_x_dot_lit(cc, rr, dx, dy),
-                                    led_flash if (flash_l or is_row_loading) else led_on, led_off, led_hot
-                                )
-                                drew_x = True
-                                break
-                    if drew_x:
+                    left_xr = next((xr for xr in lx_starts if xr <= r < xr + 3), None) if c <= 2 else None
+                    if left_xr is not None:
+                        if lx_row_el <= 0:
+                            draw_char_module(screen, mx, my, mod_w, mod_h, " ", led_on, led_off, led_hot)
+                        else:
+                            draw_led_module(
+                                screen, mx, my, mod_w, mod_h,
+                                lambda dx, dy, cc=c, rr=r - left_xr: is_big_x_dot_lit(cc, rr, dx, dy),
+                                led_flash if lx_row_el < 0.22 else led_on, led_off, led_hot
+                            )
                         continue
-                    if c >= 26:
-                        for xr in rx_starts:
-                            if xr <= r < xr + 3:
-                                draw_led_module(
-                                    screen, mx, my, mod_w, mod_h,
-                                    lambda dx, dy, cc=c - 26, rr=r - xr: is_big_x_dot_lit(cc, rr, dx, dy),
-                                    led_flash if (flash_r or is_row_loading) else led_on, led_off, led_hot
-                                )
-                                drew_x = True
-                                break
-                    if drew_x:
+
+                    right_xr = next((xr for xr in rx_starts if xr <= r < xr + 3), None) if c >= 26 else None
+                    if right_xr is not None:
+                        if rx_row_el <= 0:
+                            draw_char_module(screen, mx, my, mod_w, mod_h, " ", led_on, led_off, led_hot)
+                        else:
+                            draw_led_module(
+                                screen, mx, my, mod_w, mod_h,
+                                lambda dx, dy, cc=c - 26, rr=r - right_xr: is_big_x_dot_lit(cc, rr, dx, dy),
+                                led_flash if rx_row_el < 0.22 else led_on, led_off, led_hot
+                            )
                         continue
+
+                    if row_el <= 0:
+                        draw_char_module(screen, mx, my, mod_w, mod_h, " ", led_on, led_off, led_hot)
+                        continue
+
                     draw_char_module(
                         screen, mx, my, mod_w, mod_h, chars[r][c],
                         led_flash if is_row_loading else led_on, led_off, led_hot, alphas[r][c], game.font_mgr
