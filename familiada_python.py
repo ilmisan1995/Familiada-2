@@ -55,7 +55,7 @@ DEFAULT_RIGHT_TEAM = "TIM RAJAWALI"
 THEME_TITLE = "FAMILIADA"
 THEME_SUBTITLE = ""
 THEME_LED_HEX = "#eeee36"
-THEME_OFF_HEX = "#000000"
+THEME_OFF_HEX = "#262621"
 THEME_BG_HEX = "#0b0c0e"
 THEME_ANIMATION = "shimmer"
 THEME_GLOW = False
@@ -3383,6 +3383,8 @@ class FamiliadaGame:
             raise ValueError("Format file JSON tidak valid.")
         if isinstance(data.get("theme"), dict):
             self.theme.update(data["theme"])
+            if not self.theme.get("off_hex") or str(self.theme.get("off_hex")).lower() == "#000000":
+                self.theme["off_hex"] = "#262621"
         if isinstance(data.get("left_name"), str):
             self.left_name = data["left_name"].upper()[:15]
         if isinstance(data.get("right_name"), str):
@@ -3665,7 +3667,9 @@ def main() -> None:
         game.update(dt)
 
         led_on = hex_to_rgb(game.theme.get("led_hex", "#eeee36"), (238, 238, 54))
-        led_off = hex_to_rgb(game.theme.get("off_hex", "#1e1e18"), (28, 28, 22))
+        led_off = hex_to_rgb(game.theme.get("off_hex", "#262621"), (38, 38, 33))
+        if led_off == (0, 0, 0):
+            led_off = (38, 38, 33)
         led_bg = hex_to_rgb(game.theme.get("bg_hex", "#000000"), (0, 0, 0))
         led_hot = mix_with_white(led_on, 0.42)
         led_flash = mix_with_white(led_on, 0.65)
