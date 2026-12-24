@@ -53,13 +53,68 @@ import pygame
 DEFAULT_LEFT_TEAM = "A"
 DEFAULT_RIGHT_TEAM = "B"
 
-THEME_TITLE = "FAMILIADA"
+THEME_TITLE = "FAMILY 100"
 THEME_SUBTITLE = ""
-THEME_LED_HEX = "#ffff00"
+THEME_LED_HEX = "#eeee36"
 THEME_OFF_HEX = "#262621"
-THEME_BG_HEX = "#000000"
-THEME_ANIMATION = "static"
+THEME_BG_HEX = "#0b0c0e"
+THEME_ANIMATION = "sweep"
 THEME_GLOW = False
+THEME_LANGUAGE = "su"
+
+BOARD_LANGUAGES = [
+    ("id", "Indonesia", "FAMILY 100", "JUMLAH", "SKOR", "poin"),
+    ("en-US", "Inggris Amerika", "FAMILY FEUD", "TOTAL", "SCORE", "pts"),
+    ("en-GB", "Inggris British", "FAMILY FORTUNES", "TOTAL", "SCORE", "pts"),
+    ("de", "Jerman", "FAMILIENDUELL", "SUMME", "PUNKTE", "Pkt"),
+    ("pl", "Polandia", "FAMILIADA", "SUMA", "WYNIK", "pkt"),
+    ("ban", "Bali", "FAMILY 100", "SAMIANÉ", "NILAI", "nilai"),
+    ("btk", "Batak", "FAMILY 100", "LONSAM", "NILAI", "poin"),
+    ("jv", "Jawa", "FAMILY 100", "TOTALNE", "BIJI", "biji"),
+    ("su", "Sunda", "FAMILY 100", "JUMLAHNA", "PEUNTEUN", "peunteun"),
+    ("min", "Padang", "FAMILY 100", "JUMLAHNYO", "NILAI", "poin"),
+]
+
+
+def normalize_language(lang: str) -> str:
+    if lang == "en":
+        return "en-US"
+    for code, _label, _title, _word, _score_w, _pts_w in BOARD_LANGUAGES:
+        if code == lang:
+            return code
+    return "id"
+
+
+def get_total_label(lang: str) -> str:
+    norm = normalize_language(lang)
+    for code, _label, _title, word, _score_w, _pts_w in BOARD_LANGUAGES:
+        if code == norm:
+            return word
+    return "JUMLAH"
+
+
+def get_default_title(lang: str) -> str:
+    norm = normalize_language(lang)
+    for code, _label, title, _word, _score_w, _pts_w in BOARD_LANGUAGES:
+        if code == norm:
+            return title
+    return "FAMILY 100"
+
+
+def get_score_label(lang: str) -> str:
+    norm = normalize_language(lang)
+    for code, _label, _title, _word, score_w, _pts_w in BOARD_LANGUAGES:
+        if code == norm:
+            return score_w
+    return "SKOR"
+
+
+def get_points_label(lang: str) -> str:
+    norm = normalize_language(lang)
+    for code, _label, _title, _word, _score_w, pts_w in BOARD_LANGUAGES:
+        if code == norm:
+            return pts_w
+    return "poin"
 
 TOP_TOTAL_COLS = 35
 BOARD_COLS = 29
@@ -75,9 +130,9 @@ FONT_5X7: Dict[str, List[str]] = {
   "0": [
     ".###.",
     "#...#",
-    "#...#",
-    "#...#",
-    "#...#",
+    "#..##",
+    "#.#.#",
+    "##..#",
     "#...#",
     ".###."
   ],
@@ -486,6 +541,60 @@ FONT_5X7: Dict[str, List[str]] = {
     "...#.",
     "..#.."
   ],
+  "Ä": [
+    ".#.#.",
+    ".....",
+    ".###.",
+    "#...#",
+    "#####",
+    "#...#",
+    "#...#"
+  ],
+  "Ö": [
+    ".#.#.",
+    ".....",
+    ".###.",
+    "#...#",
+    "#...#",
+    "#...#",
+    ".###."
+  ],
+  "Ü": [
+    ".#.#.",
+    ".....",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#...#",
+    ".###."
+  ],
+  "É": [
+    "...#.",
+    "..#..",
+    "#####",
+    "#....",
+    "####.",
+    "#....",
+    "#####"
+  ],
+  "È": [
+    ".#...",
+    "..#..",
+    "#####",
+    "#....",
+    "####.",
+    "#....",
+    "#####"
+  ],
+  "Ê": [
+    "..#..",
+    ".#.#.",
+    "#####",
+    "#....",
+    "####.",
+    "#....",
+    "#####"
+  ],
   "-": [
     ".....",
     ".....",
@@ -661,124 +770,323 @@ FONT_5X7: Dict[str, List[str]] = {
 
 QUESTIONS_DATA = [
   {
-    "id": "q1",
-    "category": "Kehidupan Sehari-hari",
-    "question": "Sebutkan hal yang biasa dilakukan orang saat bangun tidur di pagi hari!",
+    "id": "su_q1",
+    "category": "Isuk-isuk",
+    "question": "Sebutkeun naon nu sok dipigawé jalma pas hudang saré isuk-isuk!",
     "answers": [
       {
-        "text": "CEK HP",
+        "text": "NINGALI HP",
         "points": 28,
         "aliases": [
           "hp",
-          "handphone",
-          "ponsel",
-          "notifikasi",
+          "cek hp",
           "wa",
-          "whatsapp",
-          "scroll"
+          "ponsel"
         ]
       },
       {
-        "text": "MINUM AIR",
-        "points": 19,
+        "text": "NGINUM CAI",
+        "points": 20,
         "aliases": [
+          "nginum",
           "minum",
-          "air putih",
+          "cai",
           "kopi",
           "teh"
         ]
       },
       {
-        "text": "KE KAMAR MANDI",
-        "points": 15,
+        "text": "KA KAMAR MANDI",
+        "points": 16,
         "aliases": [
           "mandi",
           "wc",
-          "toilet",
-          "pipis",
-          "buang air",
-          "cuci muka",
-          "sikat gigi"
+          "sibeungeut",
+          "toilet"
         ]
       },
       {
-        "text": "BERDOA",
+        "text": "NGADOA",
         "points": 11,
         "aliases": [
           "doa",
-          "ibadah",
           "sholat",
-          "solat",
-          "syukur"
+          "berdoa"
         ]
       },
       {
-        "text": "MEREGANGKAN",
-        "points": 9,
+        "text": "NGULIAT",
+        "points": 8,
         "aliases": [
-          "menguap",
-          "ngulet",
           "olahraga",
-          "stretching",
-          "senam"
+          "ngulet",
+          "ngahuleng"
         ]
       },
       {
-        "text": "RAPIN KASUR",
+        "text": "MERESAN KASUR",
         "points": 7,
         "aliases": [
           "kasur",
-          "tempat tidur",
-          "selimut",
           "bantal",
-          "beres"
+          "simbut"
         ]
       },
       {
-        "text": "MATIKAN ALARM",
-        "points": 6,
+        "text": "MAREUMAN ALARM",
+        "points": 5,
         "aliases": [
           "alarm",
-          "snooze",
-          "jam weker"
+          "weker"
         ]
       },
       {
-        "text": "LIHAT JAM",
+        "text": "NINGALI JAM",
         "points": 5,
         "aliases": [
           "jam",
-          "cek waktu",
-          "cek jam"
+          "waktu"
         ]
       }
     ]
   },
   {
-    "id": "q2",
-    "category": "Kuliner Nusantara",
-    "question": "Makanan apa yang paling sering dimakan saat tanggal tua atau akhir bulan?",
+    "id": "su_q2",
+    "category": "Kadaharan Sunda",
+    "question": "Kadaharan has Sunda naon anu pangdipikaresepna?",
     "answers": [
       {
-        "text": "MIE INSTAN",
-        "points": 32,
+        "text": "SEBLAK",
+        "points": 26,
         "aliases": [
-          "indomie",
-          "mie",
-          "mi instan",
-          "mie goreng",
-          "mie kuah",
-          "sarimi"
+          "seblak bandung"
         ]
       },
       {
-        "text": "TELUR CEPLOK",
-        "points": 18,
+        "text": "BATAGOR",
+        "points": 20,
         "aliases": [
+          "siomay",
+          "baso tahu"
+        ]
+      },
+      {
+        "text": "NASI LIWET",
+        "points": 16,
+        "aliases": [
+          "sangu liwet",
+          "liwet"
+        ]
+      },
+      {
+        "text": "KAREDOK",
+        "points": 12,
+        "aliases": [
+          "lotek",
+          "lalab"
+        ]
+      },
+      {
+        "text": "SURABI",
+        "points": 9,
+        "aliases": [
+          "serabi",
+          "peuyeum"
+        ]
+      },
+      {
+        "text": "SOTO BANDUNG",
+        "points": 7,
+        "aliases": [
+          "soto"
+        ]
+      },
+      {
+        "text": "CIRENG",
+        "points": 6,
+        "aliases": [
+          "cimol",
+          "cilok",
+          "bala bala"
+        ]
+      },
+      {
+        "text": "MIE KOCOK",
+        "points": 4,
+        "aliases": [
+          "empal gentong",
+          "tahu gejrot"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "su_q3",
+    "category": "Gawé & Jalan",
+    "question": "Alesan naon anu pangseringna dipaké lamun telat ka kantor atanapi sakola?",
+    "answers": [
+      {
+        "text": "MACET",
+        "points": 32,
+        "aliases": [
+          "jalan macet",
+          "lalu lintas"
+        ]
+      },
+      {
+        "text": "KABEURANGAN",
+        "points": 22,
+        "aliases": [
+          "kesiangan",
+          "telat hudang",
+          "kerek"
+        ]
+      },
+      {
+        "text": "BAN BOCOR",
+        "points": 14,
+        "aliases": [
+          "bocor",
+          "mogok",
+          "motor ruksak"
+        ]
+      },
+      {
+        "text": "HUJAN GEDE",
+        "points": 10,
+        "aliases": [
+          "hujan",
+          "banjir"
+        ]
+      },
+      {
+        "text": "GEURING",
+        "points": 8,
+        "aliases": [
+          "sakit",
+          "rieut",
+          "muriang"
+        ]
+      },
+      {
+        "text": "POHO KONCI",
+        "points": 6,
+        "aliases": [
+          "konci",
+          "kunci",
+          "dompet"
+        ]
+      },
+      {
+        "text": "AYA KAPERLUAN",
+        "points": 4,
+        "aliases": [
+          "kulawarga",
+          "keluarga",
+          "kondangan"
+        ]
+      },
+      {
+        "text": "ANTRI BENSIN",
+        "points": 4,
+        "aliases": [
+          "bensin",
+          "bbm"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "su_q4",
+    "category": "Di Imah",
+    "question": "Barang naon anu pangseringna leungit di jero imah?",
+    "answers": [
+      {
+        "text": "REMOTE TV",
+        "points": 28,
+        "aliases": [
+          "remote",
+          "remot"
+        ]
+      },
+      {
+        "text": "KONCI IMAH",
+        "points": 22,
+        "aliases": [
+          "kunci",
+          "konci",
+          "konci motor"
+        ]
+      },
+      {
+        "text": "CHARGER HP",
+        "points": 14,
+        "aliases": [
+          "charger",
+          "casan",
+          "kabel"
+        ]
+      },
+      {
+        "text": "KAOS KAKI",
+        "points": 11,
+        "aliases": [
+          "kaus kaki"
+        ]
+      },
+      {
+        "text": "PULPEN",
+        "points": 9,
+        "aliases": [
+          "pena",
+          "patlot"
+        ]
+      },
+      {
+        "text": "KACAMATA",
+        "points": 7,
+        "aliases": [
+          "tasma"
+        ]
+      },
+      {
+        "text": "GUNTING",
+        "points": 5,
+        "aliases": [
+          "peso"
+        ]
+      },
+      {
+        "text": "SISIR",
+        "points": 4,
+        "aliases": [
+          "pameteng",
+          "korek",
+          "sendok"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "su_q5",
+    "category": "Tanggal Kolot",
+    "question": "Kadaharan naon anu sok didahar pas tanggal kolot?",
+    "answers": [
+      {
+        "text": "MIE INSTAN",
+        "points": 34,
+        "aliases": [
+          "mie",
+          "indomie",
+          "mi instan"
+        ]
+      },
+      {
+        "text": "ENDOG CEPLOK",
+        "points": 20,
+        "aliases": [
+          "endog",
           "telur",
-          "telor",
-          "telur dadar",
-          "telor ceplok",
           "dadar"
         ]
       },
@@ -787,1097 +1095,124 @@ QUESTIONS_DATA = [
         "points": 14,
         "aliases": [
           "tempe",
-          "tahu",
-          "tahu tempe",
-          "oreng tempe"
+          "tahu"
         ]
       },
       {
-        "text": "NASI KECAP",
+        "text": "SANGU KECAP",
         "points": 10,
         "aliases": [
-          "nasi",
-          "kecap",
-          "nasi garam",
-          "kerupuk"
-        ]
-      },
-      {
-        "text": "SARDEN",
-        "points": 8,
-        "aliases": [
-          "ikan kaleng",
-          "kornet",
-          "abon"
+          "nasi kecap",
+          "sangu",
+          "uyah"
         ]
       },
       {
         "text": "WARTEG",
-        "points": 7,
+        "points": 8,
         "aliases": [
-          "nasi bungkus",
-          "nasi kucing",
-          "angkringan"
+          "nasi bungkus"
+        ]
+      },
+      {
+        "text": "SARDEN",
+        "points": 6,
+        "aliases": [
+          "lauk kaleng"
         ]
       },
       {
         "text": "ROTI TAWAR",
-        "points": 6,
+        "points": 4,
         "aliases": [
-          "roti",
-          "biskuit",
-          "sereal"
+          "roti"
         ]
       },
       {
         "text": "GORENGAN",
-        "points": 5,
-        "aliases": [
-          "bakwan",
-          "pisang goreng",
-          "mendoan",
-          "cireng"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q3",
-    "category": "Kantor & Kampus",
-    "question": "Alasan paling klasik orang terlambat datang ke sekolah atau kantor?",
-    "answers": [
-      {
-        "text": "MACET",
-        "points": 30,
-        "aliases": [
-          "jalan macet",
-          "lalu lintas",
-          "kendaraan"
-        ]
-      },
-      {
-        "text": "BANGUN KESIANGAN",
-        "points": 22,
-        "aliases": [
-          "kesiangan",
-          "telat bangun",
-          "alarm",
-          "ketiduran"
-        ]
-      },
-      {
-        "text": "BAN BOCOR",
-        "points": 12,
-        "aliases": [
-          "bocor",
-          "ban kempes",
-          "motor rusak",
-          "mogok",
-          "kendaraan rusak"
-        ]
-      },
-      {
-        "text": "HUJAN DERAS",
-        "points": 10,
-        "aliases": [
-          "hujan",
-          "banjir",
-          "cuaca"
-        ]
-      },
-      {
-        "text": "SAKIT",
-        "points": 8,
-        "aliases": [
-          "kurang enak badan",
-          "pusing",
-          "demam",
-          "masuk angin"
-        ]
-      },
-      {
-        "text": "ANTRE TRANSPORT",
-        "points": 7,
-        "aliases": [
-          "ojol",
-          "angkot",
-          "kereta",
-          "bus",
-          "transjakarta"
-        ]
-      },
-      {
-        "text": "LUPA KUNCI",
-        "points": 6,
-        "aliases": [
-          "kunci",
-          "dompet",
-          "hp ketinggalan",
-          "balik lagi"
-        ]
-      },
-      {
-        "text": "URUSAN KELUARGA",
-        "points": 5,
-        "aliases": [
-          "antar anak",
-          "keluarga",
-          "orang tua",
-          "mendadak"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q4",
-    "category": "Rumah Tangga",
-    "question": "Benda apa yang paling sering hilang entah ke mana di dalam rumah?",
-    "answers": [
-      {
-        "text": "REMOTE TV",
-        "points": 26,
-        "aliases": [
-          "remote",
-          "remot",
-          "remot tv"
-        ]
-      },
-      {
-        "text": "KUNCI",
-        "points": 20,
-        "aliases": [
-          "kunci rumah",
-          "kunci motor",
-          "kunci mobil"
-        ]
-      },
-      {
-        "text": "KAOS KAKI",
-        "points": 14,
-        "aliases": [
-          "kaus kaki",
-          "sebelah kaos kaki"
-        ]
-      },
-      {
-        "text": "CHARGER HP",
-        "points": 12,
-        "aliases": [
-          "charger",
-          "casan",
-          "kabel",
-          "kabel data",
-          "pengecas"
-        ]
-      },
-      {
-        "text": "PULPEN",
-        "points": 9,
-        "aliases": [
-          "pena",
-          "bolpoin",
-          "spidol",
-          "pensil"
-        ]
-      },
-      {
-        "text": "GUNTING",
-        "points": 8,
-        "aliases": [
-          "sisir",
-          "korek",
-          "gunting kuku"
-        ]
-      },
-      {
-        "text": "KACAMATA",
-        "points": 6,
-        "aliases": [
-          "kacamata baca",
-          "lensa"
-        ]
-      },
-      {
-        "text": "TUPPERWARE",
-        "points": 5,
-        "aliases": [
-          "wadah",
-          "kotak makan",
-          "tutup botol",
-          "sendok"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q5",
-    "category": "Hiburan & Wisata",
-    "question": "Apa yang paling dicari orang Indonesia saat berkunjung ke mal?",
-    "answers": [
-      {
-        "text": "MAKAN",
-        "points": 28,
-        "aliases": [
-          "kuliner",
-          "makanan",
-          "restoran",
-          "food court",
-          "jajan",
-          "ngopi"
-        ]
-      },
-      {
-        "text": "BELANJA",
-        "points": 21,
-        "aliases": [
-          "baju",
-          "sepatu",
-          "shopping",
-          "diskon",
-          "promo"
-        ]
-      },
-      {
-        "text": "NONTON BIOSKOP",
-        "points": 15,
-        "aliases": [
-          "bioskop",
-          "film",
-          "nonton",
-          "xxi",
-          "cinema"
-        ]
-      },
-      {
-        "text": "NGADEM AC",
-        "points": 10,
-        "aliases": [
-          "adem",
-          "ac",
-          "dingin",
-          "nongkrong",
-          "jalan jalan"
-        ]
-      },
-      {
-        "text": "MAIN GAME",
-        "points": 8,
-        "aliases": [
-          "timezone",
-          "arcade",
-          "anak",
-          "mainan"
-        ]
-      },
-      {
-        "text": "TOILET BERSIH",
-        "points": 7,
-        "aliases": [
-          "toilet",
-          "wc",
-          "kamar mandi"
-        ]
-      },
-      {
-        "text": "MINUM KOPI",
-        "points": 6,
-        "aliases": [
-          "kopi",
-          "kafe",
-          "boba",
-          "es krim",
-          "starbucks"
-        ]
-      },
-      {
-        "text": "FOTO ESTETIK",
-        "points": 5,
-        "aliases": [
-          "foto",
-          "selfie",
-          "konten",
-          "cuci mata"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q6",
-    "category": "Kebiasaan Unik",
-    "question": "Hal apa yang bikin seseorang langsung panik saat keluar rumah?",
-    "answers": [
-      {
-        "text": "HP TINGGAL",
-        "points": 30,
-        "aliases": [
-          "hp",
-          "handphone",
-          "ponsel",
-          "lupa hp"
-        ]
-      },
-      {
-        "text": "DOMPET TINGGAL",
-        "points": 22,
-        "aliases": [
-          "dompet",
-          "uang",
-          "ktp",
-          "atm"
-        ]
-      },
-      {
-        "text": "KOMPOR NYALA",
-        "points": 12,
-        "aliases": [
-          "kompor",
-          "gas",
-          "listrik",
-          "setrika"
-        ]
-      },
-      {
-        "text": "KUNCI TINGGAL",
-        "points": 10,
-        "aliases": [
-          "kunci",
-          "pintu belum dikunci",
-          "pintu terbuka"
-        ]
-      },
-      {
-        "text": "STNK SIM",
-        "points": 8,
-        "aliases": [
-          "stnk",
-          "sim",
-          "tilang",
-          "helm"
-        ]
-      },
-      {
-        "text": "PAYUNG",
-        "points": 7,
-        "aliases": [
-          "jas hujan",
-          "hujan"
-        ]
-      },
-      {
-        "text": "BENSIN HABIS",
-        "points": 6,
-        "aliases": [
-          "bensin",
-          "bbm",
-          "aki",
-          "mogok"
-        ]
-      },
-      {
-        "text": "JEMURAN HUJAN",
-        "points": 5,
-        "aliases": [
-          "jemuran",
-          "baju jemuran",
-          "pakaian"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q7",
-    "category": "Kuliner Malam",
-    "question": "Makanan kaki lima apa yang paling enak dimakan malam hari?",
-    "answers": [
-      {
-        "text": "NASI GORENG",
-        "points": 26,
-        "aliases": [
-          "nasgor"
-        ]
-      },
-      {
-        "text": "MARTABAK",
-        "points": 19,
-        "aliases": [
-          "terang bulan",
-          "martabak manis",
-          "martabak telur"
-        ]
-      },
-      {
-        "text": "SATE AYAM",
-        "points": 15,
-        "aliases": [
-          "sate",
-          "sate madura",
-          "sate kambing"
-        ]
-      },
-      {
-        "text": "MIE TEK-TEK",
-        "points": 11,
-        "aliases": [
-          "mie jawa",
-          "mie godog",
-          "mie goreng tek tek",
-          "bakmi"
-        ]
-      },
-      {
-        "text": "BAKSO",
-        "points": 9,
-        "aliases": [
-          "mie ayam",
-          "cuanki",
-          "soto"
-        ]
-      },
-      {
-        "text": "ROTI BAKAR",
-        "points": 8,
-        "aliases": [
-          "jagung bakar",
-          "pisang bakar",
-          "seblak"
-        ]
-      },
-      {
-        "text": "PECEL LELE",
-        "points": 7,
-        "aliases": [
-          "ayam goreng",
-          "lamongan",
-          "lalapan"
-        ]
-      },
-      {
-        "text": "BUBUR KACANG",
-        "points": 5,
-        "aliases": [
-          "ketan susu",
-          "angringan",
-          "wedang ronde",
-          "nasi uduk"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q8",
-    "category": "Teknologi",
-    "question": "Aplikasi apa yang pertama kali dibuka saat koneksi internet baru nyala?",
-    "answers": [
-      {
-        "text": "WHATSAPP",
-        "points": 30,
-        "aliases": [
-          "wa",
-          "chat",
-          "pesan"
-        ]
-      },
-      {
-        "text": "INSTAGRAM",
-        "points": 19,
-        "aliases": [
-          "ig",
-          "insta"
-        ]
-      },
-      {
-        "text": "TIKTOK",
-        "points": 15,
-        "aliases": [
-          "tt",
-          "video pendek"
-        ]
-      },
-      {
-        "text": "YOUTUBE",
-        "points": 10,
-        "aliases": [
-          "yt",
-          "video"
-        ]
-      },
-      {
-        "text": "GAME ONLINE",
-        "points": 8,
-        "aliases": [
-          "game",
-          "ml",
-          "mobile legends",
-          "ff",
-          "pubg"
-        ]
-      },
-      {
-        "text": "MARKETPLACE",
-        "points": 7,
-        "aliases": [
-          "shopee",
-          "tokopedia",
-          "belanja online",
-          "olshop"
-        ]
-      },
-      {
-        "text": "X TWITTER",
-        "points": 6,
-        "aliases": [
-          "twitter",
-          "x",
-          "threads"
-        ]
-      },
-      {
-        "text": "EMAIL KERJA",
-        "points": 5,
-        "aliases": [
-          "email",
-          "gmail",
-          "slack",
-          "telegram"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q9",
-    "category": "Gaya Hidup",
-    "question": "Hadiah apa yang paling sering diberikan saat teman ulang tahun?",
-    "answers": [
-      {
-        "text": "KUE ULTAH",
-        "points": 24,
-        "aliases": [
-          "kue",
-          "roti",
-          "cake",
-          "brownies"
-        ]
-      },
-      {
-        "text": "BAJU KAOS",
-        "points": 18,
-        "aliases": [
-          "baju",
-          "kaos",
-          "kemeja",
-          "jaket",
-          "hoodie"
-        ]
-      },
-      {
-        "text": "PARFUM",
-        "points": 15,
-        "aliases": [
-          "minyak wangi",
-          "cologne"
-        ]
-      },
-      {
-        "text": "JAM TANGAN",
-        "points": 12,
-        "aliases": [
-          "jam",
-          "smartwatch"
-        ]
-      },
-      {
-        "text": "SEPATU TAS",
-        "points": 10,
-        "aliases": [
-          "sepatu",
-          "tas",
-          "dompet",
-          "sandal"
-        ]
-      },
-      {
-        "text": "VOUCHER UANG",
-        "points": 9,
-        "aliases": [
-          "uang",
-          "transfer",
-          "amplop",
-          "saldo",
-          "voucher"
-        ]
-      },
-      {
-        "text": "BUNGA COKLAT",
-        "points": 7,
-        "aliases": [
-          "bunga",
-          "coklat",
-          "cokelat",
-          "buket"
-        ]
-      },
-      {
-        "text": "MUG TUMBLER",
-        "points": 5,
-        "aliases": [
-          "gelas",
-          "tumbler",
-          "botol minum",
-          "skincare"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q10",
-    "category": "Olahraga & Sehat",
-    "question": "Alasan orang gagal konsisten diet padahal sudah niat dari Senin?",
-    "answers": [
-      {
-        "text": "GODAAN MAKAN",
-        "points": 28,
-        "aliases": [
-          "makanan enak",
-          "lapar",
-          "laper",
-          "gorengan",
-          "ngemil",
-          "godaan"
-        ]
-      },
-      {
-        "text": "DIAJAK TEMAN",
-        "points": 20,
-        "aliases": [
-          "teman",
-          "nongkrong",
-          "traktiran",
-          "makan bareng",
-          "bukber"
-        ]
-      },
-      {
-        "text": "MALAS",
-        "points": 14,
-        "aliases": [
-          "mager",
-          "malas olahraga",
-          "capek"
-        ]
-      },
-      {
-        "text": "STRES KERJA",
-        "points": 10,
-        "aliases": [
-          "stres",
-          "banyak pikiran",
-          "bosen",
-          "galau"
-        ]
-      },
-      {
-        "text": "MAHAL",
-        "points": 9,
-        "aliases": [
-          "biaya",
-          "makanan sehat mahal",
-          "hemat"
-        ]
-      },
-      {
-        "text": "LUPA NIAT",
-        "points": 7,
-        "aliases": [
-          "lupa",
-          "tidak sabar",
-          "besok aja"
-        ]
-      },
-      {
-        "text": "DISKON PROMO",
-        "points": 7,
-        "aliases": [
-          "promo",
-          "diskon",
-          "gofood",
-          "grabfood",
-          "shopeefood"
-        ]
-      },
-      {
-        "text": "CHEAT DAY",
-        "points": 5,
-        "aliases": [
-          "libur",
-          "akhir pekan",
-          "weekend",
-          "keluarga"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q11",
-    "category": "Wisata Indonesia",
-    "question": "Oleh-oleh khas daerah yang paling sering dibawa pulang saat liburan?",
-    "answers": [
-      {
-        "text": "KUE KHAS",
-        "points": 25,
-        "aliases": [
-          "bakpia",
-          "bika ambon",
-          "bolu",
-          "lapis",
-          "pempek",
-          "makanan"
-        ]
-      },
-      {
-        "text": "KAOS DAERAH",
-        "points": 20,
-        "aliases": [
-          "baju",
-          "kaos",
-          "batik",
-          "jogger",
-          "dagadu"
-        ]
-      },
-      {
-        "text": "GANTUNGAN",
-        "points": 15,
-        "aliases": [
-          "gantungan kunci",
-          "magnet",
-          "suvenir",
-          "souvenir"
-        ]
-      },
-      {
-        "text": "KERIPIK",
-        "points": 11,
-        "aliases": [
-          "kripik",
-          "snack",
-          "jajanan",
-          "dodol",
-          "pia"
-        ]
-      },
-      {
-        "text": "KOPI LOKAL",
-        "points": 9,
-        "aliases": [
-          "kopi",
-          "teh",
-          "minuman"
-        ]
-      },
-      {
-        "text": "BUAH TANGAN",
-        "points": 8,
-        "aliases": [
-          "buah",
-          "apel",
-          "salak",
-          "durian",
-          "mangga"
-        ]
-      },
-      {
-        "text": "SAMBAL KHAS",
-        "points": 7,
-        "aliases": [
-          "sambal",
-          "abon",
-          "bumbu",
-          "petis",
-          "terasi"
-        ]
-      },
-      {
-        "text": "KAIN TENUN",
-        "points": 5,
-        "aliases": [
-          "kain",
-          "songket",
-          "selendang",
-          "tas rotan",
-          "ukiran"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q12",
-    "category": "Kondangan",
-    "question": "Hal yang paling dicari tamu saat datang ke acara pernikahan?",
-    "answers": [
-      {
-        "text": "MAKANAN",
-        "points": 36,
-        "aliases": [
-          "makan",
-          "prasmanan",
-          "kambing guling",
-          "zuppa soup",
-          "bakso",
-          "es krim"
-        ]
-      },
-      {
-        "text": "FOTO BARENG",
-        "points": 17,
-        "aliases": [
-          "foto",
-          "photobooth",
-          "selfie",
-          "ngobrol"
-        ]
-      },
-      {
-        "text": "SOUVENIR",
-        "points": 12,
-        "aliases": [
-          "suvenir",
-          "hadiah",
-          "bingkisan"
-        ]
-      },
-      {
-        "text": "KETEMU TEMAN",
-        "points": 10,
-        "aliases": [
-          "teman",
-          "reuni",
-          "silaturahmi",
-          "sodara"
-        ]
-      },
-      {
-        "text": "PENGANTIN",
-        "points": 8,
-        "aliases": [
-          "salaman",
-          "ucapan selamat",
-          "pelaminan"
-        ]
-      },
-      {
-        "text": "JODOH",
-        "points": 7,
-        "aliases": [
-          "gebetan",
-          "pacar",
-          "kenalan"
-        ]
-      },
-      {
-        "text": "ES KRIM",
-        "points": 6,
-        "aliases": [
-          "dessert",
-          "pudding",
-          "buah",
-          "minuman"
-        ]
-      },
-      {
-        "text": "HIBURAN MUSIK",
         "points": 4,
         "aliases": [
-          "musik",
-          "band",
-          "lagu",
-          "nyanyi",
-          "dangdut",
-          "ac dingin"
+          "bala bala",
+          "gehu",
+          "comro"
         ]
       }
     ]
   },
   {
-    "id": "q13",
-    "category": "Klasik Studio",
-    "question": "Sebutkan alasan utama orang suka begadang sampai tengah malam!",
+    "id": "su_q6",
+    "category": "Gajian",
+    "question": "Naon anu langsung dibeuli pas duit gaji kakara asup?",
     "answers": [
       {
-        "text": "MAIN HP",
-        "points": 25,
-        "aliases": [
-          "scroll",
-          "sosmed",
-          "tiktok",
-          "instagram",
-          "hp"
-        ]
-      },
-      {
-        "text": "MAIN GAME",
-        "points": 19,
-        "aliases": [
-          "game",
-          "mabar",
-          "push rank",
-          "ps"
-        ]
-      },
-      {
-        "text": "KERJA LEMBUR",
-        "points": 15,
-        "aliases": [
-          "kerja",
-          "tugas",
-          "deadline",
-          "skripsi",
-          "belajar"
-        ]
-      },
-      {
-        "text": "NONTON FILM",
-        "points": 12,
-        "aliases": [
-          "film",
-          "drakor",
-          "netflix",
-          "bola",
-          "series",
-          "youtube"
-        ]
-      },
-      {
-        "text": "INSOMNIA",
-        "points": 10,
-        "aliases": [
-          "susah tidur",
-          "overthinking",
-          "mikir",
-          "minum kopi"
-        ]
-      },
-      {
-        "text": "NONGKRONG",
-        "points": 8,
-        "aliases": [
-          "ngopi",
-          "ngobrol",
-          "teman",
-          "makan"
-        ]
-      },
-      {
-        "text": "SUASANA SEPI",
-        "points": 6,
-        "aliases": [
-          "tenang",
-          "nyaman",
-          "me time",
-          "sunyi"
-        ]
-      },
-      {
-        "text": "TIDUR SIANG",
-        "points": 5,
-        "aliases": [
-          "kebanyakan tidur siang",
-          "kopi",
-          "energi"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "q14",
-    "category": "Belanja & Uang",
-    "question": "Apa yang langsung dibeli begitu gajian baru masuk ke rekening?",
-    "answers": [
-      {
-        "text": "BAYAR TAGIHAN",
-        "points": 28,
+        "text": "MAYAR TAGIHAN",
+        "points": 30,
         "aliases": [
           "tagihan",
           "hutang",
-          "utang",
           "cicilan",
-          "listrik",
-          "kos",
-          "wifi"
+          "listrik"
         ]
       },
       {
-        "text": "MAKAN ENAK",
+        "text": "TUANG ENAK",
         "points": 20,
         "aliases": [
-          "makan",
-          "self reward",
-          "jajan",
-          "traktir",
-          "restoran"
+          "makan enak",
+          "dahar",
+          "jajan"
         ]
       },
       {
-        "text": "BELANJA BULAN",
-        "points": 15,
+        "text": "BALANJA BULANAN",
+        "points": 14,
         "aliases": [
+          "belanja",
           "sembako",
-          "kebutuhan",
-          "groceries",
-          "supermarket",
-          "beras"
+          "pasar"
         ]
       },
       {
-        "text": "TABUNGAN",
+        "text": "NABUNG",
         "points": 11,
         "aliases": [
-          "nabung",
-          "investasi",
-          "emas",
-          "transfer orang tua"
+          "tabungan",
+          "celengan"
         ]
       },
       {
-        "text": "BELI BAJU",
+        "text": "MEULI BAJU",
         "points": 8,
         "aliases": [
-          "checkout",
-          "shopee",
-          "sepatu",
-          "skincare",
-          "baju"
+          "baju",
+          "sapatu",
+          "acuk"
         ]
       },
       {
-        "text": "ISI BENSIN",
+        "text": "EUSI BENSIN",
         "points": 7,
         "aliases": [
           "bensin",
-          "bbm",
-          "kuota",
-          "pulsa"
+          "bbm"
         ]
       },
       {
-        "text": "KIRIM ORTU",
+        "text": "KIRIM KOLOT",
         "points": 6,
         "aliases": [
           "orang tua",
-          "keluarga",
-          "sedekah",
-          "zakat",
-          "adik"
+          "kolot",
+          "indung"
         ]
       },
       {
-        "text": "NONTON HIBURAN",
-        "points": 5,
+        "text": "ULIN ULIN",
+        "points": 4,
         "aliases": [
           "liburan",
-          "bioskop",
-          "konser",
-          "langganan",
-          "netflix"
+          "piknik",
+          "jalan jalan"
         ]
       }
     ]
@@ -1886,122 +1221,97 @@ QUESTIONS_DATA = [
 
 FAST_MONEY_SETS = [
   {
-    "id": "fm1",
-    "title": "Set 1 — Klasik Nusantara",
+    "id": "fm_su_1",
+    "title": "Set 1 — Basa Sunda",
     "questions": [
       {
-        "id": "fm1_1",
-        "question": "Sebutkan minuman panas favorit saat hujan turun!",
+        "id": "fm_su_1_1",
+        "question": "Inuman haneut naon nu ngeunah pas hujan?",
         "answers": [
           {
             "text": "KOPI",
             "points": 34,
             "aliases": [
-              "kopi hitam",
-              "kopi susu",
-              "tubruk"
+              "kopi hideung"
             ]
           },
           {
-            "text": "TEH HANGAT",
-            "points": 28,
+            "text": "TEH HANEUT",
+            "points": 26,
             "aliases": [
               "teh",
-              "teh manis",
-              "teh tawar"
+              "teh manis"
             ]
           },
           {
-            "text": "WEDANG JAHE",
-            "points": 16,
+            "text": "BANDREK",
+            "points": 20,
             "aliases": [
-              "jahe",
-              "bandrek",
               "bajigur",
-              "sekoteng"
+              "jahe"
             ]
           },
           {
-            "text": "COKLAT PANA",
+            "text": "COKLAT",
             "points": 12,
             "aliases": [
-              "cokelat",
-              "milo",
-              "susu coklat"
+              "coklat panas"
             ]
           },
           {
-            "text": "SUSU HANGAT",
-            "points": 10,
+            "text": "SUSU HANEUT",
+            "points": 8,
             "aliases": [
-              "susu",
-              "stmc",
-              "jahe susu"
+              "susu"
             ]
           }
         ]
       },
       {
-        "id": "fm1_2",
-        "question": "Sebutkan nama kota di Indonesia yang terkenal wisata kulinernya!",
+        "id": "fm_su_1_2",
+        "question": "Sebutkeun kota di Jawa Barat nu loba wisatana!",
         "answers": [
           {
             "text": "BANDUNG",
-            "points": 30,
-            "aliases": [
-              "bdg"
-            ]
+            "points": 46,
+            "aliases": []
           },
           {
-            "text": "YOGYAKARTA",
-            "points": 28,
-            "aliases": [
-              "jogja",
-              "yogya",
-              "djogja"
-            ]
+            "text": "BOGOR",
+            "points": 20,
+            "aliases": []
           },
           {
-            "text": "SEMARANG",
+            "text": "GARUT",
             "points": 14,
             "aliases": []
           },
           {
-            "text": "SOLO",
+            "text": "TASIKMALAYA",
             "points": 12,
             "aliases": [
-              "surakarta"
+              "tasik"
             ]
           },
           {
-            "text": "SURABAYA",
-            "points": 10,
+            "text": "CIREBON",
+            "points": 8,
             "aliases": [
-              "sby"
-            ]
-          },
-          {
-            "text": "PADANG",
-            "points": 6,
-            "aliases": [
-              "makassar",
-              "medan",
-              "palembang"
+              "sukabumi"
             ]
           }
         ]
       },
       {
-        "id": "fm1_3",
-        "question": "Berapa jam ideal waktu tidur orang dewasa setiap malam?",
+        "id": "fm_su_1_3",
+        "question": "Sabaraha jam alusna jalma sawawa saré unggal peuting?",
         "answers": [
           {
             "text": "8 JAM",
-            "points": 42,
+            "points": 46,
             "aliases": [
               "8",
-              "delapan",
-              "delapan jam"
+              "dalapan"
             ]
           },
           {
@@ -2009,50 +1319,50 @@ FAST_MONEY_SETS = [
             "points": 28,
             "aliases": [
               "7",
-              "tujuh",
-              "tujuh jam"
+              "tujuh"
             ]
           },
           {
             "text": "6 JAM",
-            "points": 18,
+            "points": 16,
             "aliases": [
               "6",
-              "enam",
-              "enam jam"
+              "genep"
             ]
           },
           {
             "text": "9 JAM",
-            "points": 8,
+            "points": 6,
             "aliases": [
-              "9",
-              "sembilan"
+              "9"
             ]
           },
           {
             "text": "5 JAM",
             "points": 4,
             "aliases": [
-              "5",
-              "lima"
+              "5"
             ]
           }
         ]
       },
       {
-        "id": "fm1_4",
-        "question": "Sebutkan buah yang kulitnya berwarna kuning saat matang!",
+        "id": "fm_su_1_4",
+        "question": "Buah naon anu kulitna koneng pas asak?",
         "answers": [
           {
-            "text": "PISANG",
-            "points": 48,
-            "aliases": []
+            "text": "CAU",
+            "points": 50,
+            "aliases": [
+              "pisang"
+            ]
           },
           {
             "text": "MANGGA",
-            "points": 20,
-            "aliases": []
+            "points": 22,
+            "aliases": [
+              "buah mangga"
+            ]
           },
           {
             "text": "NANAS",
@@ -2061,38 +1371,36 @@ FAST_MONEY_SETS = [
           },
           {
             "text": "LEMON",
-            "points": 10,
+            "points": 8,
             "aliases": [
-              "jeruk",
-              "belimbing"
+              "jeruk"
             ]
           },
           {
-            "text": "PEPAYA",
-            "points": 8,
+            "text": "GEDANG",
+            "points": 6,
             "aliases": [
-              "melon",
-              "durian"
+              "pepaya"
             ]
           }
         ]
       },
       {
-        "id": "fm1_5",
-        "question": "Sebutkan warna yang paling sering dipakai untuk mobil di jalanan!",
+        "id": "fm_su_1_5",
+        "question": "Kelir mobil naon anu pangseringna katempo di jalan?",
         "answers": [
           {
-            "text": "HITAM",
+            "text": "HIDEUNG",
             "points": 36,
             "aliases": [
-              "black"
+              "hitam"
             ]
           },
           {
-            "text": "PUTIH",
+            "text": "BODAS",
             "points": 32,
             "aliases": [
-              "white"
+              "putih"
             ]
           },
           {
@@ -2100,249 +1408,19 @@ FAST_MONEY_SETS = [
             "points": 16,
             "aliases": [
               "perak",
-              "abu",
-              "abu abu"
+              "kulawu"
             ]
           },
           {
-            "text": "MERAH",
+            "text": "BEUREUM",
             "points": 10,
             "aliases": [
-              "red"
+              "merah"
             ]
           },
           {
             "text": "BIRU",
             "points": 6,
-            "aliases": [
-              "blue"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "fm2",
-    "title": "Set 2 — Harian & Santai",
-    "questions": [
-      {
-        "id": "fm2_1",
-        "question": "Sebutkan lauk pendamping yang hampir selalu ada bersama nasi goreng!",
-        "answers": [
-          {
-            "text": "TELUR",
-            "points": 40,
-            "aliases": [
-              "telor",
-              "ceplok",
-              "dadar"
-            ]
-          },
-          {
-            "text": "KERUPUK",
-            "points": 26,
-            "aliases": [
-              "krupuk",
-              "emping"
-            ]
-          },
-          {
-            "text": "AYAM SUWIR",
-            "points": 16,
-            "aliases": [
-              "ayam",
-              "sosis",
-              "bakso"
-            ]
-          },
-          {
-            "text": "TIMUN",
-            "points": 10,
-            "aliases": [
-              "acar",
-              "tomat"
-            ]
-          },
-          {
-            "text": "BAWANG GOR",
-            "points": 8,
-            "aliases": [
-              "bawang goreng",
-              "sambal"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "fm2_2",
-        "question": "Sebutkan hewan yang sering dipelihara di rumah!",
-        "answers": [
-          {
-            "text": "KUCING",
-            "points": 46,
-            "aliases": [
-              "cat"
-            ]
-          },
-          {
-            "text": "ANJING",
-            "points": 24,
-            "aliases": [
-              "dog"
-            ]
-          },
-          {
-            "text": "IKAN",
-            "points": 14,
-            "aliases": [
-              "cupang",
-              "koi",
-              "akuarium"
-            ]
-          },
-          {
-            "text": "BURUNG",
-            "points": 10,
-            "aliases": [
-              "lovebird",
-              "kenari"
-            ]
-          },
-          {
-            "text": "HAMSTER",
-            "points": 6,
-            "aliases": [
-              "kelinci",
-              "kura kura"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "fm2_3",
-        "question": "Sebutkan bagian tubuh yang paling sering pegal setelah kerja!",
-        "answers": [
-          {
-            "text": "PUNGGUNG",
-            "points": 34,
-            "aliases": [
-              "pinggang",
-              "belakang"
-            ]
-          },
-          {
-            "text": "LEHER",
-            "points": 26,
-            "aliases": [
-              "tengkuk"
-            ]
-          },
-          {
-            "text": "BAHU",
-            "points": 18,
-            "aliases": [
-              "pundak"
-            ]
-          },
-          {
-            "text": "KAKI",
-            "points": 14,
-            "aliases": [
-              "betis",
-              "telapak"
-            ]
-          },
-          {
-            "text": "MATA",
-            "points": 8,
-            "aliases": [
-              "kepala",
-              "tangan"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "fm2_4",
-        "question": "Sebutkan benda yang wajib dibawa saat pergi ke pantai!",
-        "answers": [
-          {
-            "text": "KACAMATA",
-            "points": 32,
-            "aliases": [
-              "kacamata hitam",
-              "sunglasses"
-            ]
-          },
-          {
-            "text": "SUNSCREEN",
-            "points": 26,
-            "aliases": [
-              "sunblock",
-              "tabir surya"
-            ]
-          },
-          {
-            "text": "SANDAL",
-            "points": 18,
-            "aliases": [
-              "sendal",
-              "jepit"
-            ]
-          },
-          {
-            "text": "TOPI",
-            "points": 14,
-            "aliases": [
-              "baju ganti",
-              "handuk"
-            ]
-          },
-          {
-            "text": "KAMERA HP",
-            "points": 10,
-            "aliases": [
-              "hp",
-              "kamera",
-              "tikar"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "fm2_5",
-        "question": "Sebutkan nama hari yang paling ditunggu pekerja kantoran!",
-        "answers": [
-          {
-            "text": "SABTU",
-            "points": 38,
-            "aliases": [
-              "weekend"
-            ]
-          },
-          {
-            "text": "JUMAT",
-            "points": 32,
-            "aliases": [
-              "tgif"
-            ]
-          },
-          {
-            "text": "MINGGU",
-            "points": 22,
-            "aliases": [
-              "ahad"
-            ]
-          },
-          {
-            "text": "SENIN",
-            "points": 5,
-            "aliases": []
-          },
-          {
-            "text": "KAMIS",
-            "points": 3,
             "aliases": []
           }
         ]
@@ -2350,6 +1428,7681 @@ FAST_MONEY_SETS = [
     ]
   }
 ]
+
+QUESTIONS_BY_LANG: Dict[str, List[dict]] = {
+  "id": [
+    {
+      "id": "q1",
+      "category": "Kehidupan Sehari-hari",
+      "question": "Sebutkan hal yang biasa dilakukan orang saat bangun tidur di pagi hari!",
+      "answers": [
+        {
+          "text": "CEK HP",
+          "points": 28,
+          "aliases": [
+            "hp",
+            "handphone",
+            "ponsel",
+            "notifikasi",
+            "wa",
+            "whatsapp",
+            "scroll"
+          ]
+        },
+        {
+          "text": "MINUM AIR",
+          "points": 19,
+          "aliases": [
+            "minum",
+            "air putih",
+            "kopi",
+            "teh"
+          ]
+        },
+        {
+          "text": "KE KAMAR MANDI",
+          "points": 15,
+          "aliases": [
+            "mandi",
+            "wc",
+            "toilet",
+            "pipis",
+            "buang air",
+            "cuci muka",
+            "sikat gigi"
+          ]
+        },
+        {
+          "text": "BERDOA",
+          "points": 11,
+          "aliases": [
+            "doa",
+            "ibadah",
+            "sholat",
+            "solat",
+            "syukur"
+          ]
+        },
+        {
+          "text": "MEREGANGKAN",
+          "points": 9,
+          "aliases": [
+            "menguap",
+            "ngulet",
+            "olahraga",
+            "stretching",
+            "senam"
+          ]
+        },
+        {
+          "text": "RAPIN KASUR",
+          "points": 7,
+          "aliases": [
+            "kasur",
+            "tempat tidur",
+            "selimut",
+            "bantal",
+            "beres"
+          ]
+        },
+        {
+          "text": "MATIKAN ALARM",
+          "points": 6,
+          "aliases": [
+            "alarm",
+            "snooze",
+            "jam weker"
+          ]
+        },
+        {
+          "text": "LIHAT JAM",
+          "points": 5,
+          "aliases": [
+            "jam",
+            "cek waktu",
+            "cek jam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "category": "Kuliner Nusantara",
+      "question": "Makanan apa yang paling sering dimakan saat tanggal tua atau akhir bulan?",
+      "answers": [
+        {
+          "text": "MIE INSTAN",
+          "points": 32,
+          "aliases": [
+            "indomie",
+            "mie",
+            "mi instan",
+            "mie goreng",
+            "mie kuah",
+            "sarimi"
+          ]
+        },
+        {
+          "text": "TELUR CEPLOK",
+          "points": 18,
+          "aliases": [
+            "telur",
+            "telor",
+            "telur dadar",
+            "telor ceplok",
+            "dadar"
+          ]
+        },
+        {
+          "text": "TEMPE TAHU",
+          "points": 14,
+          "aliases": [
+            "tempe",
+            "tahu",
+            "tahu tempe",
+            "oreng tempe"
+          ]
+        },
+        {
+          "text": "NASI KECAP",
+          "points": 10,
+          "aliases": [
+            "nasi",
+            "kecap",
+            "nasi garam",
+            "kerupuk"
+          ]
+        },
+        {
+          "text": "SARDEN",
+          "points": 8,
+          "aliases": [
+            "ikan kaleng",
+            "kornet",
+            "abon"
+          ]
+        },
+        {
+          "text": "WARTEG",
+          "points": 7,
+          "aliases": [
+            "nasi bungkus",
+            "nasi kucing",
+            "angkringan"
+          ]
+        },
+        {
+          "text": "ROTI TAWAR",
+          "points": 6,
+          "aliases": [
+            "roti",
+            "biskuit",
+            "sereal"
+          ]
+        },
+        {
+          "text": "GORENGAN",
+          "points": 5,
+          "aliases": [
+            "bakwan",
+            "pisang goreng",
+            "mendoan",
+            "cireng"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "category": "Kantor & Kampus",
+      "question": "Alasan paling klasik orang terlambat datang ke sekolah atau kantor?",
+      "answers": [
+        {
+          "text": "MACET",
+          "points": 30,
+          "aliases": [
+            "jalan macet",
+            "lalu lintas",
+            "kendaraan"
+          ]
+        },
+        {
+          "text": "BANGUN KESIANGAN",
+          "points": 22,
+          "aliases": [
+            "kesiangan",
+            "telat bangun",
+            "alarm",
+            "ketiduran"
+          ]
+        },
+        {
+          "text": "BAN BOCOR",
+          "points": 12,
+          "aliases": [
+            "bocor",
+            "ban kempes",
+            "motor rusak",
+            "mogok",
+            "kendaraan rusak"
+          ]
+        },
+        {
+          "text": "HUJAN DERAS",
+          "points": 10,
+          "aliases": [
+            "hujan",
+            "banjir",
+            "cuaca"
+          ]
+        },
+        {
+          "text": "SAKIT",
+          "points": 8,
+          "aliases": [
+            "kurang enak badan",
+            "pusing",
+            "demam",
+            "masuk angin"
+          ]
+        },
+        {
+          "text": "ANTRE TRANSPORT",
+          "points": 7,
+          "aliases": [
+            "ojol",
+            "angkot",
+            "kereta",
+            "bus",
+            "transjakarta"
+          ]
+        },
+        {
+          "text": "LUPA KUNCI",
+          "points": 6,
+          "aliases": [
+            "kunci",
+            "dompet",
+            "hp ketinggalan",
+            "balik lagi"
+          ]
+        },
+        {
+          "text": "URUSAN KELUARGA",
+          "points": 5,
+          "aliases": [
+            "antar anak",
+            "keluarga",
+            "orang tua",
+            "mendadak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "category": "Rumah Tangga",
+      "question": "Benda apa yang paling sering hilang entah ke mana di dalam rumah?",
+      "answers": [
+        {
+          "text": "REMOTE TV",
+          "points": 26,
+          "aliases": [
+            "remote",
+            "remot",
+            "remot tv"
+          ]
+        },
+        {
+          "text": "KUNCI",
+          "points": 20,
+          "aliases": [
+            "kunci rumah",
+            "kunci motor",
+            "kunci mobil"
+          ]
+        },
+        {
+          "text": "KAOS KAKI",
+          "points": 14,
+          "aliases": [
+            "kaus kaki",
+            "sebelah kaos kaki"
+          ]
+        },
+        {
+          "text": "CHARGER HP",
+          "points": 12,
+          "aliases": [
+            "charger",
+            "casan",
+            "kabel",
+            "kabel data",
+            "pengecas"
+          ]
+        },
+        {
+          "text": "PULPEN",
+          "points": 9,
+          "aliases": [
+            "pena",
+            "bolpoin",
+            "spidol",
+            "pensil"
+          ]
+        },
+        {
+          "text": "GUNTING",
+          "points": 8,
+          "aliases": [
+            "sisir",
+            "korek",
+            "gunting kuku"
+          ]
+        },
+        {
+          "text": "KACAMATA",
+          "points": 6,
+          "aliases": [
+            "kacamata baca",
+            "lensa"
+          ]
+        },
+        {
+          "text": "TUPPERWARE",
+          "points": 5,
+          "aliases": [
+            "wadah",
+            "kotak makan",
+            "tutup botol",
+            "sendok"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "category": "Hiburan & Wisata",
+      "question": "Apa yang paling dicari orang Indonesia saat berkunjung ke mal?",
+      "answers": [
+        {
+          "text": "MAKAN",
+          "points": 28,
+          "aliases": [
+            "kuliner",
+            "makanan",
+            "restoran",
+            "food court",
+            "jajan",
+            "ngopi"
+          ]
+        },
+        {
+          "text": "BELANJA",
+          "points": 21,
+          "aliases": [
+            "baju",
+            "sepatu",
+            "shopping",
+            "diskon",
+            "promo"
+          ]
+        },
+        {
+          "text": "NONTON BIOSKOP",
+          "points": 15,
+          "aliases": [
+            "bioskop",
+            "film",
+            "nonton",
+            "xxi",
+            "cinema"
+          ]
+        },
+        {
+          "text": "NGADEM AC",
+          "points": 10,
+          "aliases": [
+            "adem",
+            "ac",
+            "dingin",
+            "nongkrong",
+            "jalan jalan"
+          ]
+        },
+        {
+          "text": "MAIN GAME",
+          "points": 8,
+          "aliases": [
+            "timezone",
+            "arcade",
+            "anak",
+            "mainan"
+          ]
+        },
+        {
+          "text": "TOILET BERSIH",
+          "points": 7,
+          "aliases": [
+            "toilet",
+            "wc",
+            "kamar mandi"
+          ]
+        },
+        {
+          "text": "MINUM KOPI",
+          "points": 6,
+          "aliases": [
+            "kopi",
+            "kafe",
+            "boba",
+            "es krim",
+            "starbucks"
+          ]
+        },
+        {
+          "text": "FOTO ESTETIK",
+          "points": 5,
+          "aliases": [
+            "foto",
+            "selfie",
+            "konten",
+            "cuci mata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "category": "Kebiasaan Unik",
+      "question": "Hal apa yang bikin seseorang langsung panik saat keluar rumah?",
+      "answers": [
+        {
+          "text": "HP TINGGAL",
+          "points": 30,
+          "aliases": [
+            "hp",
+            "handphone",
+            "ponsel",
+            "lupa hp"
+          ]
+        },
+        {
+          "text": "DOMPET TINGGAL",
+          "points": 22,
+          "aliases": [
+            "dompet",
+            "uang",
+            "ktp",
+            "atm"
+          ]
+        },
+        {
+          "text": "KOMPOR NYALA",
+          "points": 12,
+          "aliases": [
+            "kompor",
+            "gas",
+            "listrik",
+            "setrika"
+          ]
+        },
+        {
+          "text": "KUNCI TINGGAL",
+          "points": 10,
+          "aliases": [
+            "kunci",
+            "pintu belum dikunci",
+            "pintu terbuka"
+          ]
+        },
+        {
+          "text": "STNK SIM",
+          "points": 8,
+          "aliases": [
+            "stnk",
+            "sim",
+            "tilang",
+            "helm"
+          ]
+        },
+        {
+          "text": "PAYUNG",
+          "points": 7,
+          "aliases": [
+            "jas hujan",
+            "hujan"
+          ]
+        },
+        {
+          "text": "BENSIN HABIS",
+          "points": 6,
+          "aliases": [
+            "bensin",
+            "bbm",
+            "aki",
+            "mogok"
+          ]
+        },
+        {
+          "text": "JEMURAN HUJAN",
+          "points": 5,
+          "aliases": [
+            "jemuran",
+            "baju jemuran",
+            "pakaian"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "category": "Kuliner Malam",
+      "question": "Makanan kaki lima apa yang paling enak dimakan malam hari?",
+      "answers": [
+        {
+          "text": "NASI GORENG",
+          "points": 26,
+          "aliases": [
+            "nasgor"
+          ]
+        },
+        {
+          "text": "MARTABAK",
+          "points": 19,
+          "aliases": [
+            "terang bulan",
+            "martabak manis",
+            "martabak telur"
+          ]
+        },
+        {
+          "text": "SATE AYAM",
+          "points": 15,
+          "aliases": [
+            "sate",
+            "sate madura",
+            "sate kambing"
+          ]
+        },
+        {
+          "text": "MIE TEK-TEK",
+          "points": 11,
+          "aliases": [
+            "mie jawa",
+            "mie godog",
+            "mie goreng tek tek",
+            "bakmi"
+          ]
+        },
+        {
+          "text": "BAKSO",
+          "points": 9,
+          "aliases": [
+            "mie ayam",
+            "cuanki",
+            "soto"
+          ]
+        },
+        {
+          "text": "ROTI BAKAR",
+          "points": 8,
+          "aliases": [
+            "jagung bakar",
+            "pisang bakar",
+            "seblak"
+          ]
+        },
+        {
+          "text": "PECEL LELE",
+          "points": 7,
+          "aliases": [
+            "ayam goreng",
+            "lamongan",
+            "lalapan"
+          ]
+        },
+        {
+          "text": "BUBUR KACANG",
+          "points": 5,
+          "aliases": [
+            "ketan susu",
+            "angringan",
+            "wedang ronde",
+            "nasi uduk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "category": "Teknologi",
+      "question": "Aplikasi apa yang pertama kali dibuka saat koneksi internet baru nyala?",
+      "answers": [
+        {
+          "text": "WHATSAPP",
+          "points": 30,
+          "aliases": [
+            "wa",
+            "chat",
+            "pesan"
+          ]
+        },
+        {
+          "text": "INSTAGRAM",
+          "points": 19,
+          "aliases": [
+            "ig",
+            "insta"
+          ]
+        },
+        {
+          "text": "TIKTOK",
+          "points": 15,
+          "aliases": [
+            "tt",
+            "video pendek"
+          ]
+        },
+        {
+          "text": "YOUTUBE",
+          "points": 10,
+          "aliases": [
+            "yt",
+            "video"
+          ]
+        },
+        {
+          "text": "GAME ONLINE",
+          "points": 8,
+          "aliases": [
+            "game",
+            "ml",
+            "mobile legends",
+            "ff",
+            "pubg"
+          ]
+        },
+        {
+          "text": "MARKETPLACE",
+          "points": 7,
+          "aliases": [
+            "shopee",
+            "tokopedia",
+            "belanja online",
+            "olshop"
+          ]
+        },
+        {
+          "text": "X TWITTER",
+          "points": 6,
+          "aliases": [
+            "twitter",
+            "x",
+            "threads"
+          ]
+        },
+        {
+          "text": "EMAIL KERJA",
+          "points": 5,
+          "aliases": [
+            "email",
+            "gmail",
+            "slack",
+            "telegram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "category": "Gaya Hidup",
+      "question": "Hadiah apa yang paling sering diberikan saat teman ulang tahun?",
+      "answers": [
+        {
+          "text": "KUE ULTAH",
+          "points": 24,
+          "aliases": [
+            "kue",
+            "roti",
+            "cake",
+            "brownies"
+          ]
+        },
+        {
+          "text": "BAJU KAOS",
+          "points": 18,
+          "aliases": [
+            "baju",
+            "kaos",
+            "kemeja",
+            "jaket",
+            "hoodie"
+          ]
+        },
+        {
+          "text": "PARFUM",
+          "points": 15,
+          "aliases": [
+            "minyak wangi",
+            "cologne"
+          ]
+        },
+        {
+          "text": "JAM TANGAN",
+          "points": 12,
+          "aliases": [
+            "jam",
+            "smartwatch"
+          ]
+        },
+        {
+          "text": "SEPATU TAS",
+          "points": 10,
+          "aliases": [
+            "sepatu",
+            "tas",
+            "dompet",
+            "sandal"
+          ]
+        },
+        {
+          "text": "VOUCHER UANG",
+          "points": 9,
+          "aliases": [
+            "uang",
+            "transfer",
+            "amplop",
+            "saldo",
+            "voucher"
+          ]
+        },
+        {
+          "text": "BUNGA COKLAT",
+          "points": 7,
+          "aliases": [
+            "bunga",
+            "coklat",
+            "cokelat",
+            "buket"
+          ]
+        },
+        {
+          "text": "MUG TUMBLER",
+          "points": 5,
+          "aliases": [
+            "gelas",
+            "tumbler",
+            "botol minum",
+            "skincare"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "Olahraga & Sehat",
+      "question": "Alasan orang gagal konsisten diet padahal sudah niat dari Senin?",
+      "answers": [
+        {
+          "text": "GODAAN MAKAN",
+          "points": 28,
+          "aliases": [
+            "makanan enak",
+            "lapar",
+            "laper",
+            "gorengan",
+            "ngemil",
+            "godaan"
+          ]
+        },
+        {
+          "text": "DIAJAK TEMAN",
+          "points": 20,
+          "aliases": [
+            "teman",
+            "nongkrong",
+            "traktiran",
+            "makan bareng",
+            "bukber"
+          ]
+        },
+        {
+          "text": "MALAS",
+          "points": 14,
+          "aliases": [
+            "mager",
+            "malas olahraga",
+            "capek"
+          ]
+        },
+        {
+          "text": "STRES KERJA",
+          "points": 10,
+          "aliases": [
+            "stres",
+            "banyak pikiran",
+            "bosen",
+            "galau"
+          ]
+        },
+        {
+          "text": "MAHAL",
+          "points": 9,
+          "aliases": [
+            "biaya",
+            "makanan sehat mahal",
+            "hemat"
+          ]
+        },
+        {
+          "text": "LUPA NIAT",
+          "points": 7,
+          "aliases": [
+            "lupa",
+            "tidak sabar",
+            "besok aja"
+          ]
+        },
+        {
+          "text": "DISKON PROMO",
+          "points": 7,
+          "aliases": [
+            "promo",
+            "diskon",
+            "gofood",
+            "grabfood",
+            "shopeefood"
+          ]
+        },
+        {
+          "text": "CHEAT DAY",
+          "points": 5,
+          "aliases": [
+            "libur",
+            "akhir pekan",
+            "weekend",
+            "keluarga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "Wisata Indonesia",
+      "question": "Oleh-oleh khas daerah yang paling sering dibawa pulang saat liburan?",
+      "answers": [
+        {
+          "text": "KUE KHAS",
+          "points": 25,
+          "aliases": [
+            "bakpia",
+            "bika ambon",
+            "bolu",
+            "lapis",
+            "pempek",
+            "makanan"
+          ]
+        },
+        {
+          "text": "KAOS DAERAH",
+          "points": 20,
+          "aliases": [
+            "baju",
+            "kaos",
+            "batik",
+            "jogger",
+            "dagadu"
+          ]
+        },
+        {
+          "text": "GANTUNGAN",
+          "points": 15,
+          "aliases": [
+            "gantungan kunci",
+            "magnet",
+            "suvenir",
+            "souvenir"
+          ]
+        },
+        {
+          "text": "KERIPIK",
+          "points": 11,
+          "aliases": [
+            "kripik",
+            "snack",
+            "jajanan",
+            "dodol",
+            "pia"
+          ]
+        },
+        {
+          "text": "KOPI LOKAL",
+          "points": 9,
+          "aliases": [
+            "kopi",
+            "teh",
+            "minuman"
+          ]
+        },
+        {
+          "text": "BUAH TANGAN",
+          "points": 8,
+          "aliases": [
+            "buah",
+            "apel",
+            "salak",
+            "durian",
+            "mangga"
+          ]
+        },
+        {
+          "text": "SAMBAL KHAS",
+          "points": 7,
+          "aliases": [
+            "sambal",
+            "abon",
+            "bumbu",
+            "petis",
+            "terasi"
+          ]
+        },
+        {
+          "text": "KAIN TENUN",
+          "points": 5,
+          "aliases": [
+            "kain",
+            "songket",
+            "selendang",
+            "tas rotan",
+            "ukiran"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "Kondangan",
+      "question": "Hal yang paling dicari tamu saat datang ke acara pernikahan?",
+      "answers": [
+        {
+          "text": "MAKANAN",
+          "points": 36,
+          "aliases": [
+            "makan",
+            "prasmanan",
+            "kambing guling",
+            "zuppa soup",
+            "bakso",
+            "es krim"
+          ]
+        },
+        {
+          "text": "FOTO BARENG",
+          "points": 17,
+          "aliases": [
+            "foto",
+            "photobooth",
+            "selfie",
+            "ngobrol"
+          ]
+        },
+        {
+          "text": "SOUVENIR",
+          "points": 12,
+          "aliases": [
+            "suvenir",
+            "hadiah",
+            "bingkisan"
+          ]
+        },
+        {
+          "text": "KETEMU TEMAN",
+          "points": 10,
+          "aliases": [
+            "teman",
+            "reuni",
+            "silaturahmi",
+            "sodara"
+          ]
+        },
+        {
+          "text": "PENGANTIN",
+          "points": 8,
+          "aliases": [
+            "salaman",
+            "ucapan selamat",
+            "pelaminan"
+          ]
+        },
+        {
+          "text": "JODOH",
+          "points": 7,
+          "aliases": [
+            "gebetan",
+            "pacar",
+            "kenalan"
+          ]
+        },
+        {
+          "text": "ES KRIM",
+          "points": 6,
+          "aliases": [
+            "dessert",
+            "pudding",
+            "buah",
+            "minuman"
+          ]
+        },
+        {
+          "text": "HIBURAN MUSIK",
+          "points": 4,
+          "aliases": [
+            "musik",
+            "band",
+            "lagu",
+            "nyanyi",
+            "dangdut",
+            "ac dingin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "Klasik Studio",
+      "question": "Sebutkan alasan utama orang suka begadang sampai tengah malam!",
+      "answers": [
+        {
+          "text": "MAIN HP",
+          "points": 25,
+          "aliases": [
+            "scroll",
+            "sosmed",
+            "tiktok",
+            "instagram",
+            "hp"
+          ]
+        },
+        {
+          "text": "MAIN GAME",
+          "points": 19,
+          "aliases": [
+            "game",
+            "mabar",
+            "push rank",
+            "ps"
+          ]
+        },
+        {
+          "text": "KERJA LEMBUR",
+          "points": 15,
+          "aliases": [
+            "kerja",
+            "tugas",
+            "deadline",
+            "skripsi",
+            "belajar"
+          ]
+        },
+        {
+          "text": "NONTON FILM",
+          "points": 12,
+          "aliases": [
+            "film",
+            "drakor",
+            "netflix",
+            "bola",
+            "series",
+            "youtube"
+          ]
+        },
+        {
+          "text": "INSOMNIA",
+          "points": 10,
+          "aliases": [
+            "susah tidur",
+            "overthinking",
+            "mikir",
+            "minum kopi"
+          ]
+        },
+        {
+          "text": "NONGKRONG",
+          "points": 8,
+          "aliases": [
+            "ngopi",
+            "ngobrol",
+            "teman",
+            "makan"
+          ]
+        },
+        {
+          "text": "SUASANA SEPI",
+          "points": 6,
+          "aliases": [
+            "tenang",
+            "nyaman",
+            "me time",
+            "sunyi"
+          ]
+        },
+        {
+          "text": "TIDUR SIANG",
+          "points": 5,
+          "aliases": [
+            "kebanyakan tidur siang",
+            "kopi",
+            "energi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "Belanja & Uang",
+      "question": "Apa yang langsung dibeli begitu gajian baru masuk ke rekening?",
+      "answers": [
+        {
+          "text": "BAYAR TAGIHAN",
+          "points": 28,
+          "aliases": [
+            "tagihan",
+            "hutang",
+            "utang",
+            "cicilan",
+            "listrik",
+            "kos",
+            "wifi"
+          ]
+        },
+        {
+          "text": "MAKAN ENAK",
+          "points": 20,
+          "aliases": [
+            "makan",
+            "self reward",
+            "jajan",
+            "traktir",
+            "restoran"
+          ]
+        },
+        {
+          "text": "BELANJA BULAN",
+          "points": 15,
+          "aliases": [
+            "sembako",
+            "kebutuhan",
+            "groceries",
+            "supermarket",
+            "beras"
+          ]
+        },
+        {
+          "text": "TABUNGAN",
+          "points": 11,
+          "aliases": [
+            "nabung",
+            "investasi",
+            "emas",
+            "transfer orang tua"
+          ]
+        },
+        {
+          "text": "BELI BAJU",
+          "points": 8,
+          "aliases": [
+            "checkout",
+            "shopee",
+            "sepatu",
+            "skincare",
+            "baju"
+          ]
+        },
+        {
+          "text": "ISI BENSIN",
+          "points": 7,
+          "aliases": [
+            "bensin",
+            "bbm",
+            "kuota",
+            "pulsa"
+          ]
+        },
+        {
+          "text": "KIRIM ORTU",
+          "points": 6,
+          "aliases": [
+            "orang tua",
+            "keluarga",
+            "sedekah",
+            "zakat",
+            "adik"
+          ]
+        },
+        {
+          "text": "NONTON HIBURAN",
+          "points": 5,
+          "aliases": [
+            "liburan",
+            "bioskop",
+            "konser",
+            "langganan",
+            "netflix"
+          ]
+        }
+      ]
+    }
+  ],
+  "en-US": [
+    {
+      "id": "en_us_q1",
+      "category": "Morning Routine",
+      "question": "Name something people do first thing when they wake up in the morning.",
+      "answers": [
+        {
+          "text": "CHECK PHONE",
+          "points": 28,
+          "aliases": [
+            "phone",
+            "cell",
+            "cell phone",
+            "text",
+            "scroll"
+          ]
+        },
+        {
+          "text": "USE BATHROOM",
+          "points": 20,
+          "aliases": [
+            "bathroom",
+            "toilet",
+            "pee",
+            "brush teeth",
+            "wash face"
+          ]
+        },
+        {
+          "text": "DRINK COFFEE",
+          "points": 16,
+          "aliases": [
+            "coffee",
+            "water",
+            "tea",
+            "drink"
+          ]
+        },
+        {
+          "text": "TURN OFF ALARM",
+          "points": 11,
+          "aliases": [
+            "alarm",
+            "snooze",
+            "clock"
+          ]
+        },
+        {
+          "text": "STRETCH",
+          "points": 8,
+          "aliases": [
+            "yawn",
+            "workout",
+            "exercise"
+          ]
+        },
+        {
+          "text": "MAKE BED",
+          "points": 7,
+          "aliases": [
+            "bed",
+            "blanket",
+            "pillows"
+          ]
+        },
+        {
+          "text": "CHECK TIME",
+          "points": 5,
+          "aliases": [
+            "time",
+            "watch",
+            "clock"
+          ]
+        },
+        {
+          "text": "EAT BREAKFAST",
+          "points": 5,
+          "aliases": [
+            "breakfast",
+            "eat",
+            "cereal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_us_q2",
+      "category": "Fast Food",
+      "question": "Name a food Americans love to eat with ketchup.",
+      "answers": [
+        {
+          "text": "FRENCH FRIES",
+          "points": 36,
+          "aliases": [
+            "fries",
+            "chips",
+            "potato fries"
+          ]
+        },
+        {
+          "text": "HAMBURGER",
+          "points": 22,
+          "aliases": [
+            "burger",
+            "cheeseburger",
+            "burgers"
+          ]
+        },
+        {
+          "text": "HOT DOG",
+          "points": 14,
+          "aliases": [
+            "hotdog",
+            "frank",
+            "sausage"
+          ]
+        },
+        {
+          "text": "CHICKEN NUGGET",
+          "points": 9,
+          "aliases": [
+            "nuggets",
+            "chicken",
+            "tenders"
+          ]
+        },
+        {
+          "text": "SCRAMBLED EGGS",
+          "points": 7,
+          "aliases": [
+            "eggs",
+            "egg",
+            "omelet"
+          ]
+        },
+        {
+          "text": "HASH BROWNS",
+          "points": 5,
+          "aliases": [
+            "potatoes",
+            "tots",
+            "tater tots"
+          ]
+        },
+        {
+          "text": "MEATLOAF",
+          "points": 4,
+          "aliases": [
+            "meat",
+            "steak"
+          ]
+        },
+        {
+          "text": "ONION RINGS",
+          "points": 3,
+          "aliases": [
+            "onion",
+            "rings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_us_q3",
+      "category": "Work & Traffic",
+      "question": "Name the most common excuse for being late to work.",
+      "answers": [
+        {
+          "text": "TRAFFIC",
+          "points": 32,
+          "aliases": [
+            "traffic jam",
+            "cars",
+            "highway"
+          ]
+        },
+        {
+          "text": "OVERSLEPT",
+          "points": 22,
+          "aliases": [
+            "sleep",
+            "alarm",
+            "slept in",
+            "late wake"
+          ]
+        },
+        {
+          "text": "FLAT TIRE",
+          "points": 12,
+          "aliases": [
+            "car trouble",
+            "car",
+            "tire",
+            "broke down"
+          ]
+        },
+        {
+          "text": "BAD WEATHER",
+          "points": 10,
+          "aliases": [
+            "rain",
+            "snow",
+            "storm",
+            "weather"
+          ]
+        },
+        {
+          "text": "FEELING SICK",
+          "points": 8,
+          "aliases": [
+            "sick",
+            "doctor",
+            "ill",
+            "headache"
+          ]
+        },
+        {
+          "text": "KIDS SCHOOL",
+          "points": 7,
+          "aliases": [
+            "kids",
+            "family",
+            "drop off",
+            "school"
+          ]
+        },
+        {
+          "text": "LOST KEYS",
+          "points": 5,
+          "aliases": [
+            "keys",
+            "wallet",
+            "forgot"
+          ]
+        },
+        {
+          "text": "MISSED BUS",
+          "points": 4,
+          "aliases": [
+            "bus",
+            "train",
+            "subway",
+            "transit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_us_q4",
+      "category": "Around The House",
+      "question": "Name something you are always losing around the house.",
+      "answers": [
+        {
+          "text": "TV REMOTE",
+          "points": 28,
+          "aliases": [
+            "remote",
+            "clicker",
+            "control"
+          ]
+        },
+        {
+          "text": "HOUSE KEYS",
+          "points": 22,
+          "aliases": [
+            "keys",
+            "car keys",
+            "key"
+          ]
+        },
+        {
+          "text": "CELL PHONE",
+          "points": 14,
+          "aliases": [
+            "phone",
+            "mobile",
+            "smartphone"
+          ]
+        },
+        {
+          "text": "SOCKS",
+          "points": 11,
+          "aliases": [
+            "sock",
+            "one sock"
+          ]
+        },
+        {
+          "text": "CHARGER",
+          "points": 9,
+          "aliases": [
+            "cord",
+            "cable",
+            "phone charger"
+          ]
+        },
+        {
+          "text": "GLASSES",
+          "points": 7,
+          "aliases": [
+            "reading glasses",
+            "sunglasses",
+            "specs"
+          ]
+        },
+        {
+          "text": "PEN",
+          "points": 5,
+          "aliases": [
+            "pencil",
+            "marker"
+          ]
+        },
+        {
+          "text": "SCISSORS",
+          "points": 4,
+          "aliases": [
+            "tape",
+            "clippers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_us_q5",
+      "category": "Weekend Fun",
+      "question": "Name a place where people spend way too much money on weekends.",
+      "answers": [
+        {
+          "text": "SHOPPING MALL",
+          "points": 26,
+          "aliases": [
+            "mall",
+            "store",
+            "shopping",
+            "clothes"
+          ]
+        },
+        {
+          "text": "RESTAURANT",
+          "points": 22,
+          "aliases": [
+            "dinner",
+            "dining",
+            "bar",
+            "food"
+          ]
+        },
+        {
+          "text": "GROCERY STORE",
+          "points": 15,
+          "aliases": [
+            "grocery",
+            "supermarket",
+            "walmart",
+            "costco",
+            "target"
+          ]
+        },
+        {
+          "text": "MOVIE THEATER",
+          "points": 11,
+          "aliases": [
+            "movies",
+            "cinema",
+            "theater"
+          ]
+        },
+        {
+          "text": "CASINO",
+          "points": 9,
+          "aliases": [
+            "gambling",
+            "vegas"
+          ]
+        },
+        {
+          "text": "THEME PARK",
+          "points": 7,
+          "aliases": [
+            "disney",
+            "amusement",
+            "park"
+          ]
+        },
+        {
+          "text": "COFFEE SHOP",
+          "points": 5,
+          "aliases": [
+            "coffee",
+            "starbucks",
+            "cafe"
+          ]
+        },
+        {
+          "text": "GAS STATION",
+          "points": 5,
+          "aliases": [
+            "gas",
+            "fuel",
+            "snacks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_us_q6",
+      "category": "Payday",
+      "question": "Name the first thing you buy or pay as soon as you get paid.",
+      "answers": [
+        {
+          "text": "RENT MORTGAGE",
+          "points": 32,
+          "aliases": [
+            "rent",
+            "mortgage",
+            "house",
+            "bills"
+          ]
+        },
+        {
+          "text": "GROCERIES",
+          "points": 20,
+          "aliases": [
+            "food",
+            "shopping",
+            "supermarket"
+          ]
+        },
+        {
+          "text": "UTILITY BILLS",
+          "points": 14,
+          "aliases": [
+            "bills",
+            "electric",
+            "wifi",
+            "phone bill"
+          ]
+        },
+        {
+          "text": "NICE DINNER",
+          "points": 11,
+          "aliases": [
+            "dinner",
+            "food",
+            "takeout",
+            "treat"
+          ]
+        },
+        {
+          "text": "GAS",
+          "points": 8,
+          "aliases": [
+            "fuel",
+            "car"
+          ]
+        },
+        {
+          "text": "SAVINGS",
+          "points": 6,
+          "aliases": [
+            "save",
+            "bank",
+            "invest"
+          ]
+        },
+        {
+          "text": "NEW CLOTHES",
+          "points": 5,
+          "aliases": [
+            "clothes",
+            "shoes",
+            "amazon"
+          ]
+        },
+        {
+          "text": "COFFEE",
+          "points": 4,
+          "aliases": [
+            "starbucks",
+            "drink"
+          ]
+        }
+      ]
+    }
+  ],
+  "en-GB": [
+    {
+      "id": "en_gb_q1",
+      "category": "Morning Brew",
+      "question": "Name something Brits do immediately after getting out of bed.",
+      "answers": [
+        {
+          "text": "PUT KETTLE ON",
+          "points": 30,
+          "aliases": [
+            "kettle",
+            "tea",
+            "cuppa",
+            "brew",
+            "coffee"
+          ]
+        },
+        {
+          "text": "CHECK MOBILE",
+          "points": 20,
+          "aliases": [
+            "mobile",
+            "phone",
+            "texts"
+          ]
+        },
+        {
+          "text": "USE LOO",
+          "points": 16,
+          "aliases": [
+            "loo",
+            "toilet",
+            "bathroom",
+            "wash"
+          ]
+        },
+        {
+          "text": "BRUSH TEETH",
+          "points": 10,
+          "aliases": [
+            "teeth",
+            "shower"
+          ]
+        },
+        {
+          "text": "TURN ALARM OFF",
+          "points": 8,
+          "aliases": [
+            "alarm",
+            "snooze"
+          ]
+        },
+        {
+          "text": "OPEN CURTAINS",
+          "points": 6,
+          "aliases": [
+            "curtains",
+            "blinds",
+            "window",
+            "weather"
+          ]
+        },
+        {
+          "text": "STRETCH",
+          "points": 5,
+          "aliases": [
+            "yawn",
+            "exercise"
+          ]
+        },
+        {
+          "text": "FEED THE PET",
+          "points": 5,
+          "aliases": [
+            "pet",
+            "cat",
+            "dog"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_gb_q2",
+      "category": "British Classic",
+      "question": "Name a classic food people order at a British chippy or pub.",
+      "answers": [
+        {
+          "text": "FISH AND CHIPS",
+          "points": 38,
+          "aliases": [
+            "fish",
+            "chips",
+            "cod",
+            "haddock"
+          ]
+        },
+        {
+          "text": "SUNDAY ROAST",
+          "points": 18,
+          "aliases": [
+            "roast",
+            "yorkshire",
+            "beef"
+          ]
+        },
+        {
+          "text": "PIE AND MASH",
+          "points": 13,
+          "aliases": [
+            "pie",
+            "steak pie",
+            "mash"
+          ]
+        },
+        {
+          "text": "SAUSAGE CHIPS",
+          "points": 10,
+          "aliases": [
+            "sausage",
+            "bangers",
+            "bangers and mash"
+          ]
+        },
+        {
+          "text": "CURRY",
+          "points": 8,
+          "aliases": [
+            "tikka",
+            "chicken tikka",
+            "curry sauce"
+          ]
+        },
+        {
+          "text": "BURGER",
+          "points": 5,
+          "aliases": [
+            "cheeseburger",
+            "beef burger"
+          ]
+        },
+        {
+          "text": "SCAMPI",
+          "points": 4,
+          "aliases": [
+            "prawns",
+            "calamari"
+          ]
+        },
+        {
+          "text": "MUSHY PEAS",
+          "points": 4,
+          "aliases": [
+            "peas",
+            "gravy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_gb_q3",
+      "category": "Daily Commute",
+      "question": "Name a classic excuse for arriving late to the office in the UK.",
+      "answers": [
+        {
+          "text": "TRAIN DELAYED",
+          "points": 30,
+          "aliases": [
+            "train",
+            "tube",
+            "rail",
+            "signal",
+            "leaves"
+          ]
+        },
+        {
+          "text": "TRAFFIC JAM",
+          "points": 22,
+          "aliases": [
+            "traffic",
+            "motorway",
+            "m25",
+            "roadworks"
+          ]
+        },
+        {
+          "text": "BUS WAS LATE",
+          "points": 14,
+          "aliases": [
+            "bus",
+            "missed bus"
+          ]
+        },
+        {
+          "text": "OVERSLEPT",
+          "points": 11,
+          "aliases": [
+            "alarm",
+            "slept in",
+            "tired"
+          ]
+        },
+        {
+          "text": "POURING RAIN",
+          "points": 8,
+          "aliases": [
+            "rain",
+            "weather",
+            "flood"
+          ]
+        },
+        {
+          "text": "FEELING UNWELL",
+          "points": 6,
+          "aliases": [
+            "ill",
+            "sick",
+            "cold",
+            "flu"
+          ]
+        },
+        {
+          "text": "LOST KEYS",
+          "points": 5,
+          "aliases": [
+            "keys",
+            "wallet",
+            "oyster"
+          ]
+        },
+        {
+          "text": "FLAT TYRE",
+          "points": 4,
+          "aliases": [
+            "tyre",
+            "puncture",
+            "car"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_gb_q4",
+      "category": "Household Items",
+      "question": "Name something that always goes missing in a British home.",
+      "answers": [
+        {
+          "text": "TV REMOTE",
+          "points": 26,
+          "aliases": [
+            "remote",
+            "telly remote",
+            "clicker"
+          ]
+        },
+        {
+          "text": "KEYS",
+          "points": 22,
+          "aliases": [
+            "house keys",
+            "car keys",
+            "front door key"
+          ]
+        },
+        {
+          "text": "UMBRELLA",
+          "points": 14,
+          "aliases": [
+            "brolly",
+            "raincoat"
+          ]
+        },
+        {
+          "text": "ODD SOCKS",
+          "points": 12,
+          "aliases": [
+            "socks",
+            "sock"
+          ]
+        },
+        {
+          "text": "PHONE CHARGER",
+          "points": 9,
+          "aliases": [
+            "charger",
+            "lead",
+            "cable"
+          ]
+        },
+        {
+          "text": "GLASSES",
+          "points": 7,
+          "aliases": [
+            "specs",
+            "spectacles"
+          ]
+        },
+        {
+          "text": "TEASPOON",
+          "points": 5,
+          "aliases": [
+            "spoon",
+            "mug",
+            "biro"
+          ]
+        },
+        {
+          "text": "BIRO PEN",
+          "points": 5,
+          "aliases": [
+            "pen",
+            "scissors"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_gb_q5",
+      "category": "High Street",
+      "question": "Name something you pop into the shops to buy and forget to get.",
+      "answers": [
+        {
+          "text": "MILK",
+          "points": 30,
+          "aliases": [
+            "pint",
+            "dairy",
+            "semi skimmed"
+          ]
+        },
+        {
+          "text": "BREAD",
+          "points": 22,
+          "aliases": [
+            "loaf",
+            "toast",
+            "rolls"
+          ]
+        },
+        {
+          "text": "EGGS",
+          "points": 14,
+          "aliases": [
+            "egg"
+          ]
+        },
+        {
+          "text": "TEA BAGS",
+          "points": 10,
+          "aliases": [
+            "tea",
+            "pg tips",
+            "yorkshire tea"
+          ]
+        },
+        {
+          "text": "BISCUITS",
+          "points": 8,
+          "aliases": [
+            "digestives",
+            "hobnobs",
+            "cookies"
+          ]
+        },
+        {
+          "text": "BUTTER",
+          "points": 6,
+          "aliases": [
+            "margarine",
+            "spread"
+          ]
+        },
+        {
+          "text": "TOILET ROLL",
+          "points": 5,
+          "aliases": [
+            "loo roll",
+            "paper",
+            "tissue"
+          ]
+        },
+        {
+          "text": "SUGAR",
+          "points": 5,
+          "aliases": [
+            "coffee",
+            "salt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en_gb_q6",
+      "category": "Holidays",
+      "question": "Name something Brits always complain about on holiday.",
+      "answers": [
+        {
+          "text": "THE WEATHER",
+          "points": 32,
+          "aliases": [
+            "rain",
+            "heat",
+            "too hot",
+            "cold"
+          ]
+        },
+        {
+          "text": "FLIGHT DELAYS",
+          "points": 22,
+          "aliases": [
+            "flight",
+            "airport",
+            "queue",
+            "delayed"
+          ]
+        },
+        {
+          "text": "SUN LOUNGERS",
+          "points": 14,
+          "aliases": [
+            "towels",
+            "lounger",
+            "pool"
+          ]
+        },
+        {
+          "text": "FOOD QUALITY",
+          "points": 10,
+          "aliases": [
+            "food",
+            "tea",
+            "breakfast"
+          ]
+        },
+        {
+          "text": "PRICES",
+          "points": 8,
+          "aliases": [
+            "cost",
+            "expensive",
+            "money"
+          ]
+        },
+        {
+          "text": "NOISY GUESTS",
+          "points": 6,
+          "aliases": [
+            "noise",
+            "loud",
+            "kids"
+          ]
+        },
+        {
+          "text": "MOZZIES BUGS",
+          "points": 4,
+          "aliases": [
+            "mosquito",
+            "bugs",
+            "insects"
+          ]
+        },
+        {
+          "text": "NO GOOD TEA",
+          "points": 4,
+          "aliases": [
+            "tea",
+            "kettle",
+            "milk"
+          ]
+        }
+      ]
+    }
+  ],
+  "de": [
+    {
+      "id": "de_q1",
+      "category": "Morgenroutine",
+      "question": "Nennen Sie etwas, das Menschen sofort nach dem Aufwachen tun!",
+      "answers": [
+        {
+          "text": "HANDY CHECKEN",
+          "points": 28,
+          "aliases": [
+            "handy",
+            "smartphone",
+            "nachrichten",
+            "whatsapp"
+          ]
+        },
+        {
+          "text": "KAFFEE TRINKEN",
+          "points": 22,
+          "aliases": [
+            "kaffee",
+            "tee",
+            "wasser",
+            "trinken"
+          ]
+        },
+        {
+          "text": "INS BAD GEHEN",
+          "points": 16,
+          "aliases": [
+            "bad",
+            "toilette",
+            "duschen",
+            "zähne putzen"
+          ]
+        },
+        {
+          "text": "WECKER AUS",
+          "points": 11,
+          "aliases": [
+            "wecker",
+            "schlummern",
+            "alarm"
+          ]
+        },
+        {
+          "text": "STRECKEN",
+          "points": 8,
+          "aliases": [
+            "gähnen",
+            "sport",
+            "dehnen"
+          ]
+        },
+        {
+          "text": "BETT MACHEN",
+          "points": 6,
+          "aliases": [
+            "bett",
+            "decke",
+            "kissen"
+          ]
+        },
+        {
+          "text": "UHR SCHAUEN",
+          "points": 5,
+          "aliases": [
+            "uhr",
+            "zeit"
+          ]
+        },
+        {
+          "text": "FRÜHSTÜCKEN",
+          "points": 4,
+          "aliases": [
+            "frühstück",
+            "brötchen",
+            "essen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_q2",
+      "category": "Deutsches Essen",
+      "question": "Welches schnelle Essen kaufen Deutsche am liebsten unterwegs?",
+      "answers": [
+        {
+          "text": "DÖNER KEBAB",
+          "points": 34,
+          "aliases": [
+            "döner",
+            "kebab",
+            "dürüm"
+          ]
+        },
+        {
+          "text": "CURRYWURST",
+          "points": 22,
+          "aliases": [
+            "wurst",
+            "bratwurst",
+            "pommes"
+          ]
+        },
+        {
+          "text": "BRÖTCHEN",
+          "points": 14,
+          "aliases": [
+            "bäcker",
+            "belegtes brötchen",
+            "brezel"
+          ]
+        },
+        {
+          "text": "PIZZA",
+          "points": 10,
+          "aliases": [
+            "pizzastück",
+            "italiener"
+          ]
+        },
+        {
+          "text": "BURGER",
+          "points": 7,
+          "aliases": [
+            "cheeseburger",
+            "mcdonalds"
+          ]
+        },
+        {
+          "text": "BREZEL",
+          "points": 5,
+          "aliases": [
+            "laugenbrezel",
+            "gebäck"
+          ]
+        },
+        {
+          "text": "POMMES",
+          "points": 4,
+          "aliases": [
+            "fritten",
+            "kartoffeln"
+          ]
+        },
+        {
+          "text": "LEBERKÄSE",
+          "points": 4,
+          "aliases": [
+            "semmel",
+            "fleischkäse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_q3",
+      "category": "Arbeit & Verkehr",
+      "question": "Was ist die häufigste Ausrede, wenn jemand zu spät zur Arbeit kommt?",
+      "answers": [
+        {
+          "text": "STAU",
+          "points": 32,
+          "aliases": [
+            "verkehr",
+            "autobahn",
+            "auto"
+          ]
+        },
+        {
+          "text": "VERSCHLAFEN",
+          "points": 22,
+          "aliases": [
+            "wecker",
+            "schlaf",
+            "müde"
+          ]
+        },
+        {
+          "text": "BAHN VERSPÄTET",
+          "points": 16,
+          "aliases": [
+            "bahn",
+            "zug",
+            "db",
+            "bus",
+            "u-bahn",
+            "s-bahn"
+          ]
+        },
+        {
+          "text": "SCHLECHT WETTER",
+          "points": 9,
+          "aliases": [
+            "regen",
+            "schnee",
+            "wetter",
+            "eis"
+          ]
+        },
+        {
+          "text": "KRANK",
+          "points": 7,
+          "aliases": [
+            "arzt",
+            "erkältung",
+            "fieber"
+          ]
+        },
+        {
+          "text": "SCHLÜSSEL WEG",
+          "points": 6,
+          "aliases": [
+            "schlüssel",
+            "portemonnaie"
+          ]
+        },
+        {
+          "text": "KINDER SCHULE",
+          "points": 4,
+          "aliases": [
+            "kinder",
+            "kita",
+            "familie"
+          ]
+        },
+        {
+          "text": "AUTOPANNE",
+          "points": 4,
+          "aliases": [
+            "panne",
+            "reifen",
+            "tank leer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_q4",
+      "category": "Haushalt",
+      "question": "Welcher Gegenstand verschwindet im Haushalt ständig spurlos?",
+      "answers": [
+        {
+          "text": "FERNBEDIENUNG",
+          "points": 28,
+          "aliases": [
+            "tv",
+            "fernseher",
+            "drücker"
+          ]
+        },
+        {
+          "text": "SCHLÜSSEL",
+          "points": 24,
+          "aliases": [
+            "autoschlüssel",
+            "haustürschlüssel"
+          ]
+        },
+        {
+          "text": "SOCKEN",
+          "points": 14,
+          "aliases": [
+            "socke",
+            "strümpfe"
+          ]
+        },
+        {
+          "text": "LADEKABEL",
+          "points": 11,
+          "aliases": [
+            "kabel",
+            "ladegerät",
+            "handyladekabel"
+          ]
+        },
+        {
+          "text": "KUGELSCHREIBER",
+          "points": 8,
+          "aliases": [
+            "stift",
+            "kuli",
+            "bleistift"
+          ]
+        },
+        {
+          "text": "BRILLE",
+          "points": 6,
+          "aliases": [
+            "lesebrille",
+            "sonnenbrille"
+          ]
+        },
+        {
+          "text": "SCHERE",
+          "points": 5,
+          "aliases": [
+            "messer",
+            "klebeband"
+          ]
+        },
+        {
+          "text": "FEUERZEUG",
+          "points": 4,
+          "aliases": [
+            "kamm",
+            "lippenstift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_q5",
+      "category": "Wochenende",
+      "question": "Was machen Deutsche am liebsten an einem sonnigen Sonntag?",
+      "answers": [
+        {
+          "text": "SPAZIEREN",
+          "points": 28,
+          "aliases": [
+            "spaziergang",
+            "wandern",
+            "park",
+            "natur"
+          ]
+        },
+        {
+          "text": "KAFFEE KUCHEN",
+          "points": 20,
+          "aliases": [
+            "kuchen",
+            "kaffee",
+            "cafe",
+            "bäcker"
+          ]
+        },
+        {
+          "text": "GRILLEN",
+          "points": 15,
+          "aliases": [
+            "grill",
+            "bbq",
+            "garten"
+          ]
+        },
+        {
+          "text": "AUSSCHLAFEN",
+          "points": 12,
+          "aliases": [
+            "schlafen",
+            "bett",
+            "faulenzen"
+          ]
+        },
+        {
+          "text": "FAMILIE TREFFEN",
+          "points": 9,
+          "aliases": [
+            "familie",
+            "oma",
+            "freunde"
+          ]
+        },
+        {
+          "text": "RADFAHREN",
+          "points": 7,
+          "aliases": [
+            "fahrrad",
+            "rad",
+            "sport"
+          ]
+        },
+        {
+          "text": "EIS ESSEN",
+          "points": 5,
+          "aliases": [
+            "eis",
+            "eisdiele"
+          ]
+        },
+        {
+          "text": "TATORT SCHAUEN",
+          "points": 4,
+          "aliases": [
+            "fernsehen",
+            "tv",
+            "film"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_q6",
+      "category": "Urlaub",
+      "question": "Was nehmen Deutsche am häufigsten mit in den Sommerurlaub?",
+      "answers": [
+        {
+          "text": "SONNENCREME",
+          "points": 26,
+          "aliases": [
+            "sonnenschutz",
+            "creme"
+          ]
+        },
+        {
+          "text": "SONNENBRILLE",
+          "points": 20,
+          "aliases": [
+            "brille"
+          ]
+        },
+        {
+          "text": "BADETUCH",
+          "points": 15,
+          "aliases": [
+            "handtuch",
+            "tuch",
+            "decke"
+          ]
+        },
+        {
+          "text": "BADEHOSE",
+          "points": 12,
+          "aliases": [
+            "bikini",
+            "badeanzug",
+            "schwimmzeug"
+          ]
+        },
+        {
+          "text": "REISEPASS",
+          "points": 10,
+          "aliases": [
+            "ausweis",
+            "pass",
+            "papiere"
+          ]
+        },
+        {
+          "text": "BUCH",
+          "points": 7,
+          "aliases": [
+            "bücher",
+            "zeitschrift"
+          ]
+        },
+        {
+          "text": "KAMERA HANDY",
+          "points": 6,
+          "aliases": [
+            "kamera",
+            "handy",
+            "foto"
+          ]
+        },
+        {
+          "text": "FLIP FLOPS",
+          "points": 4,
+          "aliases": [
+            "sandalen",
+            "schuhe",
+            "schlappen"
+          ]
+        }
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "id": "pl_q1",
+      "category": "Poranek",
+      "question": "Co ludzie robią jako pierwszą rzecz zaraz po przebudzeniu?",
+      "answers": [
+        {
+          "text": "TELEFON",
+          "points": 28,
+          "aliases": [
+            "sprawdzam telefon",
+            "komórka",
+            "smartfon"
+          ]
+        },
+        {
+          "text": "KAWA",
+          "points": 22,
+          "aliases": [
+            "piję kawę",
+            "herbata",
+            "woda",
+            "picie"
+          ]
+        },
+        {
+          "text": "ŁAZIENKA",
+          "points": 16,
+          "aliases": [
+            "toaleta",
+            "wc",
+            "mycie",
+            "zęby"
+          ]
+        },
+        {
+          "text": "BUDZIK",
+          "points": 11,
+          "aliases": [
+            "wyłączam budzik",
+            "drzemka",
+            "alarm"
+          ]
+        },
+        {
+          "text": "PRZECIĄGANIE",
+          "points": 8,
+          "aliases": [
+            "ziewanie",
+            "ćwiczenia",
+            "gimnastyka"
+          ]
+        },
+        {
+          "text": "ŚCIELE ŁÓŻKO",
+          "points": 6,
+          "aliases": [
+            "łóżko",
+            "pościel",
+            "kołdra"
+          ]
+        },
+        {
+          "text": "ZEGAREK",
+          "points": 5,
+          "aliases": [
+            "godzina",
+            "czas"
+          ]
+        },
+        {
+          "text": "ŚNIADANIE",
+          "points": 4,
+          "aliases": [
+            "jedzenie",
+            "kanapka"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl_q2",
+      "category": "Kuchnia Polska",
+      "question": "Jakie jest najpopularniejsze tradycyjne polskie danie?",
+      "answers": [
+        {
+          "text": "PIEROGI",
+          "points": 32,
+          "aliases": [
+            "ruskie",
+            "pierogi ruskie"
+          ]
+        },
+        {
+          "text": "SCHABOWY",
+          "points": 22,
+          "aliases": [
+            "kotlet",
+            "kotlet schabowy",
+            "ziemniaki"
+          ]
+        },
+        {
+          "text": "BIGOS",
+          "points": 14,
+          "aliases": [
+            "kapusta"
+          ]
+        },
+        {
+          "text": "ROSÓŁ",
+          "points": 11,
+          "aliases": [
+            "zupa",
+            "pomidorowa"
+          ]
+        },
+        {
+          "text": "ŻUREK",
+          "points": 8,
+          "aliases": [
+            "żur",
+            "barszcz"
+          ]
+        },
+        {
+          "text": "GOŁĄBKI",
+          "points": 6,
+          "aliases": [
+            "kapusta z mięsem"
+          ]
+        },
+        {
+          "text": "PLACKI ZIEMN",
+          "points": 4,
+          "aliases": [
+            "placki",
+            "ziemniaczane"
+          ]
+        },
+        {
+          "text": "KROKIETY",
+          "points": 3,
+          "aliases": [
+            "barszcz z krokietem",
+            "naleśniki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl_q3",
+      "category": "Praca i Szkoła",
+      "question": "Podaj najczęstszą wymówkę spóźnienia do pracy lub szkoły.",
+      "answers": [
+        {
+          "text": "KORKI",
+          "points": 32,
+          "aliases": [
+            "korek",
+            "ruch",
+            "droga",
+            "miasto"
+          ]
+        },
+        {
+          "text": "ZASPAŁEM",
+          "points": 22,
+          "aliases": [
+            "budzik",
+            "sen",
+            "spać",
+            "zaspałam"
+          ]
+        },
+        {
+          "text": "AUTOBUS SPÓŹN",
+          "points": 14,
+          "aliases": [
+            "autobus",
+            "tramwaj",
+            "pociąg",
+            "mpk",
+            "pkp"
+          ]
+        },
+        {
+          "text": "ZŁA POGODA",
+          "points": 10,
+          "aliases": [
+            "deszcz",
+            "śnieg",
+            "mróz",
+            "pogoda"
+          ]
+        },
+        {
+          "text": "CHOROBA",
+          "points": 7,
+          "aliases": [
+            "lekarz",
+            "katar",
+            "gorączka"
+          ]
+        },
+        {
+          "text": "KLUCZE",
+          "points": 6,
+          "aliases": [
+            "zgubiłem klucze",
+            "portfel",
+            "dokumenty"
+          ]
+        },
+        {
+          "text": "AWARIA AUTA",
+          "points": 5,
+          "aliases": [
+            "auto",
+            "samochód",
+            "opona",
+            "guma"
+          ]
+        },
+        {
+          "text": "DZIECI",
+          "points": 4,
+          "aliases": [
+            "szkoła",
+            "przedszkole",
+            "rodzina"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl_q4",
+      "category": "W Domu",
+      "question": "Jaka rzecz najczęściej ginie w domu bez śladu?",
+      "answers": [
+        {
+          "text": "PILOT DO TV",
+          "points": 28,
+          "aliases": [
+            "pilot",
+            "telewizor"
+          ]
+        },
+        {
+          "text": "KLUCZE",
+          "points": 22,
+          "aliases": [
+            "klucz",
+            "kluczyki"
+          ]
+        },
+        {
+          "text": "SKARPETKI",
+          "points": 14,
+          "aliases": [
+            "skarpetka",
+            "skarpety"
+          ]
+        },
+        {
+          "text": "ŁADOWARKA",
+          "points": 12,
+          "aliases": [
+            "kabel",
+            "przewód"
+          ]
+        },
+        {
+          "text": "DŁUGOPIS",
+          "points": 9,
+          "aliases": [
+            "pióro",
+            "ołówek"
+          ]
+        },
+        {
+          "text": "OKULARY",
+          "points": 6,
+          "aliases": [
+            "okulary do czytania"
+          ]
+        },
+        {
+          "text": "NOŻYCZKI",
+          "points": 5,
+          "aliases": [
+            "taśma",
+            "grzebień"
+          ]
+        },
+        {
+          "text": "ZAPALNICZKA",
+          "points": 4,
+          "aliases": [
+            "telefon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl_q5",
+      "category": "Zakupy",
+      "question": "Co Polacy kupują w sklepie mimo że przyszli tylko po chleb?",
+      "answers": [
+        {
+          "text": "SŁODYCZE",
+          "points": 28,
+          "aliases": [
+            "czekolada",
+            "batonik",
+            "ciastka",
+            "wafel"
+          ]
+        },
+        {
+          "text": "MLEKO",
+          "points": 19,
+          "aliases": [
+            "nabiał",
+            "jogurt",
+            "ser"
+          ]
+        },
+        {
+          "text": "MASŁO",
+          "points": 14,
+          "aliases": [
+            "margaryna",
+            "smarowidło"
+          ]
+        },
+        {
+          "text": "NAPÓJ SOK",
+          "points": 11,
+          "aliases": [
+            "cola",
+            "woda",
+            "sok",
+            "napój"
+          ]
+        },
+        {
+          "text": "OWOCE",
+          "points": 9,
+          "aliases": [
+            "banan",
+            "jabłko",
+            "warzywa"
+          ]
+        },
+        {
+          "text": "CHIPSY",
+          "points": 8,
+          "aliases": [
+            "przekąski",
+            "paluszki",
+            "orzeszki"
+          ]
+        },
+        {
+          "text": "KAWA HERBATA",
+          "points": 6,
+          "aliases": [
+            "kawa",
+            "herbata"
+          ]
+        },
+        {
+          "text": "WĘDLINA",
+          "points": 5,
+          "aliases": [
+            "szynka",
+            "kiełbasa",
+            "jajka"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pl_q6",
+      "category": "Weekend",
+      "question": "Co ludzie najchętniej robią w wolny słoneczny weekend?",
+      "answers": [
+        {
+          "text": "SPACER",
+          "points": 26,
+          "aliases": [
+            "park",
+            "las",
+            "wycieczka"
+          ]
+        },
+        {
+          "text": "GRILL",
+          "points": 22,
+          "aliases": [
+            "ognisko",
+            "działka",
+            "ogród"
+          ]
+        },
+        {
+          "text": "SPANIE",
+          "points": 15,
+          "aliases": [
+            "odpoczynek",
+            "leżenie",
+            "drzemka"
+          ]
+        },
+        {
+          "text": "RODZINA",
+          "points": 12,
+          "aliases": [
+            "znajomi",
+            "goście",
+            "spotkanie"
+          ]
+        },
+        {
+          "text": "ROWER",
+          "points": 9,
+          "aliases": [
+            "sport",
+            "bieganie"
+          ]
+        },
+        {
+          "text": "KINO FILM",
+          "points": 6,
+          "aliases": [
+            "film",
+            "netflix",
+            "serial",
+            "kino"
+          ]
+        },
+        {
+          "text": "ZAKUPY",
+          "points": 5,
+          "aliases": [
+            "galeria",
+            "sklep"
+          ]
+        },
+        {
+          "text": "PLAŻA JEZIORO",
+          "points": 5,
+          "aliases": [
+            "jezioro",
+            "morze",
+            "woda",
+            "basen"
+          ]
+        }
+      ]
+    }
+  ],
+  "ban": [
+    {
+      "id": "ban_q1",
+      "category": "Rahina Semengan",
+      "question": "Indayang sambatang napi sané lumrah kalaksanayang anaké rikala wau bangun semengan!",
+      "answers": [
+        {
+          "text": "NYINGAKIN HP",
+          "points": 28,
+          "aliases": [
+            "hp",
+            "ponsel",
+            "wa",
+            "cek hp"
+          ]
+        },
+        {
+          "text": "NGINUM YÉH",
+          "points": 20,
+          "aliases": [
+            "minum",
+            "yeh",
+            "kopi",
+            "teh",
+            "air"
+          ]
+        },
+        {
+          "text": "KA KAMAR MANDI",
+          "points": 16,
+          "aliases": [
+            "manjus",
+            "mandi",
+            "wc",
+            "masugi",
+            "cuci muka"
+          ]
+        },
+        {
+          "text": "MASEMBAHYANG",
+          "points": 11,
+          "aliases": [
+            "sembahyang",
+            "ngaturang canang",
+            "canang",
+            "berdoa"
+          ]
+        },
+        {
+          "text": "NGURATANG AWAK",
+          "points": 8,
+          "aliases": [
+            "olahraga",
+            "ngulet",
+            "peregangan"
+          ]
+        },
+        {
+          "text": "NGENAHANG PASAN",
+          "points": 7,
+          "aliases": [
+            "kasur",
+            "tempat tidur",
+            "merapikan kasur"
+          ]
+        },
+        {
+          "text": "MADEMANG ALARM",
+          "points": 5,
+          "aliases": [
+            "alarm",
+            "weker"
+          ]
+        },
+        {
+          "text": "NYINGAKIN JAM",
+          "points": 5,
+          "aliases": [
+            "jam",
+            "waktu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ban_q2",
+      "category": "Ajeng-ajengan Bali",
+      "question": "Ajeng-ajengan khas Bali napi sané paling demenin kramané?",
+      "answers": [
+        {
+          "text": "BABI GULING",
+          "points": 32,
+          "aliases": [
+            "babi",
+            "beguling"
+          ]
+        },
+        {
+          "text": "AYAM BETUTU",
+          "points": 22,
+          "aliases": [
+            "betutu",
+            "ayam"
+          ]
+        },
+        {
+          "text": "NASI JINGGO",
+          "points": 14,
+          "aliases": [
+            "jinggo",
+            "nasi bungkus"
+          ]
+        },
+        {
+          "text": "SATE LILIT",
+          "points": 10,
+          "aliases": [
+            "sate",
+            "lilit"
+          ]
+        },
+        {
+          "text": "LAWAR",
+          "points": 8,
+          "aliases": [
+            "lawar bali",
+            "jukut"
+          ]
+        },
+        {
+          "text": "NASI CAMPUR",
+          "points": 6,
+          "aliases": [
+            "campur bali",
+            "nasi bali"
+          ]
+        },
+        {
+          "text": "TIPAT CANTOK",
+          "points": 4,
+          "aliases": [
+            "tipat",
+            "ketupat"
+          ]
+        },
+        {
+          "text": "RUJAK BULELENG",
+          "points": 4,
+          "aliases": [
+            "rujak",
+            "rujak kuah pindang"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ban_q3",
+      "category": "Karya & Margi",
+      "question": "Alasan napi sané paling sering anggén anaké telat teka ka kantor utawi sekolah?",
+      "answers": [
+        {
+          "text": "MACET RING MARGI",
+          "points": 32,
+          "aliases": [
+            "macet",
+            "margi",
+            "jalan macet"
+          ]
+        },
+        {
+          "text": "KASINAN BANGUN",
+          "points": 22,
+          "aliases": [
+            "kesiangan",
+            "lupa bangun",
+            "ketiduran"
+          ]
+        },
+        {
+          "text": "BAN BOCOR",
+          "points": 14,
+          "aliases": [
+            "bocor",
+            "motor rusak",
+            "mogok"
+          ]
+        },
+        {
+          "text": "SABEH AGENG",
+          "points": 10,
+          "aliases": [
+            "hujan",
+            "sabeh",
+            "ujan"
+          ]
+        },
+        {
+          "text": "SUNGKAN",
+          "points": 8,
+          "aliases": [
+            "sakit",
+            "gelem",
+            "demam"
+          ]
+        },
+        {
+          "text": "LALI KUNCI",
+          "points": 6,
+          "aliases": [
+            "kunci",
+            "dompet"
+          ]
+        },
+        {
+          "text": "WÉNTEN UPACARA",
+          "points": 4,
+          "aliases": [
+            "odalan",
+            "upacara",
+            "ngaben",
+            "acara"
+          ]
+        },
+        {
+          "text": "NGANTRE BENSIN",
+          "points": 4,
+          "aliases": [
+            "bensin",
+            "spbu",
+            "bbm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ban_q4",
+      "category": "Ring Umah",
+      "question": "Barang napi sané paling sering ilang tur sukeh alih ring jeroan umah?",
+      "answers": [
+        {
+          "text": "REMOTE TV",
+          "points": 28,
+          "aliases": [
+            "remote",
+            "remot"
+          ]
+        },
+        {
+          "text": "KUNCI MOTOR",
+          "points": 22,
+          "aliases": [
+            "kunci",
+            "kunci umah"
+          ]
+        },
+        {
+          "text": "CHARGER HP",
+          "points": 14,
+          "aliases": [
+            "charger",
+            "casan",
+            "kabel"
+          ]
+        },
+        {
+          "text": "KAOS KAKI",
+          "points": 11,
+          "aliases": [
+            "kaus kaki"
+          ]
+        },
+        {
+          "text": "PULPEN",
+          "points": 9,
+          "aliases": [
+            "pena",
+            "pensil"
+          ]
+        },
+        {
+          "text": "KACAMATA",
+          "points": 7,
+          "aliases": [
+            "kacamata"
+          ]
+        },
+        {
+          "text": "GUNTING",
+          "points": 5,
+          "aliases": [
+            "pisau",
+            "tiuk"
+          ]
+        },
+        {
+          "text": "SISIR",
+          "points": 4,
+          "aliases": [
+            "korek",
+            "sandal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ban_q5",
+      "category": "Malali",
+      "question": "Genah wisata napi ring Bali sané paling ramé katuju rikala liburan?",
+      "answers": [
+        {
+          "text": "PANTAI KUTA",
+          "points": 32,
+          "aliases": [
+            "kuta",
+            "pasih kuta"
+          ]
+        },
+        {
+          "text": "UBUD",
+          "points": 20,
+          "aliases": [
+            "gianyar",
+            "monkey forest"
+          ]
+        },
+        {
+          "text": "TANAH LOT",
+          "points": 14,
+          "aliases": [
+            "tabanan"
+          ]
+        },
+        {
+          "text": "ULUWATU",
+          "points": 10,
+          "aliases": [
+            "kecak"
+          ]
+        },
+        {
+          "text": "BEDUGUL",
+          "points": 9,
+          "aliases": [
+            "danau beratan"
+          ]
+        },
+        {
+          "text": "KINTAMANI",
+          "points": 6,
+          "aliases": [
+            "batur",
+            "gunung batur"
+          ]
+        },
+        {
+          "text": "SANUR",
+          "points": 5,
+          "aliases": [
+            "pasih sanur"
+          ]
+        },
+        {
+          "text": "CANGGU",
+          "points": 4,
+          "aliases": [
+            "seminyak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ban_q6",
+      "category": "Pajeng & Gaji",
+      "question": "Napi sané langsung katumbas anaké sasampuné gaji wau ngranjing?",
+      "answers": [
+        {
+          "text": "NAUR TAGIHAN",
+          "points": 28,
+          "aliases": [
+            "tagihan",
+            "cicilan",
+            "listrik",
+            "hutang"
+          ]
+        },
+        {
+          "text": "NAJENG JAEN",
+          "points": 20,
+          "aliases": [
+            "makan enak",
+            "makan",
+            "kuliner"
+          ]
+        },
+        {
+          "text": "MABLANJA",
+          "points": 15,
+          "aliases": [
+            "belanja",
+            "pasar",
+            "sembako"
+          ]
+        },
+        {
+          "text": "NABUNG",
+          "points": 11,
+          "aliases": [
+            "tabungan",
+            "simpan"
+          ]
+        },
+        {
+          "text": "NUMBAS BAJU",
+          "points": 9,
+          "aliases": [
+            "baju",
+            "pakaian",
+            "sepatu"
+          ]
+        },
+        {
+          "text": "NGEBENSIN",
+          "points": 7,
+          "aliases": [
+            "bensin",
+            "bbm"
+          ]
+        },
+        {
+          "text": "NGIRIM RERAMA",
+          "points": 6,
+          "aliases": [
+            "orang tua",
+            "keluarga"
+          ]
+        },
+        {
+          "text": "MALALI",
+          "points": 4,
+          "aliases": [
+            "liburan",
+            "jalan jalan"
+          ]
+        }
+      ]
+    }
+  ],
+  "btk": [
+    {
+      "id": "btk_q1",
+      "category": "Manogot",
+      "question": "Sada hama na jumolo diula halak dung baru dungo manogot!",
+      "answers": [
+        {
+          "text": "MANGIDA HP",
+          "points": 28,
+          "aliases": [
+            "hp",
+            "ponsel",
+            "cek hp",
+            "wa"
+          ]
+        },
+        {
+          "text": "MINUM AEK",
+          "points": 20,
+          "aliases": [
+            "minum",
+            "aek",
+            "kopi",
+            "teh",
+            "air"
+          ]
+        },
+        {
+          "text": "TU KAMAR MANDI",
+          "points": 16,
+          "aliases": [
+            "mandi",
+            "wc",
+            "maridi",
+            "cuci muka"
+          ]
+        },
+        {
+          "text": "MARTANGIANG",
+          "points": 12,
+          "aliases": [
+            "berdoa",
+            "tangiang",
+            "doa"
+          ]
+        },
+        {
+          "text": "MAROLAHRAGA",
+          "points": 8,
+          "aliases": [
+            "olahraga",
+            "senam",
+            "peregangan"
+          ]
+        },
+        {
+          "text": "PATURE PODOMAN",
+          "points": 6,
+          "aliases": [
+            "kasur",
+            "podoman",
+            "rapin kasur"
+          ]
+        },
+        {
+          "text": "PINTIK ALARM",
+          "points": 5,
+          "aliases": [
+            "alarm",
+            "weker"
+          ]
+        },
+        {
+          "text": "MANGIDA JAM",
+          "points": 5,
+          "aliases": [
+            "jam",
+            "waktu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "btk_q2",
+      "category": "Sipanganon Batak",
+      "question": "Sipanganon khas Batak aha do na paling tabo didai?",
+      "answers": [
+        {
+          "text": "SAKSANG",
+          "points": 28,
+          "aliases": [
+            "b2",
+            "babi",
+            "saksang babi"
+          ]
+        },
+        {
+          "text": "PANGGANG",
+          "points": 22,
+          "aliases": [
+            "babi panggang",
+            "bpk"
+          ]
+        },
+        {
+          "text": "ARSIK IKAN MAS",
+          "points": 16,
+          "aliases": [
+            "arsik",
+            "ikan mas",
+            "dekke"
+          ]
+        },
+        {
+          "text": "NANIURA",
+          "points": 12,
+          "aliases": [
+            "ikan",
+            "nani ura"
+          ]
+        },
+        {
+          "text": "DAUN UBI TUMBUK",
+          "points": 9,
+          "aliases": [
+            "daun ubi",
+            "singkong"
+          ]
+        },
+        {
+          "text": "MIE GOMAK",
+          "points": 6,
+          "aliases": [
+            "gomak",
+            "spaghetti batak"
+          ]
+        },
+        {
+          "text": "DALI NI HORBO",
+          "points": 4,
+          "aliases": [
+            "dali",
+            "keju batak"
+          ]
+        },
+        {
+          "text": "OMBUS OMBUS",
+          "points": 3,
+          "aliases": [
+            "lapet",
+            "kue batak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "btk_q3",
+      "category": "Karejo & Dalan",
+      "question": "Aha alasan ni halak molo tarlambat ro tu kantor manang sikkola?",
+      "answers": [
+        {
+          "text": "MACET DI DALAN",
+          "points": 32,
+          "aliases": [
+            "macet",
+            "dalan",
+            "jalan macet"
+          ]
+        },
+        {
+          "text": "TARLALAP MODOM",
+          "points": 22,
+          "aliases": [
+            "kesiangan",
+            "modom",
+            "ketiduran"
+          ]
+        },
+        {
+          "text": "BAN BOCOR",
+          "points": 14,
+          "aliases": [
+            "bocor",
+            "mogok",
+            "motor rusak"
+          ]
+        },
+        {
+          "text": "UDAN BOBAS",
+          "points": 10,
+          "aliases": [
+            "hujan",
+            "udan"
+          ]
+        },
+        {
+          "text": "MARSASAHIT",
+          "points": 8,
+          "aliases": [
+            "sakit",
+            "hansit",
+            "demam"
+          ]
+        },
+        {
+          "text": "LUPA KUNCI",
+          "points": 6,
+          "aliases": [
+            "kunci",
+            "dompet"
+          ]
+        },
+        {
+          "text": "PESTA ADAT",
+          "points": 4,
+          "aliases": [
+            "adat",
+            "horja",
+            "acara keluarga"
+          ]
+        },
+        {
+          "text": "MANGANTRE BENSIN",
+          "points": 4,
+          "aliases": [
+            "bensin",
+            "spbu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "btk_q4",
+      "category": "Di Bagas",
+      "question": "Barang aha do na paling jotjot mago di bagasan jabu?",
+      "answers": [
+        {
+          "text": "REMOTE TV",
+          "points": 28,
+          "aliases": [
+            "remote",
+            "remot"
+          ]
+        },
+        {
+          "text": "KUNCI JABU",
+          "points": 22,
+          "aliases": [
+            "kunci",
+            "kunci motor"
+          ]
+        },
+        {
+          "text": "CHARGER HP",
+          "points": 14,
+          "aliases": [
+            "charger",
+            "casan",
+            "kabel"
+          ]
+        },
+        {
+          "text": "KAOS KAKI",
+          "points": 11,
+          "aliases": [
+            "kaus kaki"
+          ]
+        },
+        {
+          "text": "PULPEN",
+          "points": 9,
+          "aliases": [
+            "pena",
+            "pensil"
+          ]
+        },
+        {
+          "text": "KACAMATA",
+          "points": 7,
+          "aliases": [
+            "kacamata"
+          ]
+        },
+        {
+          "text": "GUNTING",
+          "points": 5,
+          "aliases": [
+            "pisau"
+          ]
+        },
+        {
+          "text": "MANCIS",
+          "points": 4,
+          "aliases": [
+            "korek",
+            "sisir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "btk_q5",
+      "category": "Parjalanan",
+      "question": "Inganan wisata aha di Sumatra Utara na paling rame roan halak?",
+      "answers": [
+        {
+          "text": "TAO TOBA",
+          "points": 36,
+          "aliases": [
+            "danau toba",
+            "toba"
+          ]
+        },
+        {
+          "text": "SAMOSIR",
+          "points": 20,
+          "aliases": [
+            "pulau samosir",
+            "tomok",
+            "tuk tuk"
+          ]
+        },
+        {
+          "text": "BERASTAGI",
+          "points": 14,
+          "aliases": [
+            "karo"
+          ]
+        },
+        {
+          "text": "PARAPAT",
+          "points": 10,
+          "aliases": [
+            "simalungun"
+          ]
+        },
+        {
+          "text": "SIPISO PISO",
+          "points": 7,
+          "aliases": [
+            "air terjun"
+          ]
+        },
+        {
+          "text": "BALIGE",
+          "points": 5,
+          "aliases": [
+            "tarutung"
+          ]
+        },
+        {
+          "text": "BUKIT LAWANG",
+          "points": 4,
+          "aliases": [
+            "orangutan"
+          ]
+        },
+        {
+          "text": "KOTA MEDAN",
+          "points": 4,
+          "aliases": [
+            "medan",
+            "sun plaza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "btk_q6",
+      "category": "Hepe & Balanjo",
+      "question": "Aha na jumolo dituhor halak dung ro hepe gaji?",
+      "answers": [
+        {
+          "text": "GARAR TAGIHAN",
+          "points": 30,
+          "aliases": [
+            "tagihan",
+            "utang",
+            "cicilan",
+            "listrik"
+          ]
+        },
+        {
+          "text": "MANGAN TABO",
+          "points": 20,
+          "aliases": [
+            "makan enak",
+            "makan",
+            "lapo"
+          ]
+        },
+        {
+          "text": "BALANJO JABU",
+          "points": 14,
+          "aliases": [
+            "belanja",
+            "sembako",
+            "pasar"
+          ]
+        },
+        {
+          "text": "SIMPAN HEPE",
+          "points": 11,
+          "aliases": [
+            "tabungan",
+            "nabung"
+          ]
+        },
+        {
+          "text": "MANUHOR BAJU",
+          "points": 8,
+          "aliases": [
+            "baju",
+            "sepatu",
+            "pahean"
+          ]
+        },
+        {
+          "text": "ISI BENSIN",
+          "points": 7,
+          "aliases": [
+            "bensin",
+            "bbm"
+          ]
+        },
+        {
+          "text": "KIRIM NATUA TUA",
+          "points": 6,
+          "aliases": [
+            "orang tua",
+            "natua tua",
+            "keluarga"
+          ]
+        },
+        {
+          "text": "MARDALAN DALAN",
+          "points": 4,
+          "aliases": [
+            "liburan",
+            "jalan"
+          ]
+        }
+      ]
+    }
+  ],
+  "jv": [
+    {
+      "id": "jv_q1",
+      "category": "Esuk-esuk",
+      "question": "Sebutna apa sing biasa dilakoni wong pas tangi turu esuk!",
+      "answers": [
+        {
+          "text": "NDELOK HP",
+          "points": 28,
+          "aliases": [
+            "hp",
+            "cek hp",
+            "wa",
+            "ponsel"
+          ]
+        },
+        {
+          "text": "NGOMBE BANYU",
+          "points": 20,
+          "aliases": [
+            "ngombe",
+            "minum",
+            "banyu",
+            "kopi",
+            "teh"
+          ]
+        },
+        {
+          "text": "MENYANG KAMAR",
+          "points": 16,
+          "aliases": [
+            "adus",
+            "mandi",
+            "wc",
+            "raup",
+            "toilet"
+          ]
+        },
+        {
+          "text": "NDONGO",
+          "points": 11,
+          "aliases": [
+            "doa",
+            "sholat",
+            "berdoa",
+            "sembahyang"
+          ]
+        },
+        {
+          "text": "MULET",
+          "points": 8,
+          "aliases": [
+            "ngulet",
+            "olahraga",
+            "angop"
+          ]
+        },
+        {
+          "text": "NATA KASUR",
+          "points": 7,
+          "aliases": [
+            "kasur",
+            "bantal",
+            "kemul",
+            "beres"
+          ]
+        },
+        {
+          "text": "MATENI ALARM",
+          "points": 5,
+          "aliases": [
+            "alarm",
+            "weker"
+          ]
+        },
+        {
+          "text": "NDELOK JAM",
+          "points": 5,
+          "aliases": [
+            "jam",
+            "wektu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jv_q2",
+      "category": "Panganan Jawa",
+      "question": "Panganan khas Jawa apa sing paling disenengi wong?",
+      "answers": [
+        {
+          "text": "GUDEG",
+          "points": 26,
+          "aliases": [
+            "gudeg jogja"
+          ]
+        },
+        {
+          "text": "RAWON",
+          "points": 20,
+          "aliases": [
+            "rawon setan",
+            "surabaya"
+          ]
+        },
+        {
+          "text": "SOTO AYAM",
+          "points": 16,
+          "aliases": [
+            "soto",
+            "soto lamongan",
+            "soto kudus"
+          ]
+        },
+        {
+          "text": "PECEL",
+          "points": 12,
+          "aliases": [
+            "sego pecel",
+            "pecel madiun"
+          ]
+        },
+        {
+          "text": "BAKSO",
+          "points": 10,
+          "aliases": [
+            "bakso malang"
+          ]
+        },
+        {
+          "text": "SEGO LIWET",
+          "points": 7,
+          "aliases": [
+            "liwet",
+            "solo"
+          ]
+        },
+        {
+          "text": "MENDOAN",
+          "points": 5,
+          "aliases": [
+            "tempe",
+            "tempe mendoan",
+            "gorengan"
+          ]
+        },
+        {
+          "text": "LUMPIA",
+          "points": 4,
+          "aliases": [
+            "semarang",
+            "getuk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jv_q3",
+      "category": "Kerja & Dalan",
+      "question": "Alasan paling klasik wong telat teka menyang kantor utawa sekolah?",
+      "answers": [
+        {
+          "text": "MACET",
+          "points": 32,
+          "aliases": [
+            "dalan macet",
+            "lalu lintas"
+          ]
+        },
+        {
+          "text": "KAWANAN TANGI",
+          "points": 22,
+          "aliases": [
+            "kesiangan",
+            "keturon",
+            "telat tangi"
+          ]
+        },
+        {
+          "text": "BAN BOCOR",
+          "points": 14,
+          "aliases": [
+            "bocor",
+            "mogok",
+            "motor rusak"
+          ]
+        },
+        {
+          "text": "UDAN DERES",
+          "points": 10,
+          "aliases": [
+            "udan",
+            "hujan",
+            "banjir"
+          ]
+        },
+        {
+          "text": "LARA",
+          "points": 8,
+          "aliases": [
+            "sakit",
+            "masuk angin",
+            "mumet"
+          ]
+        },
+        {
+          "text": "LALI KUNCI",
+          "points": 6,
+          "aliases": [
+            "kunci",
+            "dompet"
+          ]
+        },
+        {
+          "text": "ANA REWANG",
+          "points": 4,
+          "aliases": [
+            "keluarga",
+            "kondangan",
+            "hajatan"
+          ]
+        },
+        {
+          "text": "ANTRI BENSIN",
+          "points": 4,
+          "aliases": [
+            "bensin",
+            "pertamina"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jv_q4",
+      "category": "Ning Omah",
+      "question": "Barang apa sing paling kerep ilang ning njero omah?",
+      "answers": [
+        {
+          "text": "REMOTE TV",
+          "points": 28,
+          "aliases": [
+            "remote",
+            "remot"
+          ]
+        },
+        {
+          "text": "KUNCI",
+          "points": 22,
+          "aliases": [
+            "kunci omah",
+            "kunci motor"
+          ]
+        },
+        {
+          "text": "CHARGER HP",
+          "points": 14,
+          "aliases": [
+            "charger",
+            "casan",
+            "kabel"
+          ]
+        },
+        {
+          "text": "KAOS KAKI",
+          "points": 11,
+          "aliases": [
+            "kaus kaki"
+          ]
+        },
+        {
+          "text": "PULPEN",
+          "points": 9,
+          "aliases": [
+            "pena",
+            "bolpen"
+          ]
+        },
+        {
+          "text": "KACAMATA",
+          "points": 7,
+          "aliases": [
+            "kacamata"
+          ]
+        },
+        {
+          "text": "GUNTING",
+          "points": 5,
+          "aliases": [
+            "lading",
+            "pisau"
+          ]
+        },
+        {
+          "text": "TUPPERWARE",
+          "points": 4,
+          "aliases": [
+            "wadah",
+            "korek",
+            "jungkat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jv_q5",
+      "category": "Tanggal Tuwa",
+      "question": "Panganan apa sing paling kerep dipangan pas tanggal tuwa?",
+      "answers": [
+        {
+          "text": "MIE INSTAN",
+          "points": 34,
+          "aliases": [
+            "mie",
+            "indomie",
+            "mi instan"
+          ]
+        },
+        {
+          "text": "ENDOG CEPLOK",
+          "points": 20,
+          "aliases": [
+            "endog",
+            "telur",
+            "telor",
+            "dadar"
+          ]
+        },
+        {
+          "text": "TEMPE TAHU",
+          "points": 14,
+          "aliases": [
+            "tempe",
+            "tahu"
+          ]
+        },
+        {
+          "text": "SEGO KECAP",
+          "points": 10,
+          "aliases": [
+            "sego",
+            "nasi kecap",
+            "uyah"
+          ]
+        },
+        {
+          "text": "ANGKRINGAN",
+          "points": 8,
+          "aliases": [
+            "sego kucing",
+            "warteg"
+          ]
+        },
+        {
+          "text": "SARDEN",
+          "points": 6,
+          "aliases": [
+            "ikan kaleng"
+          ]
+        },
+        {
+          "text": "ROTI TAWAR",
+          "points": 4,
+          "aliases": [
+            "roti"
+          ]
+        },
+        {
+          "text": "GORENGAN",
+          "points": 4,
+          "aliases": [
+            "bakwan",
+            "pisang goreng"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jv_q6",
+      "category": "Dhuwit Gajian",
+      "question": "Apa sing langsung dituku pas dhuwit gaji wis mlebu?",
+      "answers": [
+        {
+          "text": "MBAYAR TAGIHAN",
+          "points": 30,
+          "aliases": [
+            "tagihan",
+            "utang",
+            "cicilan",
+            "listrik"
+          ]
+        },
+        {
+          "text": "MANGAN ENAK",
+          "points": 20,
+          "aliases": [
+            "makan enak",
+            "jajan",
+            "kuliner"
+          ]
+        },
+        {
+          "text": "BLANJA BULANAN",
+          "points": 14,
+          "aliases": [
+            "belanja",
+            "sembako",
+            "pasar"
+          ]
+        },
+        {
+          "text": "CELENGAN",
+          "points": 11,
+          "aliases": [
+            "nabung",
+            "tabungan"
+          ]
+        },
+        {
+          "text": "TUKU KLAMBI",
+          "points": 8,
+          "aliases": [
+            "klambi",
+            "baju",
+            "sepatu"
+          ]
+        },
+        {
+          "text": "ISI BENSIN",
+          "points": 7,
+          "aliases": [
+            "bensin",
+            "bbm"
+          ]
+        },
+        {
+          "text": "KIRIM WONG TUWA",
+          "points": 6,
+          "aliases": [
+            "orang tua",
+            "simbah",
+            "keluarga"
+          ]
+        },
+        {
+          "text": "DOLAN",
+          "points": 4,
+          "aliases": [
+            "liburan",
+            "piknik"
+          ]
+        }
+      ]
+    }
+  ],
+  "su": [
+    {
+      "id": "su_q1",
+      "category": "Isuk-isuk",
+      "question": "Sebutkeun naon nu sok dipigawé jalma pas hudang saré isuk-isuk!",
+      "answers": [
+        {
+          "text": "NINGALI HP",
+          "points": 28,
+          "aliases": [
+            "hp",
+            "cek hp",
+            "wa",
+            "ponsel"
+          ]
+        },
+        {
+          "text": "NGINUM CAI",
+          "points": 20,
+          "aliases": [
+            "nginum",
+            "minum",
+            "cai",
+            "kopi",
+            "teh"
+          ]
+        },
+        {
+          "text": "KA KAMAR MANDI",
+          "points": 16,
+          "aliases": [
+            "mandi",
+            "wc",
+            "sibeungeut",
+            "toilet"
+          ]
+        },
+        {
+          "text": "NGADOA",
+          "points": 11,
+          "aliases": [
+            "doa",
+            "sholat",
+            "berdoa"
+          ]
+        },
+        {
+          "text": "NGULIAT",
+          "points": 8,
+          "aliases": [
+            "olahraga",
+            "ngulet",
+            "ngahuleng"
+          ]
+        },
+        {
+          "text": "MERESAN KASUR",
+          "points": 7,
+          "aliases": [
+            "kasur",
+            "bantal",
+            "simbut"
+          ]
+        },
+        {
+          "text": "MAREUMAN ALARM",
+          "points": 5,
+          "aliases": [
+            "alarm",
+            "weker"
+          ]
+        },
+        {
+          "text": "NINGALI JAM",
+          "points": 5,
+          "aliases": [
+            "jam",
+            "waktu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_q2",
+      "category": "Kadaharan Sunda",
+      "question": "Kadaharan has Sunda naon anu pangdipikaresepna?",
+      "answers": [
+        {
+          "text": "SEBLAK",
+          "points": 26,
+          "aliases": [
+            "seblak bandung"
+          ]
+        },
+        {
+          "text": "BATAGOR",
+          "points": 20,
+          "aliases": [
+            "siomay",
+            "baso tahu"
+          ]
+        },
+        {
+          "text": "NASI LIWET",
+          "points": 16,
+          "aliases": [
+            "sangu liwet",
+            "liwet"
+          ]
+        },
+        {
+          "text": "KAREDOK",
+          "points": 12,
+          "aliases": [
+            "lotek",
+            "lalab"
+          ]
+        },
+        {
+          "text": "SURABI",
+          "points": 9,
+          "aliases": [
+            "serabi",
+            "peuyeum"
+          ]
+        },
+        {
+          "text": "SOTO BANDUNG",
+          "points": 7,
+          "aliases": [
+            "soto"
+          ]
+        },
+        {
+          "text": "CIRENG",
+          "points": 6,
+          "aliases": [
+            "cimol",
+            "cilok",
+            "bala bala"
+          ]
+        },
+        {
+          "text": "MIE KOCOK",
+          "points": 4,
+          "aliases": [
+            "empal gentong",
+            "tahu gejrot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_q3",
+      "category": "Gawé & Jalan",
+      "question": "Alesan naon anu pangseringna dipaké lamun telat ka kantor atanapi sakola?",
+      "answers": [
+        {
+          "text": "MACET",
+          "points": 32,
+          "aliases": [
+            "jalan macet",
+            "lalu lintas"
+          ]
+        },
+        {
+          "text": "KABEURANGAN",
+          "points": 22,
+          "aliases": [
+            "kesiangan",
+            "telat hudang",
+            "kerek"
+          ]
+        },
+        {
+          "text": "BAN BOCOR",
+          "points": 14,
+          "aliases": [
+            "bocor",
+            "mogok",
+            "motor ruksak"
+          ]
+        },
+        {
+          "text": "HUJAN GEDE",
+          "points": 10,
+          "aliases": [
+            "hujan",
+            "banjir"
+          ]
+        },
+        {
+          "text": "GEURING",
+          "points": 8,
+          "aliases": [
+            "sakit",
+            "rieut",
+            "muriang"
+          ]
+        },
+        {
+          "text": "POHO KONCI",
+          "points": 6,
+          "aliases": [
+            "konci",
+            "kunci",
+            "dompet"
+          ]
+        },
+        {
+          "text": "AYA KAPERLUAN",
+          "points": 4,
+          "aliases": [
+            "kulawarga",
+            "keluarga",
+            "kondangan"
+          ]
+        },
+        {
+          "text": "ANTRI BENSIN",
+          "points": 4,
+          "aliases": [
+            "bensin",
+            "bbm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_q4",
+      "category": "Di Imah",
+      "question": "Barang naon anu pangseringna leungit di jero imah?",
+      "answers": [
+        {
+          "text": "REMOTE TV",
+          "points": 28,
+          "aliases": [
+            "remote",
+            "remot"
+          ]
+        },
+        {
+          "text": "KONCI IMAH",
+          "points": 22,
+          "aliases": [
+            "kunci",
+            "konci",
+            "konci motor"
+          ]
+        },
+        {
+          "text": "CHARGER HP",
+          "points": 14,
+          "aliases": [
+            "charger",
+            "casan",
+            "kabel"
+          ]
+        },
+        {
+          "text": "KAOS KAKI",
+          "points": 11,
+          "aliases": [
+            "kaus kaki"
+          ]
+        },
+        {
+          "text": "PULPEN",
+          "points": 9,
+          "aliases": [
+            "pena",
+            "patlot"
+          ]
+        },
+        {
+          "text": "KACAMATA",
+          "points": 7,
+          "aliases": [
+            "tasma"
+          ]
+        },
+        {
+          "text": "GUNTING",
+          "points": 5,
+          "aliases": [
+            "peso"
+          ]
+        },
+        {
+          "text": "SISIR",
+          "points": 4,
+          "aliases": [
+            "pameteng",
+            "korek",
+            "sendok"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_q5",
+      "category": "Tanggal Kolot",
+      "question": "Kadaharan naon anu sok didahar pas tanggal kolot?",
+      "answers": [
+        {
+          "text": "MIE INSTAN",
+          "points": 34,
+          "aliases": [
+            "mie",
+            "indomie",
+            "mi instan"
+          ]
+        },
+        {
+          "text": "ENDOG CEPLOK",
+          "points": 20,
+          "aliases": [
+            "endog",
+            "telur",
+            "dadar"
+          ]
+        },
+        {
+          "text": "TEMPE TAHU",
+          "points": 14,
+          "aliases": [
+            "tempe",
+            "tahu"
+          ]
+        },
+        {
+          "text": "SANGU KECAP",
+          "points": 10,
+          "aliases": [
+            "nasi kecap",
+            "sangu",
+            "uyah"
+          ]
+        },
+        {
+          "text": "WARTEG",
+          "points": 8,
+          "aliases": [
+            "nasi bungkus"
+          ]
+        },
+        {
+          "text": "SARDEN",
+          "points": 6,
+          "aliases": [
+            "lauk kaleng"
+          ]
+        },
+        {
+          "text": "ROTI TAWAR",
+          "points": 4,
+          "aliases": [
+            "roti"
+          ]
+        },
+        {
+          "text": "GORENGAN",
+          "points": 4,
+          "aliases": [
+            "bala bala",
+            "gehu",
+            "comro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su_q6",
+      "category": "Gajian",
+      "question": "Naon anu langsung dibeuli pas duit gaji kakara asup?",
+      "answers": [
+        {
+          "text": "MAYAR TAGIHAN",
+          "points": 30,
+          "aliases": [
+            "tagihan",
+            "hutang",
+            "cicilan",
+            "listrik"
+          ]
+        },
+        {
+          "text": "TUANG ENAK",
+          "points": 20,
+          "aliases": [
+            "makan enak",
+            "dahar",
+            "jajan"
+          ]
+        },
+        {
+          "text": "BALANJA BULANAN",
+          "points": 14,
+          "aliases": [
+            "belanja",
+            "sembako",
+            "pasar"
+          ]
+        },
+        {
+          "text": "NABUNG",
+          "points": 11,
+          "aliases": [
+            "tabungan",
+            "celengan"
+          ]
+        },
+        {
+          "text": "MEULI BAJU",
+          "points": 8,
+          "aliases": [
+            "baju",
+            "sapatu",
+            "acuk"
+          ]
+        },
+        {
+          "text": "EUSI BENSIN",
+          "points": 7,
+          "aliases": [
+            "bensin",
+            "bbm"
+          ]
+        },
+        {
+          "text": "KIRIM KOLOT",
+          "points": 6,
+          "aliases": [
+            "orang tua",
+            "kolot",
+            "indung"
+          ]
+        },
+        {
+          "text": "ULIN ULIN",
+          "points": 4,
+          "aliases": [
+            "liburan",
+            "piknik",
+            "jalan jalan"
+          ]
+        }
+      ]
+    }
+  ],
+  "min": [
+    {
+      "id": "min_q1",
+      "category": "Pagi Hari",
+      "question": "Sabuikan apo nan biaso dikarajoan urang katiko baru jago pagi!",
+      "answers": [
+        {
+          "text": "CALIAK HP",
+          "points": 28,
+          "aliases": [
+            "hp",
+            "cek hp",
+            "wa",
+            "ponsel"
+          ]
+        },
+        {
+          "text": "MINUM AIA",
+          "points": 20,
+          "aliases": [
+            "minum",
+            "aia",
+            "kopi",
+            "teh",
+            "air"
+          ]
+        },
+        {
+          "text": "KA KAMAR MANDI",
+          "points": 16,
+          "aliases": [
+            "mandi",
+            "wc",
+            "cuci muka",
+            "toilet"
+          ]
+        },
+        {
+          "text": "BADOA",
+          "points": 11,
+          "aliases": [
+            "doa",
+            "sumbayang",
+            "sholat"
+          ]
+        },
+        {
+          "text": "MANUNGGUANG",
+          "points": 8,
+          "aliases": [
+            "ngulet",
+            "olahraga",
+            "peregangan"
+          ]
+        },
+        {
+          "text": "MARAPIAN KASUA",
+          "points": 7,
+          "aliases": [
+            "kasua",
+            "kasur",
+            "bantal"
+          ]
+        },
+        {
+          "text": "MATIAN ALARM",
+          "points": 5,
+          "aliases": [
+            "alarm",
+            "weker"
+          ]
+        },
+        {
+          "text": "CALIAK JAM",
+          "points": 5,
+          "aliases": [
+            "jam",
+            "waktu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min_q2",
+      "category": "Makanan Minang",
+      "question": "Lauk khas Padang apo nan paliang lamak jo dicari urang?",
+      "answers": [
+        {
+          "text": "RENDANG",
+          "points": 34,
+          "aliases": [
+            "randang"
+          ]
+        },
+        {
+          "text": "AYAM POP",
+          "points": 18,
+          "aliases": [
+            "ayam"
+          ]
+        },
+        {
+          "text": "DENDENG BALADO",
+          "points": 14,
+          "aliases": [
+            "dendeng",
+            "balado"
+          ]
+        },
+        {
+          "text": "SATE PADANG",
+          "points": 10,
+          "aliases": [
+            "sate"
+          ]
+        },
+        {
+          "text": "GULAI TUNJANG",
+          "points": 8,
+          "aliases": [
+            "tunjang",
+            "kikil",
+            "gulai"
+          ]
+        },
+        {
+          "text": "AYAM GULAI",
+          "points": 6,
+          "aliases": [
+            "gulai ayam"
+          ]
+        },
+        {
+          "text": "TELUR DADAR",
+          "points": 5,
+          "aliases": [
+            "talua",
+            "talua dadar"
+          ]
+        },
+        {
+          "text": "SAMBAL IJO",
+          "points": 5,
+          "aliases": [
+            "sambalado",
+            "cabe ijo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min_q3",
+      "category": "Karajo & Jalan",
+      "question": "Alasan apo nan paliang klasik urang talambek tibo ka kantua atau sikola?",
+      "answers": [
+        {
+          "text": "MACET DI JALAN",
+          "points": 32,
+          "aliases": [
+            "macet",
+            "lalu lintas"
+          ]
+        },
+        {
+          "text": "KASIANGAN JAGO",
+          "points": 22,
+          "aliases": [
+            "kesiangan",
+            "jago",
+            "talambek"
+          ]
+        },
+        {
+          "text": "BAN BOCOR",
+          "points": 14,
+          "aliases": [
+            "bocor",
+            "mogok",
+            "oto rusak"
+          ]
+        },
+        {
+          "text": "HUJAN LABEK",
+          "points": 10,
+          "aliases": [
+            "hujan",
+            "ujan"
+          ]
+        },
+        {
+          "text": "SAKIK",
+          "points": 8,
+          "aliases": [
+            "sakit",
+            "damam",
+            "pusing"
+          ]
+        },
+        {
+          "text": "LUPO KUNCI",
+          "points": 6,
+          "aliases": [
+            "kunci",
+            "dompet"
+          ]
+        },
+        {
+          "text": "ADO BARALEK",
+          "points": 4,
+          "aliases": [
+            "baralek",
+            "kondangan",
+            "keluarga"
+          ]
+        },
+        {
+          "text": "ANTRI BENSIN",
+          "points": 4,
+          "aliases": [
+            "bensin",
+            "bbm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min_q4",
+      "category": "Di Rumah",
+      "question": "Banda apo nan paliang acok hilang di dalam rumah?",
+      "answers": [
+        {
+          "text": "REMOTE TV",
+          "points": 28,
+          "aliases": [
+            "remote",
+            "remot"
+          ]
+        },
+        {
+          "text": "KUNCI RUMAH",
+          "points": 22,
+          "aliases": [
+            "kunci",
+            "kunci oto",
+            "kunci motor"
+          ]
+        },
+        {
+          "text": "CHARGER HP",
+          "points": 14,
+          "aliases": [
+            "charger",
+            "casan",
+            "kabel"
+          ]
+        },
+        {
+          "text": "KAOS KAKI",
+          "points": 11,
+          "aliases": [
+            "kaus kaki"
+          ]
+        },
+        {
+          "text": "PULPEN",
+          "points": 9,
+          "aliases": [
+            "pena",
+            "pensil"
+          ]
+        },
+        {
+          "text": "KACAMATO",
+          "points": 7,
+          "aliases": [
+            "kacamata"
+          ]
+        },
+        {
+          "text": "GUNTIANG",
+          "points": 5,
+          "aliases": [
+            "gunting",
+            "pisau"
+          ]
+        },
+        {
+          "text": "SISEK",
+          "points": 4,
+          "aliases": [
+            "sisir",
+            "mancis",
+            "korek"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min_q5",
+      "category": "Tanggal Tuo",
+      "question": "Makanan apo nan paliang acok dimakan pas tanggal tuo?",
+      "answers": [
+        {
+          "text": "MIE INSTAN",
+          "points": 34,
+          "aliases": [
+            "mie",
+            "indomie",
+            "mi"
+          ]
+        },
+        {
+          "text": "TALUA CEPLOK",
+          "points": 20,
+          "aliases": [
+            "talua",
+            "telur",
+            "dadar"
+          ]
+        },
+        {
+          "text": "TEMPE TAHU",
+          "points": 14,
+          "aliases": [
+            "tempe",
+            "tahu"
+          ]
+        },
+        {
+          "text": "NASI KECAP",
+          "points": 10,
+          "aliases": [
+            "nasi",
+            "kecap",
+            "garam"
+          ]
+        },
+        {
+          "text": "LAPAU",
+          "points": 8,
+          "aliases": [
+            "warteg",
+            "nasi bungkus"
+          ]
+        },
+        {
+          "text": "SARDEN",
+          "points": 6,
+          "aliases": [
+            "ikan kaleng"
+          ]
+        },
+        {
+          "text": "ROTI TAWAR",
+          "points": 4,
+          "aliases": [
+            "roti"
+          ]
+        },
+        {
+          "text": "GORENGAN",
+          "points": 4,
+          "aliases": [
+            "pisang goreng",
+            "sala lauak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "min_q6",
+      "category": "Pitih Gaji",
+      "question": "Apo nan langsuang dibali pas pitih gaji baru masuak?",
+      "answers": [
+        {
+          "text": "BAYIA TAGIHAN",
+          "points": 30,
+          "aliases": [
+            "tagihan",
+            "utang",
+            "cicilan",
+            "listrik"
+          ]
+        },
+        {
+          "text": "MAKAN LAMAK",
+          "points": 20,
+          "aliases": [
+            "makan enak",
+            "makan",
+            "lamak"
+          ]
+        },
+        {
+          "text": "BALANJO BULANAN",
+          "points": 14,
+          "aliases": [
+            "belanja",
+            "sembako",
+            "pasa"
+          ]
+        },
+        {
+          "text": "TABUNGAN",
+          "points": 11,
+          "aliases": [
+            "nabung",
+            "simpan pitih"
+          ]
+        },
+        {
+          "text": "BALI BAJU",
+          "points": 8,
+          "aliases": [
+            "baju",
+            "sapatu",
+            "sepatu"
+          ]
+        },
+        {
+          "text": "ISI BENSIN",
+          "points": 7,
+          "aliases": [
+            "bensin",
+            "bbm"
+          ]
+        },
+        {
+          "text": "KIRIM URANG TUO",
+          "points": 6,
+          "aliases": [
+            "orang tua",
+            "amak",
+            "abak"
+          ]
+        },
+        {
+          "text": "RAUN RAUN",
+          "points": 4,
+          "aliases": [
+            "liburan",
+            "jalan jalan"
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+FAST_MONEY_BY_LANG: Dict[str, List[dict]] = {
+  "id": [
+    {
+      "id": "fm1",
+      "title": "Set 1 — Klasik Nusantara",
+      "questions": [
+        {
+          "id": "fm1_1",
+          "question": "Sebutkan minuman panas favorit saat hujan turun!",
+          "answers": [
+            {
+              "text": "KOPI",
+              "points": 34,
+              "aliases": [
+                "kopi hitam",
+                "kopi susu",
+                "tubruk"
+              ]
+            },
+            {
+              "text": "TEH HANGAT",
+              "points": 28,
+              "aliases": [
+                "teh",
+                "teh manis",
+                "teh tawar"
+              ]
+            },
+            {
+              "text": "WEDANG JAHE",
+              "points": 16,
+              "aliases": [
+                "jahe",
+                "bandrek",
+                "bajigur",
+                "sekoteng"
+              ]
+            },
+            {
+              "text": "COKLAT",
+              "points": 12,
+              "aliases": [
+                "coklat panas",
+                "cokelat",
+                "milo",
+                "susu coklat"
+              ]
+            },
+            {
+              "text": "SUSU HANGAT",
+              "points": 10,
+              "aliases": [
+                "susu",
+                "stmc",
+                "jahe susu"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm1_2",
+          "question": "Sebutkan nama kota di Indonesia yang terkenal wisata kulinernya!",
+          "answers": [
+            {
+              "text": "BANDUNG",
+              "points": 30,
+              "aliases": [
+                "bdg"
+              ]
+            },
+            {
+              "text": "YOGYAKARTA",
+              "points": 28,
+              "aliases": [
+                "jogja",
+                "yogya",
+                "djogja"
+              ]
+            },
+            {
+              "text": "SEMARANG",
+              "points": 14,
+              "aliases": []
+            },
+            {
+              "text": "SOLO",
+              "points": 12,
+              "aliases": [
+                "surakarta"
+              ]
+            },
+            {
+              "text": "SURABAYA",
+              "points": 10,
+              "aliases": [
+                "sby"
+              ]
+            },
+            {
+              "text": "PADANG",
+              "points": 6,
+              "aliases": [
+                "makassar",
+                "medan",
+                "palembang"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm1_3",
+          "question": "Berapa jam ideal waktu tidur orang dewasa setiap malam?",
+          "answers": [
+            {
+              "text": "8 JAM",
+              "points": 42,
+              "aliases": [
+                "8",
+                "delapan",
+                "delapan jam"
+              ]
+            },
+            {
+              "text": "7 JAM",
+              "points": 28,
+              "aliases": [
+                "7",
+                "tujuh",
+                "tujuh jam"
+              ]
+            },
+            {
+              "text": "6 JAM",
+              "points": 18,
+              "aliases": [
+                "6",
+                "enam",
+                "enam jam"
+              ]
+            },
+            {
+              "text": "9 JAM",
+              "points": 8,
+              "aliases": [
+                "9",
+                "sembilan"
+              ]
+            },
+            {
+              "text": "5 JAM",
+              "points": 4,
+              "aliases": [
+                "5",
+                "lima"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm1_4",
+          "question": "Sebutkan buah yang kulitnya berwarna kuning saat matang!",
+          "answers": [
+            {
+              "text": "PISANG",
+              "points": 48,
+              "aliases": []
+            },
+            {
+              "text": "MANGGA",
+              "points": 20,
+              "aliases": []
+            },
+            {
+              "text": "NANAS",
+              "points": 14,
+              "aliases": []
+            },
+            {
+              "text": "LEMON",
+              "points": 10,
+              "aliases": [
+                "jeruk",
+                "belimbing"
+              ]
+            },
+            {
+              "text": "PEPAYA",
+              "points": 8,
+              "aliases": [
+                "melon",
+                "durian"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm1_5",
+          "question": "Sebutkan warna yang paling sering dipakai untuk mobil di jalanan!",
+          "answers": [
+            {
+              "text": "HITAM",
+              "points": 36,
+              "aliases": [
+                "black"
+              ]
+            },
+            {
+              "text": "PUTIH",
+              "points": 32,
+              "aliases": [
+                "white"
+              ]
+            },
+            {
+              "text": "SILVER",
+              "points": 16,
+              "aliases": [
+                "perak",
+                "abu",
+                "abu abu"
+              ]
+            },
+            {
+              "text": "MERAH",
+              "points": 10,
+              "aliases": [
+                "red"
+              ]
+            },
+            {
+              "text": "BIRU",
+              "points": 6,
+              "aliases": [
+                "blue"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fm2",
+      "title": "Set 2 — Harian & Santai",
+      "questions": [
+        {
+          "id": "fm2_1",
+          "question": "Sebutkan lauk pendamping yang hampir selalu ada bersama nasi goreng!",
+          "answers": [
+            {
+              "text": "TELUR",
+              "points": 40,
+              "aliases": [
+                "telor",
+                "ceplok",
+                "dadar"
+              ]
+            },
+            {
+              "text": "KERUPUK",
+              "points": 26,
+              "aliases": [
+                "krupuk",
+                "emping"
+              ]
+            },
+            {
+              "text": "AYAM SUWIR",
+              "points": 16,
+              "aliases": [
+                "ayam",
+                "sosis",
+                "bakso"
+              ]
+            },
+            {
+              "text": "TIMUN",
+              "points": 10,
+              "aliases": [
+                "acar",
+                "tomat"
+              ]
+            },
+            {
+              "text": "BAWANG GOR",
+              "points": 8,
+              "aliases": [
+                "bawang goreng",
+                "sambal"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm2_2",
+          "question": "Sebutkan hewan yang sering dipelihara di rumah!",
+          "answers": [
+            {
+              "text": "KUCING",
+              "points": 46,
+              "aliases": [
+                "cat"
+              ]
+            },
+            {
+              "text": "ANJING",
+              "points": 24,
+              "aliases": [
+                "dog"
+              ]
+            },
+            {
+              "text": "IKAN",
+              "points": 14,
+              "aliases": [
+                "cupang",
+                "koi",
+                "akuarium"
+              ]
+            },
+            {
+              "text": "BURUNG",
+              "points": 10,
+              "aliases": [
+                "lovebird",
+                "kenari"
+              ]
+            },
+            {
+              "text": "HAMSTER",
+              "points": 6,
+              "aliases": [
+                "kelinci",
+                "kura kura"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm2_3",
+          "question": "Sebutkan bagian tubuh yang paling sering pegal setelah kerja!",
+          "answers": [
+            {
+              "text": "PUNGGUNG",
+              "points": 34,
+              "aliases": [
+                "pinggang",
+                "belakang"
+              ]
+            },
+            {
+              "text": "LEHER",
+              "points": 26,
+              "aliases": [
+                "tengkuk"
+              ]
+            },
+            {
+              "text": "BAHU",
+              "points": 18,
+              "aliases": [
+                "pundak"
+              ]
+            },
+            {
+              "text": "KAKI",
+              "points": 14,
+              "aliases": [
+                "betis",
+                "telapak"
+              ]
+            },
+            {
+              "text": "MATA",
+              "points": 8,
+              "aliases": [
+                "kepala",
+                "tangan"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm2_4",
+          "question": "Sebutkan benda yang wajib dibawa saat pergi ke pantai!",
+          "answers": [
+            {
+              "text": "KACAMATA",
+              "points": 32,
+              "aliases": [
+                "kacamata hitam",
+                "sunglasses"
+              ]
+            },
+            {
+              "text": "SUNSCREEN",
+              "points": 26,
+              "aliases": [
+                "sunblock",
+                "tabir surya"
+              ]
+            },
+            {
+              "text": "SANDAL",
+              "points": 18,
+              "aliases": [
+                "sendal",
+                "jepit"
+              ]
+            },
+            {
+              "text": "TOPI",
+              "points": 14,
+              "aliases": [
+                "baju ganti",
+                "handuk"
+              ]
+            },
+            {
+              "text": "KAMERA HP",
+              "points": 10,
+              "aliases": [
+                "hp",
+                "kamera",
+                "tikar"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm2_5",
+          "question": "Sebutkan nama hari yang paling ditunggu pekerja kantoran!",
+          "answers": [
+            {
+              "text": "SABTU",
+              "points": 38,
+              "aliases": [
+                "weekend"
+              ]
+            },
+            {
+              "text": "JUMAT",
+              "points": 32,
+              "aliases": [
+                "tgif"
+              ]
+            },
+            {
+              "text": "MINGGU",
+              "points": 22,
+              "aliases": [
+                "ahad"
+              ]
+            },
+            {
+              "text": "SENIN",
+              "points": 5,
+              "aliases": []
+            },
+            {
+              "text": "KAMIS",
+              "points": 3,
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "en-US": [
+    {
+      "id": "fm_en_us_1",
+      "title": "Set 1 — American Classic",
+      "questions": [
+        {
+          "id": "fm_en_us_1_1",
+          "question": "Name a hot drink people love on a cold winter day.",
+          "answers": [
+            {
+              "text": "HOT COCOA",
+              "points": 36,
+              "aliases": [
+                "chocolate",
+                "cocoa",
+                "hot chocolate"
+              ]
+            },
+            {
+              "text": "COFFEE",
+              "points": 34,
+              "aliases": [
+                "latte",
+                "espresso"
+              ]
+            },
+            {
+              "text": "TEA",
+              "points": 16,
+              "aliases": [
+                "green tea",
+                "chai"
+              ]
+            },
+            {
+              "text": "APPLE CIDER",
+              "points": 10,
+              "aliases": [
+                "cider"
+              ]
+            },
+            {
+              "text": "SOUP",
+              "points": 4,
+              "aliases": [
+                "broth"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_en_us_1_2",
+          "question": "Name a big US city famous for tourism.",
+          "answers": [
+            {
+              "text": "NEW YORK",
+              "points": 42,
+              "aliases": [
+                "nyc",
+                "manhattan"
+              ]
+            },
+            {
+              "text": "LOS ANGELES",
+              "points": 20,
+              "aliases": [
+                "la",
+                "hollywood"
+              ]
+            },
+            {
+              "text": "LAS VEGAS",
+              "points": 16,
+              "aliases": [
+                "vegas"
+              ]
+            },
+            {
+              "text": "CHICAGO",
+              "points": 12,
+              "aliases": []
+            },
+            {
+              "text": "MIAMI",
+              "points": 10,
+              "aliases": [
+                "orlando"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_en_us_1_3",
+          "question": "How many hours of sleep should adults get every night?",
+          "answers": [
+            {
+              "text": "8 HOURS",
+              "points": 48,
+              "aliases": [
+                "8",
+                "eight"
+              ]
+            },
+            {
+              "text": "7 HOURS",
+              "points": 28,
+              "aliases": [
+                "7",
+                "seven"
+              ]
+            },
+            {
+              "text": "6 HOURS",
+              "points": 14,
+              "aliases": [
+                "6",
+                "six"
+              ]
+            },
+            {
+              "text": "9 HOURS",
+              "points": 6,
+              "aliases": [
+                "9",
+                "nine"
+              ]
+            },
+            {
+              "text": "5 HOURS",
+              "points": 4,
+              "aliases": [
+                "5",
+                "five"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_en_us_1_4",
+          "question": "Name a yellow fruit.",
+          "answers": [
+            {
+              "text": "BANANA",
+              "points": 54,
+              "aliases": []
+            },
+            {
+              "text": "LEMON",
+              "points": 22,
+              "aliases": []
+            },
+            {
+              "text": "PINEAPPLE",
+              "points": 12,
+              "aliases": []
+            },
+            {
+              "text": "MANGO",
+              "points": 8,
+              "aliases": []
+            },
+            {
+              "text": "GRAPEFRUIT",
+              "points": 4,
+              "aliases": []
+            }
+          ]
+        },
+        {
+          "id": "fm_en_us_1_5",
+          "question": "Name the most popular color for a car.",
+          "answers": [
+            {
+              "text": "BLACK",
+              "points": 34,
+              "aliases": []
+            },
+            {
+              "text": "WHITE",
+              "points": 30,
+              "aliases": []
+            },
+            {
+              "text": "SILVER",
+              "points": 18,
+              "aliases": [
+                "gray",
+                "grey"
+              ]
+            },
+            {
+              "text": "RED",
+              "points": 12,
+              "aliases": []
+            },
+            {
+              "text": "BLUE",
+              "points": 6,
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "en-GB": [
+    {
+      "id": "fm_en_gb_1",
+      "title": "Set 1 — British Classic",
+      "questions": [
+        {
+          "id": "fm_en_gb_1_1",
+          "question": "Name a favourite hot drink on a rainy British afternoon.",
+          "answers": [
+            {
+              "text": "TEA",
+              "points": 48,
+              "aliases": [
+                "cuppa",
+                "builders tea",
+                "brew"
+              ]
+            },
+            {
+              "text": "COFFEE",
+              "points": 28,
+              "aliases": [
+                "latte"
+              ]
+            },
+            {
+              "text": "HOT CHOC",
+              "points": 14,
+              "aliases": [
+                "hot chocolate",
+                "cocoa"
+              ]
+            },
+            {
+              "text": "BOVRIL",
+              "points": 6,
+              "aliases": [
+                "soup"
+              ]
+            },
+            {
+              "text": "LEMONADE",
+              "points": 4,
+              "aliases": [
+                "mulled wine"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_en_gb_1_2",
+          "question": "Name a UK city tourists love to visit.",
+          "answers": [
+            {
+              "text": "LONDON",
+              "points": 48,
+              "aliases": []
+            },
+            {
+              "text": "EDINBURGH",
+              "points": 20,
+              "aliases": []
+            },
+            {
+              "text": "MANCHESTER",
+              "points": 12,
+              "aliases": []
+            },
+            {
+              "text": "BATH",
+              "points": 10,
+              "aliases": [
+                "york",
+                "oxford"
+              ]
+            },
+            {
+              "text": "LIVERPOOL",
+              "points": 10,
+              "aliases": []
+            }
+          ]
+        },
+        {
+          "id": "fm_en_gb_1_3",
+          "question": "Name a biscuit people dunk in tea.",
+          "answers": [
+            {
+              "text": "DIGESTIVE",
+              "points": 40,
+              "aliases": [
+                "chocolate digestive"
+              ]
+            },
+            {
+              "text": "RICH TEA",
+              "points": 24,
+              "aliases": []
+            },
+            {
+              "text": "HOBNOB",
+              "points": 16,
+              "aliases": []
+            },
+            {
+              "text": "BOURBON",
+              "points": 12,
+              "aliases": []
+            },
+            {
+              "text": "CUSTARD CR",
+              "points": 8,
+              "aliases": [
+                "custard cream",
+                "shortbread"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_en_gb_1_4",
+          "question": "Name a yellow fruit.",
+          "answers": [
+            {
+              "text": "BANANA",
+              "points": 52,
+              "aliases": []
+            },
+            {
+              "text": "LEMON",
+              "points": 24,
+              "aliases": []
+            },
+            {
+              "text": "PINEAPPLE",
+              "points": 12,
+              "aliases": []
+            },
+            {
+              "text": "MANGO",
+              "points": 8,
+              "aliases": []
+            },
+            {
+              "text": "MELON",
+              "points": 4,
+              "aliases": []
+            }
+          ]
+        },
+        {
+          "id": "fm_en_gb_1_5",
+          "question": "Name the day of the week everyone waits for.",
+          "answers": [
+            {
+              "text": "FRIDAY",
+              "points": 44,
+              "aliases": []
+            },
+            {
+              "text": "SATURDAY",
+              "points": 36,
+              "aliases": []
+            },
+            {
+              "text": "SUNDAY",
+              "points": 14,
+              "aliases": []
+            },
+            {
+              "text": "THURSDAY",
+              "points": 4,
+              "aliases": []
+            },
+            {
+              "text": "MONDAY",
+              "points": 2,
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "de": [
+    {
+      "id": "fm_de_1",
+      "title": "Set 1 — Familienduell Klassik",
+      "questions": [
+        {
+          "id": "fm_de_1_1",
+          "question": "Nennen Sie ein beliebtes Heißgetränk an einem kalten Tag!",
+          "answers": [
+            {
+              "text": "KAFFEE",
+              "points": 40,
+              "aliases": [
+                "espresso",
+                "cappuccino"
+              ]
+            },
+            {
+              "text": "TEE",
+              "points": 30,
+              "aliases": [
+                "kräutertee",
+                "schwarztee"
+              ]
+            },
+            {
+              "text": "KAKAO",
+              "points": 16,
+              "aliases": [
+                "heiße schokolade"
+              ]
+            },
+            {
+              "text": "GLÜHWEIN",
+              "points": 10,
+              "aliases": [
+                "punsch"
+              ]
+            },
+            {
+              "text": "MILCH",
+              "points": 4,
+              "aliases": [
+                "heiße milch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_de_1_2",
+          "question": "Nennen Sie eine große deutsche Stadt!",
+          "answers": [
+            {
+              "text": "BERLIN",
+              "points": 38,
+              "aliases": []
+            },
+            {
+              "text": "HAMBURG",
+              "points": 22,
+              "aliases": []
+            },
+            {
+              "text": "MÜNCHEN",
+              "points": 20,
+              "aliases": [
+                "muenchen"
+              ]
+            },
+            {
+              "text": "KÖLN",
+              "points": 12,
+              "aliases": [
+                "koeln"
+              ]
+            },
+            {
+              "text": "FRANKFURT",
+              "points": 8,
+              "aliases": []
+            }
+          ]
+        },
+        {
+          "id": "fm_de_1_3",
+          "question": "Wie viele Stunden schlafen Erwachsene idealerweise?",
+          "answers": [
+            {
+              "text": "8 STUNDEN",
+              "points": 46,
+              "aliases": [
+                "8",
+                "acht"
+              ]
+            },
+            {
+              "text": "7 STUNDEN",
+              "points": 28,
+              "aliases": [
+                "7",
+                "sieben"
+              ]
+            },
+            {
+              "text": "6 STUNDEN",
+              "points": 14,
+              "aliases": [
+                "6",
+                "sechs"
+              ]
+            },
+            {
+              "text": "9 STUNDEN",
+              "points": 8,
+              "aliases": [
+                "9",
+                "neun"
+              ]
+            },
+            {
+              "text": "5 STUNDEN",
+              "points": 4,
+              "aliases": [
+                "5",
+                "fünf"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_de_1_4",
+          "question": "Nennen Sie eine gelbe Frucht!",
+          "answers": [
+            {
+              "text": "BANANE",
+              "points": 52,
+              "aliases": []
+            },
+            {
+              "text": "ZITRONE",
+              "points": 24,
+              "aliases": []
+            },
+            {
+              "text": "ANANAS",
+              "points": 12,
+              "aliases": []
+            },
+            {
+              "text": "MANGO",
+              "points": 8,
+              "aliases": []
+            },
+            {
+              "text": "MELONE",
+              "points": 4,
+              "aliases": []
+            }
+          ]
+        },
+        {
+          "id": "fm_de_1_5",
+          "question": "Nennen Sie eine typische Autofarbe in Deutschland!",
+          "answers": [
+            {
+              "text": "SCHWARZ",
+              "points": 36,
+              "aliases": []
+            },
+            {
+              "text": "SILBER",
+              "points": 24,
+              "aliases": [
+                "grau"
+              ]
+            },
+            {
+              "text": "WEISS",
+              "points": 22,
+              "aliases": [
+                "weiß"
+              ]
+            },
+            {
+              "text": "ROT",
+              "points": 10,
+              "aliases": []
+            },
+            {
+              "text": "BLAU",
+              "points": 8,
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "id": "fm_pl_1",
+      "title": "Set 1 — Klasyk Familiada",
+      "questions": [
+        {
+          "id": "fm_pl_1_1",
+          "question": "Podaj gorący napój na chłodny dzień!",
+          "answers": [
+            {
+              "text": "HERBATA",
+              "points": 40,
+              "aliases": [
+                "herbatka"
+              ]
+            },
+            {
+              "text": "KAWA",
+              "points": 34,
+              "aliases": [
+                "espresso"
+              ]
+            },
+            {
+              "text": "KAKAO",
+              "points": 14,
+              "aliases": [
+                "czekolada"
+              ]
+            },
+            {
+              "text": "GRZANIEC",
+              "points": 8,
+              "aliases": [
+                "wino grzane"
+              ]
+            },
+            {
+              "text": "MLEKO",
+              "points": 4,
+              "aliases": [
+                "ciepłe mleko"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_pl_1_2",
+          "question": "Podaj duże polskie miasto turystyczne!",
+          "answers": [
+            {
+              "text": "WARSZAWA",
+              "points": 34,
+              "aliases": []
+            },
+            {
+              "text": "KRAKÓW",
+              "points": 32,
+              "aliases": [
+                "krakow"
+              ]
+            },
+            {
+              "text": "GDAŃSK",
+              "points": 16,
+              "aliases": [
+                "gdansk"
+              ]
+            },
+            {
+              "text": "WROCŁAW",
+              "points": 12,
+              "aliases": [
+                "wroclaw"
+              ]
+            },
+            {
+              "text": "POZNAŃ",
+              "points": 6,
+              "aliases": [
+                "poznan"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_pl_1_3",
+          "question": "Ile godzin snu potrzebuje dorosły człowiek?",
+          "answers": [
+            {
+              "text": "8 GODZIN",
+              "points": 48,
+              "aliases": [
+                "8",
+                "osiem"
+              ]
+            },
+            {
+              "text": "7 GODZIN",
+              "points": 26,
+              "aliases": [
+                "7",
+                "siedem"
+              ]
+            },
+            {
+              "text": "6 GODZIN",
+              "points": 14,
+              "aliases": [
+                "6",
+                "sześć"
+              ]
+            },
+            {
+              "text": "9 GODZIN",
+              "points": 8,
+              "aliases": [
+                "9",
+                "dziewięć"
+              ]
+            },
+            {
+              "text": "5 GODZIN",
+              "points": 4,
+              "aliases": [
+                "5",
+                "pięć"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_pl_1_4",
+          "question": "Podaj żółty owoc!",
+          "answers": [
+            {
+              "text": "BANAN",
+              "points": 52,
+              "aliases": []
+            },
+            {
+              "text": "CYTRYNA",
+              "points": 24,
+              "aliases": []
+            },
+            {
+              "text": "ANANAS",
+              "points": 12,
+              "aliases": []
+            },
+            {
+              "text": "MANGO",
+              "points": 8,
+              "aliases": []
+            },
+            {
+              "text": "MELON",
+              "points": 4,
+              "aliases": []
+            }
+          ]
+        },
+        {
+          "id": "fm_pl_1_5",
+          "question": "Podaj najpopularniejszy kolor samochodu!",
+          "answers": [
+            {
+              "text": "CZARNY",
+              "points": 34,
+              "aliases": []
+            },
+            {
+              "text": "SREBRNY",
+              "points": 26,
+              "aliases": [
+                "szary"
+              ]
+            },
+            {
+              "text": "BIAŁY",
+              "points": 22,
+              "aliases": [
+                "bialy"
+              ]
+            },
+            {
+              "text": "CZERWONY",
+              "points": 10,
+              "aliases": []
+            },
+            {
+              "text": "NIEBIESKI",
+              "points": 8,
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ban": [
+    {
+      "id": "fm_ban_1",
+      "title": "Set 1 — Basa Bali",
+      "questions": [
+        {
+          "id": "fm_ban_1_1",
+          "question": "Inuman anget napi sané jaen rikala sabeh?",
+          "answers": [
+            {
+              "text": "KOPI BALI",
+              "points": 38,
+              "aliases": [
+                "kopi"
+              ]
+            },
+            {
+              "text": "TÉH ANGET",
+              "points": 28,
+              "aliases": [
+                "teh",
+                "teh hangat"
+              ]
+            },
+            {
+              "text": "JAHE ANGET",
+              "points": 16,
+              "aliases": [
+                "jahe",
+                "wedang"
+              ]
+            },
+            {
+              "text": "COKLAT",
+              "points": 10,
+              "aliases": [
+                "coklat panas"
+              ]
+            },
+            {
+              "text": "SUSU ANGET",
+              "points": 8,
+              "aliases": [
+                "susu"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_ban_1_2",
+          "question": "Kabupaten utawi kota napi ring Bali sané paling kauningin?",
+          "answers": [
+            {
+              "text": "DENPASAR",
+              "points": 36,
+              "aliases": []
+            },
+            {
+              "text": "BADUNG",
+              "points": 24,
+              "aliases": [
+                "kuta"
+              ]
+            },
+            {
+              "text": "GIANYAR",
+              "points": 20,
+              "aliases": [
+                "ubud"
+              ]
+            },
+            {
+              "text": "TABANAN",
+              "points": 12,
+              "aliases": []
+            },
+            {
+              "text": "BULELENG",
+              "points": 8,
+              "aliases": [
+                "singaraja"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_ban_1_3",
+          "question": "Pida jam sirep sané becik nyabran wengi?",
+          "answers": [
+            {
+              "text": "8 JAM",
+              "points": 46,
+              "aliases": [
+                "8",
+                "kutus"
+              ]
+            },
+            {
+              "text": "7 JAM",
+              "points": 28,
+              "aliases": [
+                "7",
+                "pitu"
+              ]
+            },
+            {
+              "text": "6 JAM",
+              "points": 16,
+              "aliases": [
+                "6",
+                "nem"
+              ]
+            },
+            {
+              "text": "9 JAM",
+              "points": 6,
+              "aliases": [
+                "9"
+              ]
+            },
+            {
+              "text": "5 JAM",
+              "points": 4,
+              "aliases": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_ban_1_4",
+          "question": "Woh-wohan napi sané warnan kulitnyané kuning?",
+          "answers": [
+            {
+              "text": "BIU",
+              "points": 50,
+              "aliases": [
+                "pisang"
+              ]
+            },
+            {
+              "text": "POH",
+              "points": 22,
+              "aliases": [
+                "mangga"
+              ]
+            },
+            {
+              "text": "NANAS",
+              "points": 14,
+              "aliases": []
+            },
+            {
+              "text": "LEMON",
+              "points": 8,
+              "aliases": [
+                "jeruk"
+              ]
+            },
+            {
+              "text": "GEDANG",
+              "points": 6,
+              "aliases": [
+                "pepaya"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_ban_1_5",
+          "question": "Warna montor utawi mobil napi sané paling sering kapanggih?",
+          "answers": [
+            {
+              "text": "SELEM",
+              "points": 38,
+              "aliases": [
+                "hitam"
+              ]
+            },
+            {
+              "text": "PUTIH",
+              "points": 30,
+              "aliases": [
+                "petak"
+              ]
+            },
+            {
+              "text": "SILVER",
+              "points": 16,
+              "aliases": [
+                "perak",
+                "abu"
+              ]
+            },
+            {
+              "text": "BARAK",
+              "points": 10,
+              "aliases": [
+                "merah"
+              ]
+            },
+            {
+              "text": "PELUNG",
+              "points": 6,
+              "aliases": [
+                "biru"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "btk": [
+    {
+      "id": "fm_btk_1",
+      "title": "Set 1 — Hata Batak",
+      "questions": [
+        {
+          "id": "fm_btk_1_1",
+          "question": "Siinumon na las aha do na tabo tingki udan?",
+          "answers": [
+            {
+              "text": "KOPI",
+              "points": 36,
+              "aliases": [
+                "kopi hitam",
+                "lapo"
+              ]
+            },
+            {
+              "text": "TEH MANIS",
+              "points": 28,
+              "aliases": [
+                "teh",
+                "teh hangat"
+              ]
+            },
+            {
+              "text": "BANDREK",
+              "points": 18,
+              "aliases": [
+                "jahe",
+                "wedang jahe"
+              ]
+            },
+            {
+              "text": "COKLAT",
+              "points": 10,
+              "aliases": [
+                "coklat panas"
+              ]
+            },
+            {
+              "text": "SUSU LAS",
+              "points": 8,
+              "aliases": [
+                "susu"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_btk_1_2",
+          "question": "Goar ni kota aha di Sumatra Utara na umbalga?",
+          "answers": [
+            {
+              "text": "MEDAN",
+              "points": 42,
+              "aliases": []
+            },
+            {
+              "text": "SIANTAR",
+              "points": 22,
+              "aliases": [
+                "pematang siantar"
+              ]
+            },
+            {
+              "text": "BALIGE",
+              "points": 14,
+              "aliases": []
+            },
+            {
+              "text": "TARUTUNG",
+              "points": 12,
+              "aliases": []
+            },
+            {
+              "text": "SIBOLGA",
+              "points": 10,
+              "aliases": [
+                "sidempuan"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_btk_1_3",
+          "question": "Piga jom do denggan modom saborngin?",
+          "answers": [
+            {
+              "text": "8 JAM",
+              "points": 46,
+              "aliases": [
+                "8",
+                "ualu"
+              ]
+            },
+            {
+              "text": "7 JAM",
+              "points": 28,
+              "aliases": [
+                "7",
+                "pitu"
+              ]
+            },
+            {
+              "text": "6 JAM",
+              "points": 16,
+              "aliases": [
+                "6",
+                "onom"
+              ]
+            },
+            {
+              "text": "9 JAM",
+              "points": 6,
+              "aliases": [
+                "9"
+              ]
+            },
+            {
+              "text": "5 JAM",
+              "points": 4,
+              "aliases": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_btk_1_4",
+          "question": "Parbue aha do na gorsing warnana?",
+          "answers": [
+            {
+              "text": "GAOL",
+              "points": 50,
+              "aliases": [
+                "pisang"
+              ]
+            },
+            {
+              "text": "MANGGA",
+              "points": 22,
+              "aliases": []
+            },
+            {
+              "text": "HONAS",
+              "points": 14,
+              "aliases": [
+                "nanas"
+              ]
+            },
+            {
+              "text": "LEMON",
+              "points": 8,
+              "aliases": [
+                "jeruk"
+              ]
+            },
+            {
+              "text": "BOTEK",
+              "points": 6,
+              "aliases": [
+                "pepaya"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_btk_1_5",
+          "question": "Warna motor aha na paling jotjot diida di dalan?",
+          "answers": [
+            {
+              "text": "BIRONG",
+              "points": 36,
+              "aliases": [
+                "hitam"
+              ]
+            },
+            {
+              "text": "BONTAR",
+              "points": 32,
+              "aliases": [
+                "putih"
+              ]
+            },
+            {
+              "text": "SILVER",
+              "points": 16,
+              "aliases": [
+                "perak",
+                "abu"
+              ]
+            },
+            {
+              "text": "RARA",
+              "points": 10,
+              "aliases": [
+                "merah"
+              ]
+            },
+            {
+              "text": "BALAU",
+              "points": 6,
+              "aliases": [
+                "biru"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "jv": [
+    {
+      "id": "fm_jv_1",
+      "title": "Set 1 — Basa Jawa",
+      "questions": [
+        {
+          "id": "fm_jv_1_1",
+          "question": "Ombenan anget apa sing enak pas udan?",
+          "answers": [
+            {
+              "text": "KOPI",
+              "points": 34,
+              "aliases": [
+                "kopi tubruk",
+                "kopi ireng"
+              ]
+            },
+            {
+              "text": "TEH ANGET",
+              "points": 28,
+              "aliases": [
+                "teh",
+                "teh manis"
+              ]
+            },
+            {
+              "text": "WEDANG JAHE",
+              "points": 18,
+              "aliases": [
+                "jahe",
+                "ronde"
+              ]
+            },
+            {
+              "text": "COKLAT",
+              "points": 12,
+              "aliases": [
+                "coklat panas"
+              ]
+            },
+            {
+              "text": "SUSU ANGET",
+              "points": 8,
+              "aliases": [
+                "susu"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_jv_1_2",
+          "question": "Sebutna kutha gedhe ning pulo Jawa!",
+          "answers": [
+            {
+              "text": "SURABAYA",
+              "points": 34,
+              "aliases": [
+                "sby"
+              ]
+            },
+            {
+              "text": "YOGYAKARTA",
+              "points": 28,
+              "aliases": [
+                "jogja",
+                "yogya"
+              ]
+            },
+            {
+              "text": "SEMARANG",
+              "points": 16,
+              "aliases": []
+            },
+            {
+              "text": "SOLO",
+              "points": 12,
+              "aliases": [
+                "surakarta"
+              ]
+            },
+            {
+              "text": "MALANG",
+              "points": 10,
+              "aliases": [
+                "bandung"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_jv_1_3",
+          "question": "Pira jam apike wong dewasa turu saben bengi?",
+          "answers": [
+            {
+              "text": "8 JAM",
+              "points": 46,
+              "aliases": [
+                "8",
+                "wolu"
+              ]
+            },
+            {
+              "text": "7 JAM",
+              "points": 28,
+              "aliases": [
+                "7",
+                "pitu"
+              ]
+            },
+            {
+              "text": "6 JAM",
+              "points": 16,
+              "aliases": [
+                "6",
+                "enem"
+              ]
+            },
+            {
+              "text": "9 JAM",
+              "points": 6,
+              "aliases": [
+                "9"
+              ]
+            },
+            {
+              "text": "5 JAM",
+              "points": 4,
+              "aliases": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_jv_1_4",
+          "question": "Woh apa sing kulite warna kuning pas mateng?",
+          "answers": [
+            {
+              "text": "GEDHANG",
+              "points": 50,
+              "aliases": [
+                "pisang"
+              ]
+            },
+            {
+              "text": "PELEM",
+              "points": 22,
+              "aliases": [
+                "mangga"
+              ]
+            },
+            {
+              "text": "NANAS",
+              "points": 14,
+              "aliases": []
+            },
+            {
+              "text": "LEMON",
+              "points": 8,
+              "aliases": [
+                "jeruk"
+              ]
+            },
+            {
+              "text": "KATES",
+              "points": 6,
+              "aliases": [
+                "pepaya"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_jv_1_5",
+          "question": "Warna mobil apa sing paling kerep ning dalan?",
+          "answers": [
+            {
+              "text": "IRENG",
+              "points": 36,
+              "aliases": [
+                "hitam"
+              ]
+            },
+            {
+              "text": "PUTIH",
+              "points": 32,
+              "aliases": [
+                "pethak"
+              ]
+            },
+            {
+              "text": "SILVER",
+              "points": 16,
+              "aliases": [
+                "perak",
+                "klawu"
+              ]
+            },
+            {
+              "text": "ABANG",
+              "points": 10,
+              "aliases": [
+                "merah"
+              ]
+            },
+            {
+              "text": "BIRU",
+              "points": 6,
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "su": [
+    {
+      "id": "fm_su_1",
+      "title": "Set 1 — Basa Sunda",
+      "questions": [
+        {
+          "id": "fm_su_1_1",
+          "question": "Inuman haneut naon nu ngeunah pas hujan?",
+          "answers": [
+            {
+              "text": "KOPI",
+              "points": 34,
+              "aliases": [
+                "kopi hideung"
+              ]
+            },
+            {
+              "text": "TEH HANEUT",
+              "points": 26,
+              "aliases": [
+                "teh",
+                "teh manis"
+              ]
+            },
+            {
+              "text": "BANDREK",
+              "points": 20,
+              "aliases": [
+                "bajigur",
+                "jahe"
+              ]
+            },
+            {
+              "text": "COKLAT",
+              "points": 12,
+              "aliases": [
+                "coklat panas"
+              ]
+            },
+            {
+              "text": "SUSU HANEUT",
+              "points": 8,
+              "aliases": [
+                "susu"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_su_1_2",
+          "question": "Sebutkeun kota di Jawa Barat nu loba wisatana!",
+          "answers": [
+            {
+              "text": "BANDUNG",
+              "points": 46,
+              "aliases": []
+            },
+            {
+              "text": "BOGOR",
+              "points": 20,
+              "aliases": []
+            },
+            {
+              "text": "GARUT",
+              "points": 14,
+              "aliases": []
+            },
+            {
+              "text": "TASIKMALAYA",
+              "points": 12,
+              "aliases": [
+                "tasik"
+              ]
+            },
+            {
+              "text": "CIREBON",
+              "points": 8,
+              "aliases": [
+                "sukabumi"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_su_1_3",
+          "question": "Sabaraha jam alusna jalma sawawa saré unggal peuting?",
+          "answers": [
+            {
+              "text": "8 JAM",
+              "points": 46,
+              "aliases": [
+                "8",
+                "dalapan"
+              ]
+            },
+            {
+              "text": "7 JAM",
+              "points": 28,
+              "aliases": [
+                "7",
+                "tujuh"
+              ]
+            },
+            {
+              "text": "6 JAM",
+              "points": 16,
+              "aliases": [
+                "6",
+                "genep"
+              ]
+            },
+            {
+              "text": "9 JAM",
+              "points": 6,
+              "aliases": [
+                "9"
+              ]
+            },
+            {
+              "text": "5 JAM",
+              "points": 4,
+              "aliases": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_su_1_4",
+          "question": "Buah naon anu kulitna koneng pas asak?",
+          "answers": [
+            {
+              "text": "CAU",
+              "points": 50,
+              "aliases": [
+                "pisang"
+              ]
+            },
+            {
+              "text": "MANGGA",
+              "points": 22,
+              "aliases": [
+                "buah mangga"
+              ]
+            },
+            {
+              "text": "NANAS",
+              "points": 14,
+              "aliases": []
+            },
+            {
+              "text": "LEMON",
+              "points": 8,
+              "aliases": [
+                "jeruk"
+              ]
+            },
+            {
+              "text": "GEDANG",
+              "points": 6,
+              "aliases": [
+                "pepaya"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_su_1_5",
+          "question": "Kelir mobil naon anu pangseringna katempo di jalan?",
+          "answers": [
+            {
+              "text": "HIDEUNG",
+              "points": 36,
+              "aliases": [
+                "hitam"
+              ]
+            },
+            {
+              "text": "BODAS",
+              "points": 32,
+              "aliases": [
+                "putih"
+              ]
+            },
+            {
+              "text": "SILVER",
+              "points": 16,
+              "aliases": [
+                "perak",
+                "kulawu"
+              ]
+            },
+            {
+              "text": "BEUREUM",
+              "points": 10,
+              "aliases": [
+                "merah"
+              ]
+            },
+            {
+              "text": "BIRU",
+              "points": 6,
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "min": [
+    {
+      "id": "fm_min_1",
+      "title": "Set 1 — Baso Minang",
+      "questions": [
+        {
+          "id": "fm_min_1_1",
+          "question": "Minuman angek apo nan lamak pas hari hujan?",
+          "answers": [
+            {
+              "text": "KOPI",
+              "points": 32,
+              "aliases": [
+                "kopi hitam"
+              ]
+            },
+            {
+              "text": "TEH TALUA",
+              "points": 30,
+              "aliases": [
+                "teh",
+                "teh hangat"
+              ]
+            },
+            {
+              "text": "KAWADAUN",
+              "points": 18,
+              "aliases": [
+                "kawa daun",
+                "jahe"
+              ]
+            },
+            {
+              "text": "COKLAT",
+              "points": 12,
+              "aliases": [
+                "coklat panas"
+              ]
+            },
+            {
+              "text": "SUSU ANGEK",
+              "points": 8,
+              "aliases": [
+                "susu"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_min_1_2",
+          "question": "Sabuikan kota di Sumatera Barat nan tanamo!",
+          "answers": [
+            {
+              "text": "PADANG",
+              "points": 38,
+              "aliases": []
+            },
+            {
+              "text": "BUKITTINGGI",
+              "points": 30,
+              "aliases": [
+                "jam gadang"
+              ]
+            },
+            {
+              "text": "PAYAKUMBUAH",
+              "points": 14,
+              "aliases": [
+                "payakumbuh"
+              ]
+            },
+            {
+              "text": "SOLOK",
+              "points": 10,
+              "aliases": []
+            },
+            {
+              "text": "PARIAMAN",
+              "points": 8,
+              "aliases": [
+                "padang panjang"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_min_1_3",
+          "question": "Bara jam eloknyo urang gadang lalok tiok malam?",
+          "answers": [
+            {
+              "text": "8 JAM",
+              "points": 46,
+              "aliases": [
+                "8",
+                "salapan"
+              ]
+            },
+            {
+              "text": "7 JAM",
+              "points": 28,
+              "aliases": [
+                "7",
+                "tujuah"
+              ]
+            },
+            {
+              "text": "6 JAM",
+              "points": 16,
+              "aliases": [
+                "6",
+                "anam"
+              ]
+            },
+            {
+              "text": "9 JAM",
+              "points": 6,
+              "aliases": [
+                "9"
+              ]
+            },
+            {
+              "text": "5 JAM",
+              "points": 4,
+              "aliases": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_min_1_4",
+          "question": "Buah apo nan kuliknyo kuniang katiko masak?",
+          "answers": [
+            {
+              "text": "PISANG",
+              "points": 50,
+              "aliases": []
+            },
+            {
+              "text": "MANGGA",
+              "points": 22,
+              "aliases": []
+            },
+            {
+              "text": "NANEH",
+              "points": 14,
+              "aliases": [
+                "nanas"
+              ]
+            },
+            {
+              "text": "LEMON",
+              "points": 8,
+              "aliases": [
+                "limau",
+                "jeruk"
+              ]
+            },
+            {
+              "text": "KALIKI",
+              "points": 6,
+              "aliases": [
+                "pepaya"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fm_min_1_5",
+          "question": "Warna oto apo nan paliang acok tampak di jalan?",
+          "answers": [
+            {
+              "text": "HITAM",
+              "points": 36,
+              "aliases": [
+                "itam"
+              ]
+            },
+            {
+              "text": "PUTIAH",
+              "points": 32,
+              "aliases": [
+                "putih"
+              ]
+            },
+            {
+              "text": "SILVER",
+              "points": 16,
+              "aliases": [
+                "perak",
+                "abu"
+              ]
+            },
+            {
+              "text": "SIRAH",
+              "points": 10,
+              "aliases": [
+                "merah"
+              ]
+            },
+            {
+              "text": "BIRU",
+              "points": 6,
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
 
 
 def hex_to_rgb(hx: str, fallback: Tuple[int, int, int] = (238, 238, 54)) -> Tuple[int, int, int]:
@@ -2437,6 +9190,221 @@ def is_familiada_logo_dot_lit(mod_col: int, mod_row: int, dx: int, dy: int) -> b
             if lx >= lw - right_cut:
                 return False
             return lx < stroke or lx >= lw - stroke or y < h_stroke or y >= lh - 7
+    return False
+
+
+SINGLE_LINE_WIDTHS = {
+    "A": 12, "D": 12, "E": 10, "F": 10, "I": 4, "L": 9, "M": 14,
+    "N": 12, "O": 12, "R": 12, "S": 11, "T": 12, "U": 12, "Y": 12,
+    "0": 12, "1": 9,
+}
+
+COMPACT_LINE_WIDTHS = {
+    "A": 11, "D": 11, "E": 9, "F": 9, "I": 3, "L": 8, "M": 13,
+    "N": 11, "O": 11, "R": 11, "S": 10, "T": 10, "U": 11, "Y": 11,
+    "0": 11, "1": 7,
+}
+
+DOUBLE_LINE_TOP_WIDTHS = {"F": 13, "A": 15, "M": 17, "I": 4, "L": 12, "Y": 15}
+DOUBLE_LINE_BOT_WIDTHS = {"F": 12, "O": 14, "R": 14, "T": 13, "U": 14, "N": 14, "E": 12, "S": 13}
+
+
+def _get_giant_title_lines(raw_title: str) -> List[dict]:
+    clean = " ".join((raw_title or "FAMILIADA").upper().split())
+    if clean == "FAMILY FORTUNES":
+        return [
+            {"text": "FAMILY", "start_row": 1, "h_mods": 3, "stroke": 3, "h_stroke": 3, "gap": 4, "word_gap": 8, "widths": DOUBLE_LINE_TOP_WIDTHS, "default_w": 12},
+            {"text": "FORTUNES", "start_row": 5, "h_mods": 3, "stroke": 3, "h_stroke": 3, "gap": 3, "word_gap": 6, "widths": DOUBLE_LINE_BOT_WIDTHS, "default_w": 12},
+        ]
+    if clean == "FAMILIENDUELL":
+        return [
+            {"text": clean, "start_row": 2, "h_mods": 6, "stroke": 3, "h_stroke": 5, "gap": 2, "word_gap": 5, "widths": COMPACT_LINE_WIDTHS, "default_w": 9},
+        ]
+    if len(clean) > 13 and " " in clean:
+        words = clean.split(" ")
+        mid = math.ceil(len(words) / 2)
+        return [
+            {"text": " ".join(words[:mid]), "start_row": 1, "h_mods": 3, "stroke": 3, "h_stroke": 3, "gap": 3, "word_gap": 6, "widths": DOUBLE_LINE_BOT_WIDTHS, "default_w": 12},
+            {"text": " ".join(words[mid:]), "start_row": 5, "h_mods": 3, "stroke": 3, "h_stroke": 3, "gap": 3, "word_gap": 6, "widths": DOUBLE_LINE_BOT_WIDTHS, "default_w": 12},
+        ]
+    is_compact = len(clean) >= 12
+    return [
+        {
+            "text": clean,
+            "start_row": 2,
+            "h_mods": 6,
+            "stroke": 3 if is_compact else 4,
+            "h_stroke": 5 if is_compact else 6,
+            "gap": 2 if is_compact else 2,
+            "word_gap": 6 if is_compact else 11,
+            "widths": COMPACT_LINE_WIDTHS if is_compact else SINGLE_LINE_WIDTHS,
+            "default_w": 9 if is_compact else 11,
+        }
+    ]
+
+
+def get_giant_title_rows(raw_title: str) -> List[int]:
+    clean = " ".join((raw_title or "FAMILIADA").upper().split())
+    if clean == "FAMILIADA":
+        return [2, 3, 4, 5, 6, 7]
+    rows = set()
+    for line in _get_giant_title_lines(clean):
+        for r in range(line["start_row"], line["start_row"] + line["h_mods"]):
+            rows.add(r)
+    return sorted(rows)
+
+
+def _is_block_glyph_dot_lit(ch: str, lx: int, ly: int, lw: int, lh: int, stroke: int, h_stroke: int) -> bool:
+    mid_y0 = (lh - h_stroke) // 2
+    mid_y1 = mid_y0 + h_stroke - 1
+    chamfer = max(2, min(5, int(lh * 0.14)))
+
+    if ch == "F":
+        return lx < stroke or ly < h_stroke or (mid_y0 <= ly <= mid_y1 and lx < lw - 1)
+    if ch == "E":
+        return lx < stroke or ly < h_stroke or ly >= lh - h_stroke or (mid_y0 <= ly <= mid_y1 and lx < lw - 1)
+    if ch == "L":
+        return lx < stroke or ly >= lh - h_stroke
+    if ch == "I":
+        return True
+    if ch == "T":
+        t_left = (lw - stroke) // 2
+        return ly < h_stroke or (t_left <= lx < t_left + stroke)
+    if ch == "A":
+        top_cut = max(0, chamfer - 1 - ly) if ly < chamfer else 0
+        if lx < top_cut or lx >= lw - top_cut:
+            return False
+        return lx < stroke or lx >= lw - stroke or ly < h_stroke or (mid_y0 <= ly <= mid_y1)
+    if ch == "D":
+        top_cut = max(0, chamfer - 1 - ly) if ly < chamfer else 0
+        bot_cut = max(0, ly - (lh - chamfer)) if ly >= lh - chamfer else 0
+        right_cut = max(top_cut, bot_cut)
+        if lx >= lw - right_cut:
+            return False
+        return lx < stroke or lx >= lw - stroke or ly < h_stroke or ly >= lh - h_stroke
+    if ch in ("O", "0"):
+        top_cut = max(0, chamfer - 1 - ly) if ly < chamfer else 0
+        bot_cut = max(0, ly - (lh - chamfer)) if ly >= lh - chamfer else 0
+        cut = max(top_cut, bot_cut)
+        if lx < cut or lx >= lw - cut:
+            return False
+        return lx < stroke or lx >= lw - stroke or ly < h_stroke or ly >= lh - h_stroke
+    if ch == "U":
+        bot_cut = max(0, ly - (lh - chamfer)) if ly >= lh - chamfer else 0
+        if lx < bot_cut or lx >= lw - bot_cut:
+            return False
+        return lx < stroke or lx >= lw - stroke or ly >= lh - h_stroke
+    if ch == "M":
+        if lx < stroke or lx >= lw - stroke:
+            return True
+        inner_w = lw - 2 * stroke
+        if inner_w <= 0:
+            return False
+        cx = (lw - 1) / 2.0
+        dist = abs(lx - cx)
+        v_height = max(6, int(lh * 0.24))
+        v_bot = v_height - int((dist / max(1.0, inner_w / 2.0)) * (v_height * 0.72))
+        thickness = max(2, int(h_stroke * 0.75))
+        return max(0, v_bot - thickness) <= ly <= v_bot
+    if ch == "N":
+        if lx < stroke or lx >= lw - stroke:
+            return True
+        diag_start = stroke * 0.45
+        diag_end = lw - 1 - stroke * 0.45
+        expected_x = diag_start + (ly / max(1.0, float(lh - 1))) * (diag_end - diag_start)
+        return abs(lx - expected_x) <= max(1.55, stroke * 0.65)
+    if ch == "R":
+        top_cut = max(0, chamfer - 1 - ly) if ly < chamfer else 0
+        if ly < mid_y1 and lx >= lw - top_cut:
+            return False
+        if lx < stroke or ly < h_stroke:
+            return True
+        if mid_y0 <= ly <= mid_y1 and lx < lw - 1:
+            return True
+        if ly < mid_y0 and lx >= lw - stroke:
+            return True
+        if ly > mid_y1:
+            leg_span = max(1.0, float(lh - 1 - mid_y1))
+            start_x = max(stroke, int(lw * 0.42))
+            end_x = lw - 1 - stroke * 0.45
+            expected_x = start_x + ((ly - mid_y1) / leg_span) * (end_x - start_x)
+            return abs(lx - expected_x) <= max(1.3, stroke * 0.55)
+        return False
+    if ch == "S":
+        top_cut = max(0, chamfer - 1 - ly) if ly < chamfer else 0
+        bot_cut = max(0, ly - (lh - chamfer)) if ly >= lh - chamfer else 0
+        if ly < chamfer and (lx < top_cut or lx >= lw - top_cut):
+            return False
+        if ly >= lh - chamfer and (lx < bot_cut or lx >= lw - bot_cut):
+            return False
+        if ly < h_stroke or ly >= lh - h_stroke or (mid_y0 <= ly <= mid_y1):
+            return True
+        if ly < mid_y0 and lx < stroke:
+            return True
+        if ly > mid_y1 and lx >= lw - stroke:
+            return True
+        return False
+    if ch == "Y":
+        if ly >= mid_y0:
+            s_left = (lw - stroke) // 2
+            return s_left <= lx < s_left + stroke
+        cx = (lw - 1) / 2.0
+        progress = ly / max(1.0, float(mid_y0))
+        arm_offset = ((lw - stroke) / 2.0) * (1.0 - progress)
+        half_thick = max(1.2, stroke * 0.52)
+        return abs(lx - (cx - arm_offset)) <= half_thick or abs(lx - (cx + arm_offset)) <= half_thick
+    if ch == "1":
+        stem_left = (lw - stroke) // 2 + (1 if lw >= 7 else 0)
+        if stem_left <= lx < stem_left + stroke:
+            return True
+        if ly >= lh - h_stroke:
+            return True
+        if lx < stem_left:
+            slope_y = (stem_left - lx) * 1.6
+            if slope_y <= ly <= slope_y + h_stroke:
+                return True
+        return False
+
+    glyph = get_glyph(ch)
+    gx = min(MODULE_COLS - 1, int((lx / max(1.0, float(lw))) * MODULE_COLS))
+    gy = min(MODULE_ROWS - 1, int((ly / max(1.0, float(lh))) * MODULE_ROWS))
+    return glyph[gy][gx] == "#"
+
+
+def is_giant_title_dot_lit(raw_title: str, mod_col: int, board_row: int, dx: int, dy: int) -> bool:
+    clean = " ".join((raw_title or "FAMILIADA").upper().split())
+    if clean == "FAMILIADA":
+        if board_row < 2 or board_row > 7:
+            return False
+        return is_familiada_logo_dot_lit(mod_col, board_row - 2, dx, dy)
+
+    total_dots_w = BOARD_COLS * MODULE_COLS  # 145
+    px = mod_col * MODULE_COLS + dx
+    for line in _get_giant_title_lines(clean):
+        if not (line["start_row"] <= board_row < line["start_row"] + line["h_mods"]):
+            continue
+        lh = line["h_mods"] * MODULE_ROWS
+        py = (board_row - line["start_row"]) * MODULE_ROWS + dy
+        text = line["text"]
+        if not text:
+            return False
+        widths = [line["word_gap"] if ch == " " else line["widths"].get(ch, line["default_w"]) for ch in text]
+        raw_total = sum(widths)
+        for i in range(len(text) - 1):
+            if text[i] != " " and text[i + 1] != " ":
+                raw_total += line["gap"]
+        scale = (total_dots_w / raw_total) if raw_total > total_dots_w else 1.0
+        drawn_w = raw_total * scale
+        cursor = (total_dots_w - drawn_w) / 2.0
+        for i, ch in enumerate(text):
+            cw = widths[i] * scale
+            if ch != " " and cursor <= px < cursor + cw:
+                lx = min(widths[i] - 1, int((px - cursor) / scale))
+                return _is_block_glyph_dot_lit(ch, lx, py, widths[i], lh, line["stroke"], line["h_stroke"])
+            cursor += cw
+            if i < len(text) - 1 and ch != " " and text[i + 1] != " ":
+                cursor += line["gap"] * scale
+        return False
     return False
 
 
@@ -3087,7 +10055,10 @@ class FamiliadaGame:
             "bg_hex": THEME_BG_HEX,
             "animation": THEME_ANIMATION,
             "glow": THEME_GLOW,
+            "language": THEME_LANGUAGE,
         }
+        self.language = normalize_language(THEME_LANGUAGE)
+        self.theme["language"] = self.language
 
         self.left_name = DEFAULT_LEFT_TEAM
         self.right_name = DEFAULT_RIGHT_TEAM
@@ -3211,14 +10182,14 @@ class FamiliadaGame:
 
     def adjust_team_score(self, side: str, delta: int) -> None:
         if side == "left":
-            self.left_score = max(0, min(999, self.left_score + delta))
+            self.left_score = max(0, min(9999, self.left_score + delta))
             self.feedback = f"Skor {self.left_name}: {self.left_score}"
         else:
-            self.right_score = max(0, min(999, self.right_score + delta))
+            self.right_score = max(0, min(9999, self.right_score + delta))
             self.feedback = f"Skor {self.right_name}: {self.right_score}"
 
     def set_team_score(self, side: str, score: int) -> None:
-        clamped = max(0, min(999, score))
+        clamped = max(0, min(9999, score))
         if side == "left":
             self.left_score = clamped
         else:
@@ -3228,6 +10199,39 @@ class FamiliadaGame:
         self.left_name, self.right_name = self.right_name, self.left_name
         self.audio.play_key("flip")
         self.feedback = f"Nama tim ditukar: {self.left_name} vs {self.right_name}."
+
+    def set_language(self, lang: str, update_title: bool = True, update_data: bool = True) -> None:
+        norm = normalize_language(lang)
+        for code, label, title, word, score_w, pts_w in BOARD_LANGUAGES:
+            if code == norm:
+                self.language = code
+                self.theme["language"] = code
+                if update_title:
+                    self.theme["title"] = title
+                    self.screen_entered_at = time.perf_counter()
+                if update_data:
+                    lang_qs = QUESTIONS_BY_LANG.get(code)
+                    if lang_qs:
+                        self.questions = copy.deepcopy(lang_qs)
+                        self.load_question(0, 1)
+                    lang_fm = FAST_MONEY_BY_LANG.get(code)
+                    if lang_fm:
+                        self.fast_money_sets = copy.deepcopy(lang_fm)
+                        self.fm_set_idx = 0
+                        self.fm_left = [FmSlot() for _ in range(5)]
+                        self.fm_right = [FmSlot() for _ in range(5)]
+                        self.fm_player = 1
+                        self.fm_row = 0
+                        self.fm_timer = 20.0
+                        self.fm_running = False
+                        self.fm_celebrated = False
+                self.feedback = f"{label}: {title} · {word} / {score_w} ({pts_w})"
+                return
+
+    def cycle_language(self) -> None:
+        codes = [code for code, _, _, _, _, _ in BOARD_LANGUAGES]
+        idx = codes.index(self.language) if self.language in codes else 0
+        self.set_language(codes[(idx + 1) % len(codes)], update_title=True, update_data=True)
 
     def edit_answer_row(self, idx: int, text: Optional[str] = None, points: Optional[int] = None) -> None:
         if idx < 0 or idx >= len(self.round_answers):
@@ -3337,10 +10341,10 @@ class FamiliadaGame:
         if bank <= 0:
             return
         if side == "left":
-            self.left_score += bank
+            self.left_score = min(9999, self.left_score + bank)
             self.feedback = f"+{bank} poin diberikan ke {self.left_name}!"
         else:
-            self.right_score += bank
+            self.right_score = min(9999, self.right_score + bank)
             self.feedback = f"+{bank} poin diberikan ke {self.right_name}!"
         self.bank_awarded = True
         self.audio.play_key("bankAward")
@@ -3392,6 +10396,7 @@ class FamiliadaGame:
         return {
             "version": 1,
             "screen_mode": self.screen_mode,
+            "language": self.language,
             "theme": copy.deepcopy(self.theme),
             "font_mode": self.font_mgr.font_mode,
             "font_path": self.font_mgr.font_path or "",
@@ -3427,14 +10432,19 @@ class FamiliadaGame:
             self.theme.update(data["theme"])
             if not self.theme.get("off_hex") or str(self.theme.get("off_hex")).lower() == "#000000":
                 self.theme["off_hex"] = "#262621"
+        saved_lang = data.get("language") or self.theme.get("language")
+        if isinstance(saved_lang, str):
+            has_custom_title = isinstance(data.get("theme"), dict) and bool(data["theme"].get("title"))
+            has_custom_qs = isinstance(data.get("questions"), list) and len(data["questions"]) > 0
+            self.set_language(saved_lang, update_title=not has_custom_title, update_data=not has_custom_qs)
         if isinstance(data.get("left_name"), str):
             self.left_name = data["left_name"].upper()[:15]
         if isinstance(data.get("right_name"), str):
             self.right_name = data["right_name"].upper()[:15]
         if isinstance(data.get("left_score"), (int, float)):
-            self.left_score = max(0, min(999, int(data["left_score"])))
+            self.left_score = max(0, min(9999, int(data["left_score"])))
         if isinstance(data.get("right_score"), (int, float)):
-            self.right_score = max(0, min(999, int(data["right_score"])))
+            self.right_score = max(0, min(9999, int(data["right_score"])))
         if isinstance(data.get("left_strikes"), (int, float)):
             self.left_strikes = max(0, min(3, int(data["left_strikes"])))
         if isinstance(data.get("right_strikes"), (int, float)):
@@ -3568,10 +10578,10 @@ class FamiliadaGame:
             self.right_name = (self.right_name + ch.upper())[:15]
         elif field == "left_score" and ch.isdigit():
             cur = "" if self.left_score == 0 else str(self.left_score)
-            self.set_team_score("left", int((cur + ch)[:3]))
+            self.set_team_score("left", int((cur + ch)[:4]))
         elif field == "right_score" and ch.isdigit():
             cur = "" if self.right_score == 0 else str(self.right_score)
-            self.set_team_score("right", int((cur + ch)[:3]))
+            self.set_team_score("right", int((cur + ch)[:4]))
         elif field == "question" and len(self.current_question["question"]) < 110:
             self.current_question["question"] += ch
         elif field.startswith("ans_text_"):
@@ -3617,8 +10627,10 @@ def draw_led_module(
 ) -> None:
     step_x = mw / MODULE_COLS
     step_y = mh / MODULE_ROWS
-    r = max(1, int(min(step_x, step_y) * 0.39))
-    inner_r = max(1, int(r * 0.48))
+    sq = max(1, int(min(step_x, step_y) * 0.78))
+    half_sq = sq // 2
+    inner_sq = max(1, int(sq * 0.48))
+    half_inner_sq = inner_sq // 2
 
     lit_color = (
         int(off_rgb[0] + (on_rgb[0] - off_rgb[0]) * alpha),
@@ -3631,12 +10643,12 @@ def draw_led_module(
         for dx in range(MODULE_COLS):
             cx = int(x + (dx + 0.5) * step_x)
             if lit_fn(dx, dy):
-                pygame.draw.circle(surface, lit_color, (cx, cy), r)
-                if alpha > 0.65 and inner_r >= 1:
-                    pygame.draw.circle(surface, hot_rgb, (cx, cy), inner_r)
+                pygame.draw.rect(surface, lit_color, (cx - half_sq, cy - half_sq, sq, sq))
+                if alpha > 0.65 and inner_sq >= 1:
+                    pygame.draw.rect(surface, hot_rgb, (cx - half_inner_sq, cy - half_inner_sq, inner_sq, inner_sq))
             else:
                 if off_rgb != (0, 0, 0):
-                    pygame.draw.circle(surface, off_rgb, (cx, cy), r)
+                    pygame.draw.rect(surface, off_rgb, (cx - half_sq, cy - half_sq, sq, sq))
 
 
 def draw_char_module(
@@ -3652,23 +10664,7 @@ def draw_char_module(
     alpha: float = 1.0,
     font_mgr: Optional[FontManager] = None,
 ) -> None:
-    if (
-        font_mgr is not None
-        and font_mgr.font_mode == "ttf_smooth"
-        and font_mgr.has_ttf
-        and ch not in (" ", "░")
-    ):
-        draw_led_module(surface, x, y, mw, mh, lambda _dx, _dy: False, on_rgb, off_rgb, hot_rgb, alpha)
-        smooth_font = font_mgr.get_smooth_font(int(mh * 0.94))
-        if smooth_font is not None:
-            col = (
-                int(off_rgb[0] + (on_rgb[0] - off_rgb[0]) * alpha),
-                int(off_rgb[1] + (on_rgb[1] - off_rgb[1]) * alpha),
-                int(off_rgb[2] + (on_rgb[2] - off_rgb[2]) * alpha),
-            )
-            txt_surf = smooth_font.render(ch.upper(), True, col)
-            surface.blit(txt_surf, (int(x + (mw - txt_surf.get_width()) / 2), int(y + (mh - txt_surf.get_height()) / 2)))
-            return
+    # Selalu render karakter font di atas grid kotak kuning LED
     glyph = font_mgr.get_glyph_pattern(ch) if font_mgr is not None else get_glyph(ch)
     draw_led_module(
         surface,
@@ -3753,6 +10749,10 @@ def main() -> None:
                                 game.toggle_editor()
                             elif key == "toggle_sfx":
                                 game.toggle_sfx_panel()
+                            elif key == "cycle_lang":
+                                game.cycle_language()
+                            elif key.startswith("lang_"):
+                                game.set_language(key.replace("lang_", "", 1))
                             elif key == "font_pick":
                                 fpath = pick_font_file_dialog()
                                 if fpath and game.font_mgr.load_font(fpath):
@@ -3959,19 +10959,19 @@ def main() -> None:
         board_y = team_y + cell_py * (1.0 + 0.36)
         board_x = origin_x + BOARD_OFFSET_X * cell_px
 
-        # Top Scores
+        # Top Scores (Left 4, Center 4 BIG, Right 4 — max 9999)
         if game.screen_mode == "OPENING":
-            l_str, c_str, r_str = "   ", "   ", "   "
+            l_str, c_str, r_str = "    ", "    ", "    "
         elif game.screen_mode == "FAST_MONEY":
-            l_str = f"{max(0, min(999, math.ceil(game.fm_timer))):>3}"
-            c_str = f"{min(999, game.fm_total):03}"
-            r_str = f"{min(999, max(game.left_score, game.right_score)):>3}"
+            l_str = f"{max(0, min(9999, math.ceil(game.fm_timer))):>4}"
+            c_str = f"{min(9999, game.fm_total):04}"
+            r_str = f"{min(9999, max(game.left_score, game.right_score)):>4}"
         else:
-            l_str = f"{min(999, game.left_score):>3}"
-            c_str = f"{min(999, game.round_bank):>3}"
-            r_str = f"{min(999, game.right_score):>3}"
+            l_str = f"{min(9999, game.left_score):>4}"
+            c_str = f"{min(9999, game.round_bank):>4}"
+            r_str = f"{min(9999, game.right_score):>4}"
 
-        for i in range(3):
+        for i in range(4):
             urgent = game.screen_mode == "FAST_MONEY" and 0 < game.fm_timer <= 5 and int(now * 4.5) % 2 == 0
             draw_char_module(
                 screen, origin_x + i * cell_px, score_y, mod_w, score_h, l_str[i],
@@ -3981,14 +10981,14 @@ def main() -> None:
         c_px = cell_px * 1.18
         c_mw = mod_w * 1.18
         c_mh = score_h * 1.1
-        c_start_x = origin_x + (grid_w - c_px * 3) / 2.0
+        c_start_x = origin_x + (grid_w - c_px * 4) / 2.0
         c_top_y = score_y - (c_mh - score_h) * 0.25
-        for i in range(3):
+        for i in range(4):
             draw_char_module(screen, c_start_x + i * c_px, c_top_y, c_mw, c_mh, c_str[i], led_on, led_off, led_hot, 1.0, game.font_mgr)
 
-        for i in range(3):
+        for i in range(4):
             draw_char_module(
-                screen, origin_x + (TOP_TOTAL_COLS - 3 + i) * cell_px, score_y, mod_w, score_h, r_str[i],
+                screen, origin_x + (TOP_TOTAL_COLS - 4 + i) * cell_px, score_y, mod_w, score_h, r_str[i],
                 led_on, led_off, led_hot, 1.0, game.font_mgr
             )
 
@@ -4025,18 +11025,20 @@ def main() -> None:
         elapsed = max(0.0, now - game.screen_entered_at)
 
         if game.screen_mode == "OPENING":
-            title_val = str(game.theme.get("title", "FAMILIADA")).upper()
+            title_val = " ".join(str(game.theme.get("title", get_default_title(game.language))).upper().split()) or get_default_title(game.language)
             sub_val = str(game.theme.get("subtitle", "")).upper()
             anim_mode = str(game.theme.get("animation", "shimmer"))
-            use_classic = title_val.strip() == "FAMILIADA"
             ttf_title_grid = game.font_mgr.get_title_grid(title_val, BOARD_COLS * MODULE_COLS, 6 * MODULE_ROWS)
+            giant_rows = [2, 3, 4, 5, 6, 7] if ttf_title_grid is not None else get_giant_title_rows(title_val)
+            giant_row_set = set(giant_rows)
+            first_giant_row = giant_rows[0] if giant_rows else 2
             for r in range(BOARD_ROWS):
                 my = board_y + r * cell_py
                 for c in range(BOARD_COLS):
                     mx = board_x + c * cell_px
-                    if 2 <= r <= 7:
-                        logo_r = r - 2
-                        row_el = max(0.0, elapsed - logo_r * 0.15)
+                    if r in giant_row_set:
+                        row_order = max(0, r - first_giant_row)
+                        row_el = max(0.0, elapsed - row_order * 0.12)
                         if row_el <= 0:
                             draw_char_module(screen, mx, my, mod_w, mod_h, " ", led_on, led_off, led_hot)
                             continue
@@ -4045,20 +11047,15 @@ def main() -> None:
                         if ttf_title_grid is not None:
                             draw_led_module(
                                 screen, mx, my, mod_w, mod_h,
-                                lambda dx, dy, cc=c, lr=logo_r, sc=sweep_c: cc <= sc and ttf_title_grid[lr * MODULE_ROWS + dy][cc * MODULE_COLS + dx],
-                                led_flash if shimmer else led_on, led_off, led_hot
-                            )
-                        elif use_classic:
-                            draw_led_module(
-                                screen, mx, my, mod_w, mod_h,
-                                lambda dx, dy, cc=c, lr=logo_r, sc=sweep_c: cc <= sc and is_familiada_logo_dot_lit(cc, lr, dx, dy),
+                                lambda dx, dy, cc=c, lr=r - 2, sc=sweep_c: cc <= sc and ttf_title_grid[lr * MODULE_ROWS + dy][cc * MODULE_COLS + dx],
                                 led_flash if shimmer else led_on, led_off, led_hot
                             )
                         else:
-                            t_clean = title_val[:12]
-                            pad_c = (BOARD_COLS - len(t_clean)) // 2
-                            ch = t_clean[c - pad_c] if (r == 4 and 0 <= c - pad_c < len(t_clean)) else " "
-                            draw_char_module(screen, mx, my, mod_w, mod_h, ch if c <= sweep_c else " ", led_on, led_off, led_hot, 1.0, game.font_mgr)
+                            draw_led_module(
+                                screen, mx, my, mod_w, mod_h,
+                                lambda dx, dy, cc=c, br=r, sc=sweep_c, tv=title_val: cc <= sc and is_giant_title_dot_lit(tv, cc, br, dx, dy),
+                                led_flash if shimmer else led_on, led_off, led_hot
+                            )
                     elif r == 8 and sub_val:
                         sub = sub_val[:BOARD_COLS]
                         pad_s = (BOARD_COLS - len(sub)) // 2
@@ -4100,11 +11097,12 @@ def main() -> None:
                     alphas[row][24] = 0.28
 
             subtotal_row = min(9, visible_count + 2)
-            for i, ch in enumerate("SUBTOTAL"):
-                chars[subtotal_row][13 + i] = ch
-            bank_s = f"{min(999, game.round_bank):>3}"
-            for i in range(3):
-                chars[subtotal_row][22 + i] = bank_s[i]
+            total_word = get_total_label(game.language)
+            for i, ch in enumerate(total_word):
+                chars[subtotal_row][20 - len(total_word) + i] = ch
+            bank_s = f"{min(9999, game.round_bank):>4}"
+            for i in range(4):
+                chars[subtotal_row][21 + i] = bank_s[i]
 
             def x_rows(strikes: int) -> List[int]:
                 if strikes <= 0:
@@ -4194,10 +11192,11 @@ def main() -> None:
                 else:
                     for k in range(11):
                         chars[row][18 + k] = "="
-            for i, ch in enumerate("SUBTOTAL"):
-                chars[9][3 + i] = ch
-            tot_s = f"{min(999, game.fm_total):>3}"
-            for i in range(3):
+            total_word = get_total_label(game.language)
+            for i, ch in enumerate(total_word):
+                chars[9][11 - len(total_word) + i] = ch
+            tot_s = f"{min(9999, game.fm_total):>4}"
+            for i in range(4):
                 chars[9][13 + i] = tot_s[i]
 
             for r in range(BOARD_ROWS):
@@ -4253,6 +11252,8 @@ def main() -> None:
         bx += 6
         bx = draw_btn("open_file", "Open File (Ctrl+O)", bx, by)
         bx = draw_btn("save_file", "Save File (Ctrl+S)", bx, by)
+        bx += 6
+        bx = draw_btn("cycle_lang", f"Bahasa: {game.language.upper()}", bx, by)
 
         if game.sfx_panel_open:
             # ---------------------------------------------------------------
@@ -4273,14 +11274,26 @@ def main() -> None:
             fx = draw_btn("font_pick", "Pilih File .ttf/.otf", 20, fy)
             draw_btn("font_reset", "Pakai familiada.ttf", fx, fy)
 
-            fy += 38
+            fy += 36
             screen.blit(ui_font_bold.render("GAYA SOUND EFFECT", True, led_on), (20, fy))
             fy += 24
             px = 20
             for pid, plabel in SOUND_PRESETS:
                 px = draw_btn(f"sfx_preset_{pid}", plabel, px, fy, active=(game.audio.preset == pid))
 
-            fy += 36
+            fy += 32
+            screen.blit(ui_font_bold.render("BAHASA & BAHASA DAERAH", True, led_on), (20, fy))
+            fy += 22
+            lx = 20
+            max_lx = 20 + left_col_w
+            for lcode, llabel, _ltitle, _lword, _lscore, _lpts in BOARD_LANGUAGES:
+                est_w = ui_font_small.size(llabel)[0] + 24
+                if lx > 20 and lx + est_w > max_lx:
+                    lx = 20
+                    fy += 27
+                lx = draw_btn(f"lang_{lcode}", llabel, lx, fy, active=(game.language == lcode), bh=23)
+
+            fy += 28
             screen.blit(ui_font_small.render(game.feedback[:56], True, led_on), (20, fy))
 
             screen.blit(ui_font_bold.render("SLOT SOUND EFFECT (TES / GANTI .WAV .OGG .MP3)", True, led_on), (right_col_x, ed_y))
@@ -4314,16 +11327,16 @@ def main() -> None:
             draw_btn("swap_teams", "Tukar Nama", 195, ed_y - 3, bh=22)
             sy = ed_y + 22
             screen.blit(ui_font_small.render("Tim Kiri:", True, (170, 170, 150)), (20, sy + 5))
-            draw_field("left_name", game.left_name, 98, sy, 128, 25, "TIM KIRI", led_on)
-            draw_field("left_score", str(game.left_score), 232, sy, 52, 25, "0", led_on)
-            nx = draw_btn("lscore_m10", "-10", 290, sy, bh=25)
+            draw_field("left_name", game.left_name, 98, sy, 122, 25, "TIM KIRI", led_on)
+            draw_field("left_score", str(game.left_score), 226, sy, 56, 25, "0", led_on)
+            nx = draw_btn("lscore_m10", "-10", 288, sy, bh=25)
             draw_btn("lscore_p10", "+10", nx, sy, bh=25)
 
             sy += 32
             screen.blit(ui_font_small.render("Tim Kanan:", True, (170, 170, 150)), (20, sy + 5))
-            draw_field("right_name", game.right_name, 98, sy, 128, 25, "TIM KANAN", led_on)
-            draw_field("right_score", str(game.right_score), 232, sy, 52, 25, "0", led_on)
-            nx = draw_btn("rscore_m10", "-10", 290, sy, bh=25)
+            draw_field("right_name", game.right_name, 98, sy, 122, 25, "TIM KANAN", led_on)
+            draw_field("right_score", str(game.right_score), 226, sy, 56, 25, "0", led_on)
+            nx = draw_btn("rscore_m10", "-10", 288, sy, bh=25)
             draw_btn("rscore_p10", "+10", nx, sy, bh=25)
 
             sy += 34
