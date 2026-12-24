@@ -58,9 +58,22 @@ THEME_SUBTITLE = ""
 THEME_LED_HEX = "#eeee36"
 THEME_OFF_HEX = "#262621"
 THEME_BG_HEX = "#0b0c0e"
-THEME_ANIMATION = "sweep"
+THEME_ANIMATION = "static"
 THEME_GLOW = False
-THEME_LANGUAGE = "su"
+THEME_LANGUAGE = "id"
+THEME_VERSION = "v2"
+
+BOARD_VERSIONS = [
+    ("v1", "Versi 1", "Klasik"),
+    ("v2", "Versi 2", "Oval Perak"),
+    ("v3", "Versi 3", "Merah-Biru"),
+]
+
+
+def normalize_version(ver: str) -> str:
+    if ver in ("v2", "v3"):
+        return ver
+    return "v1"
 
 BOARD_LANGUAGES = [
     ("id", "Indonesia", "FAMILY 100", "JUMLAH", "SKOR", "poin"),
@@ -770,323 +783,124 @@ FONT_5X7: Dict[str, List[str]] = {
 
 QUESTIONS_DATA = [
   {
-    "id": "su_q1",
-    "category": "Isuk-isuk",
-    "question": "Sebutkeun naon nu sok dipigawé jalma pas hudang saré isuk-isuk!",
+    "id": "q1",
+    "category": "Kehidupan Sehari-hari",
+    "question": "Sebutkan hal yang biasa dilakukan orang saat bangun tidur di pagi hari!",
     "answers": [
       {
-        "text": "NINGALI HP",
+        "text": "CEK HP",
         "points": 28,
         "aliases": [
           "hp",
-          "cek hp",
+          "handphone",
+          "ponsel",
+          "notifikasi",
           "wa",
-          "ponsel"
+          "whatsapp",
+          "scroll"
         ]
       },
       {
-        "text": "NGINUM CAI",
-        "points": 20,
+        "text": "MINUM AIR",
+        "points": 19,
         "aliases": [
-          "nginum",
           "minum",
-          "cai",
+          "air putih",
           "kopi",
           "teh"
         ]
       },
       {
-        "text": "KA KAMAR MANDI",
-        "points": 16,
+        "text": "KE KAMAR MANDI",
+        "points": 15,
         "aliases": [
           "mandi",
           "wc",
-          "sibeungeut",
-          "toilet"
+          "toilet",
+          "pipis",
+          "buang air",
+          "cuci muka",
+          "sikat gigi"
         ]
       },
       {
-        "text": "NGADOA",
+        "text": "BERDOA",
         "points": 11,
         "aliases": [
           "doa",
+          "ibadah",
           "sholat",
-          "berdoa"
+          "solat",
+          "syukur"
         ]
       },
       {
-        "text": "NGULIAT",
-        "points": 8,
+        "text": "MEREGANGKAN",
+        "points": 9,
         "aliases": [
-          "olahraga",
+          "menguap",
           "ngulet",
-          "ngahuleng"
+          "olahraga",
+          "stretching",
+          "senam"
         ]
       },
       {
-        "text": "MERESAN KASUR",
+        "text": "RAPIN KASUR",
         "points": 7,
         "aliases": [
           "kasur",
+          "tempat tidur",
+          "selimut",
           "bantal",
-          "simbut"
+          "beres"
         ]
       },
       {
-        "text": "MAREUMAN ALARM",
-        "points": 5,
+        "text": "MATIKAN ALARM",
+        "points": 6,
         "aliases": [
           "alarm",
-          "weker"
+          "snooze",
+          "jam weker"
         ]
       },
       {
-        "text": "NINGALI JAM",
+        "text": "LIHAT JAM",
         "points": 5,
         "aliases": [
           "jam",
-          "waktu"
+          "cek waktu",
+          "cek jam"
         ]
       }
     ]
   },
   {
-    "id": "su_q2",
-    "category": "Kadaharan Sunda",
-    "question": "Kadaharan has Sunda naon anu pangdipikaresepna?",
-    "answers": [
-      {
-        "text": "SEBLAK",
-        "points": 26,
-        "aliases": [
-          "seblak bandung"
-        ]
-      },
-      {
-        "text": "BATAGOR",
-        "points": 20,
-        "aliases": [
-          "siomay",
-          "baso tahu"
-        ]
-      },
-      {
-        "text": "NASI LIWET",
-        "points": 16,
-        "aliases": [
-          "sangu liwet",
-          "liwet"
-        ]
-      },
-      {
-        "text": "KAREDOK",
-        "points": 12,
-        "aliases": [
-          "lotek",
-          "lalab"
-        ]
-      },
-      {
-        "text": "SURABI",
-        "points": 9,
-        "aliases": [
-          "serabi",
-          "peuyeum"
-        ]
-      },
-      {
-        "text": "SOTO BANDUNG",
-        "points": 7,
-        "aliases": [
-          "soto"
-        ]
-      },
-      {
-        "text": "CIRENG",
-        "points": 6,
-        "aliases": [
-          "cimol",
-          "cilok",
-          "bala bala"
-        ]
-      },
-      {
-        "text": "MIE KOCOK",
-        "points": 4,
-        "aliases": [
-          "empal gentong",
-          "tahu gejrot"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "su_q3",
-    "category": "Gawé & Jalan",
-    "question": "Alesan naon anu pangseringna dipaké lamun telat ka kantor atanapi sakola?",
-    "answers": [
-      {
-        "text": "MACET",
-        "points": 32,
-        "aliases": [
-          "jalan macet",
-          "lalu lintas"
-        ]
-      },
-      {
-        "text": "KABEURANGAN",
-        "points": 22,
-        "aliases": [
-          "kesiangan",
-          "telat hudang",
-          "kerek"
-        ]
-      },
-      {
-        "text": "BAN BOCOR",
-        "points": 14,
-        "aliases": [
-          "bocor",
-          "mogok",
-          "motor ruksak"
-        ]
-      },
-      {
-        "text": "HUJAN GEDE",
-        "points": 10,
-        "aliases": [
-          "hujan",
-          "banjir"
-        ]
-      },
-      {
-        "text": "GEURING",
-        "points": 8,
-        "aliases": [
-          "sakit",
-          "rieut",
-          "muriang"
-        ]
-      },
-      {
-        "text": "POHO KONCI",
-        "points": 6,
-        "aliases": [
-          "konci",
-          "kunci",
-          "dompet"
-        ]
-      },
-      {
-        "text": "AYA KAPERLUAN",
-        "points": 4,
-        "aliases": [
-          "kulawarga",
-          "keluarga",
-          "kondangan"
-        ]
-      },
-      {
-        "text": "ANTRI BENSIN",
-        "points": 4,
-        "aliases": [
-          "bensin",
-          "bbm"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "su_q4",
-    "category": "Di Imah",
-    "question": "Barang naon anu pangseringna leungit di jero imah?",
-    "answers": [
-      {
-        "text": "REMOTE TV",
-        "points": 28,
-        "aliases": [
-          "remote",
-          "remot"
-        ]
-      },
-      {
-        "text": "KONCI IMAH",
-        "points": 22,
-        "aliases": [
-          "kunci",
-          "konci",
-          "konci motor"
-        ]
-      },
-      {
-        "text": "CHARGER HP",
-        "points": 14,
-        "aliases": [
-          "charger",
-          "casan",
-          "kabel"
-        ]
-      },
-      {
-        "text": "KAOS KAKI",
-        "points": 11,
-        "aliases": [
-          "kaus kaki"
-        ]
-      },
-      {
-        "text": "PULPEN",
-        "points": 9,
-        "aliases": [
-          "pena",
-          "patlot"
-        ]
-      },
-      {
-        "text": "KACAMATA",
-        "points": 7,
-        "aliases": [
-          "tasma"
-        ]
-      },
-      {
-        "text": "GUNTING",
-        "points": 5,
-        "aliases": [
-          "peso"
-        ]
-      },
-      {
-        "text": "SISIR",
-        "points": 4,
-        "aliases": [
-          "pameteng",
-          "korek",
-          "sendok"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "su_q5",
-    "category": "Tanggal Kolot",
-    "question": "Kadaharan naon anu sok didahar pas tanggal kolot?",
+    "id": "q2",
+    "category": "Kuliner Nusantara",
+    "question": "Makanan apa yang paling sering dimakan saat tanggal tua atau akhir bulan?",
     "answers": [
       {
         "text": "MIE INSTAN",
-        "points": 34,
+        "points": 32,
         "aliases": [
-          "mie",
           "indomie",
-          "mi instan"
+          "mie",
+          "mi instan",
+          "mie goreng",
+          "mie kuah",
+          "sarimi"
         ]
       },
       {
-        "text": "ENDOG CEPLOK",
-        "points": 20,
+        "text": "TELUR CEPLOK",
+        "points": 18,
         "aliases": [
-          "endog",
           "telur",
+          "telor",
+          "telur dadar",
+          "telor ceplok",
           "dadar"
         ]
       },
@@ -1095,124 +909,1097 @@ QUESTIONS_DATA = [
         "points": 14,
         "aliases": [
           "tempe",
-          "tahu"
+          "tahu",
+          "tahu tempe",
+          "oreng tempe"
         ]
       },
       {
-        "text": "SANGU KECAP",
+        "text": "NASI KECAP",
         "points": 10,
         "aliases": [
-          "nasi kecap",
-          "sangu",
-          "uyah"
-        ]
-      },
-      {
-        "text": "WARTEG",
-        "points": 8,
-        "aliases": [
-          "nasi bungkus"
+          "nasi",
+          "kecap",
+          "nasi garam",
+          "kerupuk"
         ]
       },
       {
         "text": "SARDEN",
-        "points": 6,
+        "points": 8,
         "aliases": [
-          "lauk kaleng"
+          "ikan kaleng",
+          "kornet",
+          "abon"
+        ]
+      },
+      {
+        "text": "WARTEG",
+        "points": 7,
+        "aliases": [
+          "nasi bungkus",
+          "nasi kucing",
+          "angkringan"
         ]
       },
       {
         "text": "ROTI TAWAR",
-        "points": 4,
+        "points": 6,
         "aliases": [
-          "roti"
+          "roti",
+          "biskuit",
+          "sereal"
         ]
       },
       {
         "text": "GORENGAN",
-        "points": 4,
+        "points": 5,
         "aliases": [
-          "bala bala",
-          "gehu",
-          "comro"
+          "bakwan",
+          "pisang goreng",
+          "mendoan",
+          "cireng"
         ]
       }
     ]
   },
   {
-    "id": "su_q6",
-    "category": "Gajian",
-    "question": "Naon anu langsung dibeuli pas duit gaji kakara asup?",
+    "id": "q3",
+    "category": "Kantor & Kampus",
+    "question": "Alasan paling klasik orang terlambat datang ke sekolah atau kantor?",
     "answers": [
       {
-        "text": "MAYAR TAGIHAN",
+        "text": "MACET",
         "points": 30,
+        "aliases": [
+          "jalan macet",
+          "lalu lintas",
+          "kendaraan"
+        ]
+      },
+      {
+        "text": "BANGUN KESIANGAN",
+        "points": 22,
+        "aliases": [
+          "kesiangan",
+          "telat bangun",
+          "alarm",
+          "ketiduran"
+        ]
+      },
+      {
+        "text": "BAN BOCOR",
+        "points": 12,
+        "aliases": [
+          "bocor",
+          "ban kempes",
+          "motor rusak",
+          "mogok",
+          "kendaraan rusak"
+        ]
+      },
+      {
+        "text": "HUJAN DERAS",
+        "points": 10,
+        "aliases": [
+          "hujan",
+          "banjir",
+          "cuaca"
+        ]
+      },
+      {
+        "text": "SAKIT",
+        "points": 8,
+        "aliases": [
+          "kurang enak badan",
+          "pusing",
+          "demam",
+          "masuk angin"
+        ]
+      },
+      {
+        "text": "ANTRE TRANSPORT",
+        "points": 7,
+        "aliases": [
+          "ojol",
+          "angkot",
+          "kereta",
+          "bus",
+          "transjakarta"
+        ]
+      },
+      {
+        "text": "LUPA KUNCI",
+        "points": 6,
+        "aliases": [
+          "kunci",
+          "dompet",
+          "hp ketinggalan",
+          "balik lagi"
+        ]
+      },
+      {
+        "text": "URUSAN KELUARGA",
+        "points": 5,
+        "aliases": [
+          "antar anak",
+          "keluarga",
+          "orang tua",
+          "mendadak"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q4",
+    "category": "Rumah Tangga",
+    "question": "Benda apa yang paling sering hilang entah ke mana di dalam rumah?",
+    "answers": [
+      {
+        "text": "REMOTE TV",
+        "points": 26,
+        "aliases": [
+          "remote",
+          "remot",
+          "remot tv"
+        ]
+      },
+      {
+        "text": "KUNCI",
+        "points": 20,
+        "aliases": [
+          "kunci rumah",
+          "kunci motor",
+          "kunci mobil"
+        ]
+      },
+      {
+        "text": "KAOS KAKI",
+        "points": 14,
+        "aliases": [
+          "kaus kaki",
+          "sebelah kaos kaki"
+        ]
+      },
+      {
+        "text": "CHARGER HP",
+        "points": 12,
+        "aliases": [
+          "charger",
+          "casan",
+          "kabel",
+          "kabel data",
+          "pengecas"
+        ]
+      },
+      {
+        "text": "PULPEN",
+        "points": 9,
+        "aliases": [
+          "pena",
+          "bolpoin",
+          "spidol",
+          "pensil"
+        ]
+      },
+      {
+        "text": "GUNTING",
+        "points": 8,
+        "aliases": [
+          "sisir",
+          "korek",
+          "gunting kuku"
+        ]
+      },
+      {
+        "text": "KACAMATA",
+        "points": 6,
+        "aliases": [
+          "kacamata baca",
+          "lensa"
+        ]
+      },
+      {
+        "text": "TUPPERWARE",
+        "points": 5,
+        "aliases": [
+          "wadah",
+          "kotak makan",
+          "tutup botol",
+          "sendok"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q5",
+    "category": "Hiburan & Wisata",
+    "question": "Apa yang paling dicari orang Indonesia saat berkunjung ke mal?",
+    "answers": [
+      {
+        "text": "MAKAN",
+        "points": 28,
+        "aliases": [
+          "kuliner",
+          "makanan",
+          "restoran",
+          "food court",
+          "jajan",
+          "ngopi"
+        ]
+      },
+      {
+        "text": "BELANJA",
+        "points": 21,
+        "aliases": [
+          "baju",
+          "sepatu",
+          "shopping",
+          "diskon",
+          "promo"
+        ]
+      },
+      {
+        "text": "NONTON BIOSKOP",
+        "points": 15,
+        "aliases": [
+          "bioskop",
+          "film",
+          "nonton",
+          "xxi",
+          "cinema"
+        ]
+      },
+      {
+        "text": "NGADEM AC",
+        "points": 10,
+        "aliases": [
+          "adem",
+          "ac",
+          "dingin",
+          "nongkrong",
+          "jalan jalan"
+        ]
+      },
+      {
+        "text": "MAIN GAME",
+        "points": 8,
+        "aliases": [
+          "timezone",
+          "arcade",
+          "anak",
+          "mainan"
+        ]
+      },
+      {
+        "text": "TOILET BERSIH",
+        "points": 7,
+        "aliases": [
+          "toilet",
+          "wc",
+          "kamar mandi"
+        ]
+      },
+      {
+        "text": "MINUM KOPI",
+        "points": 6,
+        "aliases": [
+          "kopi",
+          "kafe",
+          "boba",
+          "es krim",
+          "starbucks"
+        ]
+      },
+      {
+        "text": "FOTO ESTETIK",
+        "points": 5,
+        "aliases": [
+          "foto",
+          "selfie",
+          "konten",
+          "cuci mata"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q6",
+    "category": "Kebiasaan Unik",
+    "question": "Hal apa yang bikin seseorang langsung panik saat keluar rumah?",
+    "answers": [
+      {
+        "text": "HP TINGGAL",
+        "points": 30,
+        "aliases": [
+          "hp",
+          "handphone",
+          "ponsel",
+          "lupa hp"
+        ]
+      },
+      {
+        "text": "DOMPET TINGGAL",
+        "points": 22,
+        "aliases": [
+          "dompet",
+          "uang",
+          "ktp",
+          "atm"
+        ]
+      },
+      {
+        "text": "KOMPOR NYALA",
+        "points": 12,
+        "aliases": [
+          "kompor",
+          "gas",
+          "listrik",
+          "setrika"
+        ]
+      },
+      {
+        "text": "KUNCI TINGGAL",
+        "points": 10,
+        "aliases": [
+          "kunci",
+          "pintu belum dikunci",
+          "pintu terbuka"
+        ]
+      },
+      {
+        "text": "STNK SIM",
+        "points": 8,
+        "aliases": [
+          "stnk",
+          "sim",
+          "tilang",
+          "helm"
+        ]
+      },
+      {
+        "text": "PAYUNG",
+        "points": 7,
+        "aliases": [
+          "jas hujan",
+          "hujan"
+        ]
+      },
+      {
+        "text": "BENSIN HABIS",
+        "points": 6,
+        "aliases": [
+          "bensin",
+          "bbm",
+          "aki",
+          "mogok"
+        ]
+      },
+      {
+        "text": "JEMURAN HUJAN",
+        "points": 5,
+        "aliases": [
+          "jemuran",
+          "baju jemuran",
+          "pakaian"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q7",
+    "category": "Kuliner Malam",
+    "question": "Makanan kaki lima apa yang paling enak dimakan malam hari?",
+    "answers": [
+      {
+        "text": "NASI GORENG",
+        "points": 26,
+        "aliases": [
+          "nasgor"
+        ]
+      },
+      {
+        "text": "MARTABAK",
+        "points": 19,
+        "aliases": [
+          "terang bulan",
+          "martabak manis",
+          "martabak telur"
+        ]
+      },
+      {
+        "text": "SATE AYAM",
+        "points": 15,
+        "aliases": [
+          "sate",
+          "sate madura",
+          "sate kambing"
+        ]
+      },
+      {
+        "text": "MIE TEK-TEK",
+        "points": 11,
+        "aliases": [
+          "mie jawa",
+          "mie godog",
+          "mie goreng tek tek",
+          "bakmi"
+        ]
+      },
+      {
+        "text": "BAKSO",
+        "points": 9,
+        "aliases": [
+          "mie ayam",
+          "cuanki",
+          "soto"
+        ]
+      },
+      {
+        "text": "ROTI BAKAR",
+        "points": 8,
+        "aliases": [
+          "jagung bakar",
+          "pisang bakar",
+          "seblak"
+        ]
+      },
+      {
+        "text": "PECEL LELE",
+        "points": 7,
+        "aliases": [
+          "ayam goreng",
+          "lamongan",
+          "lalapan"
+        ]
+      },
+      {
+        "text": "BUBUR KACANG",
+        "points": 5,
+        "aliases": [
+          "ketan susu",
+          "angringan",
+          "wedang ronde",
+          "nasi uduk"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q8",
+    "category": "Teknologi",
+    "question": "Aplikasi apa yang pertama kali dibuka saat koneksi internet baru nyala?",
+    "answers": [
+      {
+        "text": "WHATSAPP",
+        "points": 30,
+        "aliases": [
+          "wa",
+          "chat",
+          "pesan"
+        ]
+      },
+      {
+        "text": "INSTAGRAM",
+        "points": 19,
+        "aliases": [
+          "ig",
+          "insta"
+        ]
+      },
+      {
+        "text": "TIKTOK",
+        "points": 15,
+        "aliases": [
+          "tt",
+          "video pendek"
+        ]
+      },
+      {
+        "text": "YOUTUBE",
+        "points": 10,
+        "aliases": [
+          "yt",
+          "video"
+        ]
+      },
+      {
+        "text": "GAME ONLINE",
+        "points": 8,
+        "aliases": [
+          "game",
+          "ml",
+          "mobile legends",
+          "ff",
+          "pubg"
+        ]
+      },
+      {
+        "text": "MARKETPLACE",
+        "points": 7,
+        "aliases": [
+          "shopee",
+          "tokopedia",
+          "belanja online",
+          "olshop"
+        ]
+      },
+      {
+        "text": "X TWITTER",
+        "points": 6,
+        "aliases": [
+          "twitter",
+          "x",
+          "threads"
+        ]
+      },
+      {
+        "text": "EMAIL KERJA",
+        "points": 5,
+        "aliases": [
+          "email",
+          "gmail",
+          "slack",
+          "telegram"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q9",
+    "category": "Gaya Hidup",
+    "question": "Hadiah apa yang paling sering diberikan saat teman ulang tahun?",
+    "answers": [
+      {
+        "text": "KUE ULTAH",
+        "points": 24,
+        "aliases": [
+          "kue",
+          "roti",
+          "cake",
+          "brownies"
+        ]
+      },
+      {
+        "text": "BAJU KAOS",
+        "points": 18,
+        "aliases": [
+          "baju",
+          "kaos",
+          "kemeja",
+          "jaket",
+          "hoodie"
+        ]
+      },
+      {
+        "text": "PARFUM",
+        "points": 15,
+        "aliases": [
+          "minyak wangi",
+          "cologne"
+        ]
+      },
+      {
+        "text": "JAM TANGAN",
+        "points": 12,
+        "aliases": [
+          "jam",
+          "smartwatch"
+        ]
+      },
+      {
+        "text": "SEPATU TAS",
+        "points": 10,
+        "aliases": [
+          "sepatu",
+          "tas",
+          "dompet",
+          "sandal"
+        ]
+      },
+      {
+        "text": "VOUCHER UANG",
+        "points": 9,
+        "aliases": [
+          "uang",
+          "transfer",
+          "amplop",
+          "saldo",
+          "voucher"
+        ]
+      },
+      {
+        "text": "BUNGA COKLAT",
+        "points": 7,
+        "aliases": [
+          "bunga",
+          "coklat",
+          "cokelat",
+          "buket"
+        ]
+      },
+      {
+        "text": "MUG TUMBLER",
+        "points": 5,
+        "aliases": [
+          "gelas",
+          "tumbler",
+          "botol minum",
+          "skincare"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "category": "Olahraga & Sehat",
+    "question": "Alasan orang gagal konsisten diet padahal sudah niat dari Senin?",
+    "answers": [
+      {
+        "text": "GODAAN MAKAN",
+        "points": 28,
+        "aliases": [
+          "makanan enak",
+          "lapar",
+          "laper",
+          "gorengan",
+          "ngemil",
+          "godaan"
+        ]
+      },
+      {
+        "text": "DIAJAK TEMAN",
+        "points": 20,
+        "aliases": [
+          "teman",
+          "nongkrong",
+          "traktiran",
+          "makan bareng",
+          "bukber"
+        ]
+      },
+      {
+        "text": "MALAS",
+        "points": 14,
+        "aliases": [
+          "mager",
+          "malas olahraga",
+          "capek"
+        ]
+      },
+      {
+        "text": "STRES KERJA",
+        "points": 10,
+        "aliases": [
+          "stres",
+          "banyak pikiran",
+          "bosen",
+          "galau"
+        ]
+      },
+      {
+        "text": "MAHAL",
+        "points": 9,
+        "aliases": [
+          "biaya",
+          "makanan sehat mahal",
+          "hemat"
+        ]
+      },
+      {
+        "text": "LUPA NIAT",
+        "points": 7,
+        "aliases": [
+          "lupa",
+          "tidak sabar",
+          "besok aja"
+        ]
+      },
+      {
+        "text": "DISKON PROMO",
+        "points": 7,
+        "aliases": [
+          "promo",
+          "diskon",
+          "gofood",
+          "grabfood",
+          "shopeefood"
+        ]
+      },
+      {
+        "text": "CHEAT DAY",
+        "points": 5,
+        "aliases": [
+          "libur",
+          "akhir pekan",
+          "weekend",
+          "keluarga"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q11",
+    "category": "Wisata Indonesia",
+    "question": "Oleh-oleh khas daerah yang paling sering dibawa pulang saat liburan?",
+    "answers": [
+      {
+        "text": "KUE KHAS",
+        "points": 25,
+        "aliases": [
+          "bakpia",
+          "bika ambon",
+          "bolu",
+          "lapis",
+          "pempek",
+          "makanan"
+        ]
+      },
+      {
+        "text": "KAOS DAERAH",
+        "points": 20,
+        "aliases": [
+          "baju",
+          "kaos",
+          "batik",
+          "jogger",
+          "dagadu"
+        ]
+      },
+      {
+        "text": "GANTUNGAN",
+        "points": 15,
+        "aliases": [
+          "gantungan kunci",
+          "magnet",
+          "suvenir",
+          "souvenir"
+        ]
+      },
+      {
+        "text": "KERIPIK",
+        "points": 11,
+        "aliases": [
+          "kripik",
+          "snack",
+          "jajanan",
+          "dodol",
+          "pia"
+        ]
+      },
+      {
+        "text": "KOPI LOKAL",
+        "points": 9,
+        "aliases": [
+          "kopi",
+          "teh",
+          "minuman"
+        ]
+      },
+      {
+        "text": "BUAH TANGAN",
+        "points": 8,
+        "aliases": [
+          "buah",
+          "apel",
+          "salak",
+          "durian",
+          "mangga"
+        ]
+      },
+      {
+        "text": "SAMBAL KHAS",
+        "points": 7,
+        "aliases": [
+          "sambal",
+          "abon",
+          "bumbu",
+          "petis",
+          "terasi"
+        ]
+      },
+      {
+        "text": "KAIN TENUN",
+        "points": 5,
+        "aliases": [
+          "kain",
+          "songket",
+          "selendang",
+          "tas rotan",
+          "ukiran"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q12",
+    "category": "Kondangan",
+    "question": "Hal yang paling dicari tamu saat datang ke acara pernikahan?",
+    "answers": [
+      {
+        "text": "MAKANAN",
+        "points": 36,
+        "aliases": [
+          "makan",
+          "prasmanan",
+          "kambing guling",
+          "zuppa soup",
+          "bakso",
+          "es krim"
+        ]
+      },
+      {
+        "text": "FOTO BARENG",
+        "points": 17,
+        "aliases": [
+          "foto",
+          "photobooth",
+          "selfie",
+          "ngobrol"
+        ]
+      },
+      {
+        "text": "SOUVENIR",
+        "points": 12,
+        "aliases": [
+          "suvenir",
+          "hadiah",
+          "bingkisan"
+        ]
+      },
+      {
+        "text": "KETEMU TEMAN",
+        "points": 10,
+        "aliases": [
+          "teman",
+          "reuni",
+          "silaturahmi",
+          "sodara"
+        ]
+      },
+      {
+        "text": "PENGANTIN",
+        "points": 8,
+        "aliases": [
+          "salaman",
+          "ucapan selamat",
+          "pelaminan"
+        ]
+      },
+      {
+        "text": "JODOH",
+        "points": 7,
+        "aliases": [
+          "gebetan",
+          "pacar",
+          "kenalan"
+        ]
+      },
+      {
+        "text": "ES KRIM",
+        "points": 6,
+        "aliases": [
+          "dessert",
+          "pudding",
+          "buah",
+          "minuman"
+        ]
+      },
+      {
+        "text": "HIBURAN MUSIK",
+        "points": 4,
+        "aliases": [
+          "musik",
+          "band",
+          "lagu",
+          "nyanyi",
+          "dangdut",
+          "ac dingin"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q13",
+    "category": "Klasik Studio",
+    "question": "Sebutkan alasan utama orang suka begadang sampai tengah malam!",
+    "answers": [
+      {
+        "text": "MAIN HP",
+        "points": 25,
+        "aliases": [
+          "scroll",
+          "sosmed",
+          "tiktok",
+          "instagram",
+          "hp"
+        ]
+      },
+      {
+        "text": "MAIN GAME",
+        "points": 19,
+        "aliases": [
+          "game",
+          "mabar",
+          "push rank",
+          "ps"
+        ]
+      },
+      {
+        "text": "KERJA LEMBUR",
+        "points": 15,
+        "aliases": [
+          "kerja",
+          "tugas",
+          "deadline",
+          "skripsi",
+          "belajar"
+        ]
+      },
+      {
+        "text": "NONTON FILM",
+        "points": 12,
+        "aliases": [
+          "film",
+          "drakor",
+          "netflix",
+          "bola",
+          "series",
+          "youtube"
+        ]
+      },
+      {
+        "text": "INSOMNIA",
+        "points": 10,
+        "aliases": [
+          "susah tidur",
+          "overthinking",
+          "mikir",
+          "minum kopi"
+        ]
+      },
+      {
+        "text": "NONGKRONG",
+        "points": 8,
+        "aliases": [
+          "ngopi",
+          "ngobrol",
+          "teman",
+          "makan"
+        ]
+      },
+      {
+        "text": "SUASANA SEPI",
+        "points": 6,
+        "aliases": [
+          "tenang",
+          "nyaman",
+          "me time",
+          "sunyi"
+        ]
+      },
+      {
+        "text": "TIDUR SIANG",
+        "points": 5,
+        "aliases": [
+          "kebanyakan tidur siang",
+          "kopi",
+          "energi"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q14",
+    "category": "Belanja & Uang",
+    "question": "Apa yang langsung dibeli begitu gajian baru masuk ke rekening?",
+    "answers": [
+      {
+        "text": "BAYAR TAGIHAN",
+        "points": 28,
         "aliases": [
           "tagihan",
           "hutang",
+          "utang",
           "cicilan",
-          "listrik"
+          "listrik",
+          "kos",
+          "wifi"
         ]
       },
       {
-        "text": "TUANG ENAK",
+        "text": "MAKAN ENAK",
         "points": 20,
         "aliases": [
-          "makan enak",
-          "dahar",
-          "jajan"
+          "makan",
+          "self reward",
+          "jajan",
+          "traktir",
+          "restoran"
         ]
       },
       {
-        "text": "BALANJA BULANAN",
-        "points": 14,
+        "text": "BELANJA BULAN",
+        "points": 15,
         "aliases": [
-          "belanja",
           "sembako",
-          "pasar"
+          "kebutuhan",
+          "groceries",
+          "supermarket",
+          "beras"
         ]
       },
       {
-        "text": "NABUNG",
+        "text": "TABUNGAN",
         "points": 11,
         "aliases": [
-          "tabungan",
-          "celengan"
+          "nabung",
+          "investasi",
+          "emas",
+          "transfer orang tua"
         ]
       },
       {
-        "text": "MEULI BAJU",
+        "text": "BELI BAJU",
         "points": 8,
         "aliases": [
-          "baju",
-          "sapatu",
-          "acuk"
+          "checkout",
+          "shopee",
+          "sepatu",
+          "skincare",
+          "baju"
         ]
       },
       {
-        "text": "EUSI BENSIN",
+        "text": "ISI BENSIN",
         "points": 7,
         "aliases": [
           "bensin",
-          "bbm"
+          "bbm",
+          "kuota",
+          "pulsa"
         ]
       },
       {
-        "text": "KIRIM KOLOT",
+        "text": "KIRIM ORTU",
         "points": 6,
         "aliases": [
           "orang tua",
-          "kolot",
-          "indung"
+          "keluarga",
+          "sedekah",
+          "zakat",
+          "adik"
         ]
       },
       {
-        "text": "ULIN ULIN",
-        "points": 4,
+        "text": "NONTON HIBURAN",
+        "points": 5,
         "aliases": [
           "liburan",
-          "piknik",
-          "jalan jalan"
+          "bioskop",
+          "konser",
+          "langganan",
+          "netflix"
         ]
       }
     ]
@@ -1221,97 +2008,123 @@ QUESTIONS_DATA = [
 
 FAST_MONEY_SETS = [
   {
-    "id": "fm_su_1",
-    "title": "Set 1 — Basa Sunda",
+    "id": "fm1",
+    "title": "Set 1 — Klasik Nusantara",
     "questions": [
       {
-        "id": "fm_su_1_1",
-        "question": "Inuman haneut naon nu ngeunah pas hujan?",
+        "id": "fm1_1",
+        "question": "Sebutkan minuman panas favorit saat hujan turun!",
         "answers": [
           {
             "text": "KOPI",
             "points": 34,
             "aliases": [
-              "kopi hideung"
+              "kopi hitam",
+              "kopi susu",
+              "tubruk"
             ]
           },
           {
-            "text": "TEH HANEUT",
-            "points": 26,
+            "text": "TEH HANGAT",
+            "points": 28,
             "aliases": [
               "teh",
-              "teh manis"
+              "teh manis",
+              "teh tawar"
             ]
           },
           {
-            "text": "BANDREK",
-            "points": 20,
+            "text": "WEDANG JAHE",
+            "points": 16,
             "aliases": [
+              "jahe",
+              "bandrek",
               "bajigur",
-              "jahe"
+              "sekoteng"
             ]
           },
           {
             "text": "COKLAT",
             "points": 12,
             "aliases": [
-              "coklat panas"
+              "coklat panas",
+              "cokelat",
+              "milo",
+              "susu coklat"
             ]
           },
           {
-            "text": "SUSU HANEUT",
-            "points": 8,
+            "text": "SUSU HANGAT",
+            "points": 10,
             "aliases": [
-              "susu"
+              "susu",
+              "stmc",
+              "jahe susu"
             ]
           }
         ]
       },
       {
-        "id": "fm_su_1_2",
-        "question": "Sebutkeun kota di Jawa Barat nu loba wisatana!",
+        "id": "fm1_2",
+        "question": "Sebutkan nama kota di Indonesia yang terkenal wisata kulinernya!",
         "answers": [
           {
             "text": "BANDUNG",
-            "points": 46,
-            "aliases": []
+            "points": 30,
+            "aliases": [
+              "bdg"
+            ]
           },
           {
-            "text": "BOGOR",
-            "points": 20,
-            "aliases": []
+            "text": "YOGYAKARTA",
+            "points": 28,
+            "aliases": [
+              "jogja",
+              "yogya",
+              "djogja"
+            ]
           },
           {
-            "text": "GARUT",
+            "text": "SEMARANG",
             "points": 14,
             "aliases": []
           },
           {
-            "text": "TASIKMALAYA",
+            "text": "SOLO",
             "points": 12,
             "aliases": [
-              "tasik"
+              "surakarta"
             ]
           },
           {
-            "text": "CIREBON",
-            "points": 8,
+            "text": "SURABAYA",
+            "points": 10,
             "aliases": [
-              "sukabumi"
+              "sby"
+            ]
+          },
+          {
+            "text": "PADANG",
+            "points": 6,
+            "aliases": [
+              "makassar",
+              "medan",
+              "palembang"
             ]
           }
         ]
       },
       {
-        "id": "fm_su_1_3",
-        "question": "Sabaraha jam alusna jalma sawawa saré unggal peuting?",
+        "id": "fm1_3",
+        "question": "Berapa jam ideal waktu tidur orang dewasa setiap malam?",
         "answers": [
           {
             "text": "8 JAM",
-            "points": 46,
+            "points": 42,
             "aliases": [
               "8",
-              "dalapan"
+              "delapan",
+              "delapan jam"
             ]
           },
           {
@@ -1319,50 +2132,50 @@ FAST_MONEY_SETS = [
             "points": 28,
             "aliases": [
               "7",
-              "tujuh"
+              "tujuh",
+              "tujuh jam"
             ]
           },
           {
             "text": "6 JAM",
-            "points": 16,
+            "points": 18,
             "aliases": [
               "6",
-              "genep"
+              "enam",
+              "enam jam"
             ]
           },
           {
             "text": "9 JAM",
-            "points": 6,
+            "points": 8,
             "aliases": [
-              "9"
+              "9",
+              "sembilan"
             ]
           },
           {
             "text": "5 JAM",
             "points": 4,
             "aliases": [
-              "5"
+              "5",
+              "lima"
             ]
           }
         ]
       },
       {
-        "id": "fm_su_1_4",
-        "question": "Buah naon anu kulitna koneng pas asak?",
+        "id": "fm1_4",
+        "question": "Sebutkan buah yang kulitnya berwarna kuning saat matang!",
         "answers": [
           {
-            "text": "CAU",
-            "points": 50,
-            "aliases": [
-              "pisang"
-            ]
+            "text": "PISANG",
+            "points": 48,
+            "aliases": []
           },
           {
             "text": "MANGGA",
-            "points": 22,
-            "aliases": [
-              "buah mangga"
-            ]
+            "points": 20,
+            "aliases": []
           },
           {
             "text": "NANAS",
@@ -1371,36 +2184,38 @@ FAST_MONEY_SETS = [
           },
           {
             "text": "LEMON",
-            "points": 8,
+            "points": 10,
             "aliases": [
-              "jeruk"
+              "jeruk",
+              "belimbing"
             ]
           },
           {
-            "text": "GEDANG",
-            "points": 6,
+            "text": "PEPAYA",
+            "points": 8,
             "aliases": [
-              "pepaya"
+              "melon",
+              "durian"
             ]
           }
         ]
       },
       {
-        "id": "fm_su_1_5",
-        "question": "Kelir mobil naon anu pangseringna katempo di jalan?",
+        "id": "fm1_5",
+        "question": "Sebutkan warna yang paling sering dipakai untuk mobil di jalanan!",
         "answers": [
           {
-            "text": "HIDEUNG",
+            "text": "HITAM",
             "points": 36,
             "aliases": [
-              "hitam"
+              "black"
             ]
           },
           {
-            "text": "BODAS",
+            "text": "PUTIH",
             "points": 32,
             "aliases": [
-              "putih"
+              "white"
             ]
           },
           {
@@ -1408,19 +2223,249 @@ FAST_MONEY_SETS = [
             "points": 16,
             "aliases": [
               "perak",
-              "kulawu"
+              "abu",
+              "abu abu"
             ]
           },
           {
-            "text": "BEUREUM",
+            "text": "MERAH",
             "points": 10,
             "aliases": [
-              "merah"
+              "red"
             ]
           },
           {
             "text": "BIRU",
             "points": 6,
+            "aliases": [
+              "blue"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fm2",
+    "title": "Set 2 — Harian & Santai",
+    "questions": [
+      {
+        "id": "fm2_1",
+        "question": "Sebutkan lauk pendamping yang hampir selalu ada bersama nasi goreng!",
+        "answers": [
+          {
+            "text": "TELUR",
+            "points": 40,
+            "aliases": [
+              "telor",
+              "ceplok",
+              "dadar"
+            ]
+          },
+          {
+            "text": "KERUPUK",
+            "points": 26,
+            "aliases": [
+              "krupuk",
+              "emping"
+            ]
+          },
+          {
+            "text": "AYAM SUWIR",
+            "points": 16,
+            "aliases": [
+              "ayam",
+              "sosis",
+              "bakso"
+            ]
+          },
+          {
+            "text": "TIMUN",
+            "points": 10,
+            "aliases": [
+              "acar",
+              "tomat"
+            ]
+          },
+          {
+            "text": "BAWANG GOR",
+            "points": 8,
+            "aliases": [
+              "bawang goreng",
+              "sambal"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fm2_2",
+        "question": "Sebutkan hewan yang sering dipelihara di rumah!",
+        "answers": [
+          {
+            "text": "KUCING",
+            "points": 46,
+            "aliases": [
+              "cat"
+            ]
+          },
+          {
+            "text": "ANJING",
+            "points": 24,
+            "aliases": [
+              "dog"
+            ]
+          },
+          {
+            "text": "IKAN",
+            "points": 14,
+            "aliases": [
+              "cupang",
+              "koi",
+              "akuarium"
+            ]
+          },
+          {
+            "text": "BURUNG",
+            "points": 10,
+            "aliases": [
+              "lovebird",
+              "kenari"
+            ]
+          },
+          {
+            "text": "HAMSTER",
+            "points": 6,
+            "aliases": [
+              "kelinci",
+              "kura kura"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fm2_3",
+        "question": "Sebutkan bagian tubuh yang paling sering pegal setelah kerja!",
+        "answers": [
+          {
+            "text": "PUNGGUNG",
+            "points": 34,
+            "aliases": [
+              "pinggang",
+              "belakang"
+            ]
+          },
+          {
+            "text": "LEHER",
+            "points": 26,
+            "aliases": [
+              "tengkuk"
+            ]
+          },
+          {
+            "text": "BAHU",
+            "points": 18,
+            "aliases": [
+              "pundak"
+            ]
+          },
+          {
+            "text": "KAKI",
+            "points": 14,
+            "aliases": [
+              "betis",
+              "telapak"
+            ]
+          },
+          {
+            "text": "MATA",
+            "points": 8,
+            "aliases": [
+              "kepala",
+              "tangan"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fm2_4",
+        "question": "Sebutkan benda yang wajib dibawa saat pergi ke pantai!",
+        "answers": [
+          {
+            "text": "KACAMATA",
+            "points": 32,
+            "aliases": [
+              "kacamata hitam",
+              "sunglasses"
+            ]
+          },
+          {
+            "text": "SUNSCREEN",
+            "points": 26,
+            "aliases": [
+              "sunblock",
+              "tabir surya"
+            ]
+          },
+          {
+            "text": "SANDAL",
+            "points": 18,
+            "aliases": [
+              "sendal",
+              "jepit"
+            ]
+          },
+          {
+            "text": "TOPI",
+            "points": 14,
+            "aliases": [
+              "baju ganti",
+              "handuk"
+            ]
+          },
+          {
+            "text": "KAMERA HP",
+            "points": 10,
+            "aliases": [
+              "hp",
+              "kamera",
+              "tikar"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fm2_5",
+        "question": "Sebutkan nama hari yang paling ditunggu pekerja kantoran!",
+        "answers": [
+          {
+            "text": "SABTU",
+            "points": 38,
+            "aliases": [
+              "weekend"
+            ]
+          },
+          {
+            "text": "JUMAT",
+            "points": 32,
+            "aliases": [
+              "tgif"
+            ]
+          },
+          {
+            "text": "MINGGU",
+            "points": 22,
+            "aliases": [
+              "ahad"
+            ]
+          },
+          {
+            "text": "SENIN",
+            "points": 5,
+            "aliases": []
+          },
+          {
+            "text": "KAMIS",
+            "points": 3,
             "aliases": []
           }
         ]
@@ -10056,9 +11101,12 @@ class FamiliadaGame:
             "animation": THEME_ANIMATION,
             "glow": THEME_GLOW,
             "language": THEME_LANGUAGE,
+            "version": THEME_VERSION,
         }
         self.language = normalize_language(THEME_LANGUAGE)
+        self.version = normalize_version(THEME_VERSION)
         self.theme["language"] = self.language
+        self.theme["version"] = self.version
 
         self.left_name = DEFAULT_LEFT_TEAM
         self.right_name = DEFAULT_RIGHT_TEAM
@@ -10149,7 +11197,14 @@ class FamiliadaGame:
             return
         self.q_idx = idx % len(self.questions)
         self.round_num = max(1, round_num)
-        self.multiplier = 1 if self.round_num <= 2 else (2 if self.round_num <= 4 else 3)
+        if self.round_num <= 2:
+            self.multiplier = 1
+        elif self.round_num <= 4:
+            self.multiplier = 2
+        elif self.round_num <= 6:
+            self.multiplier = 3
+        else:
+            self.multiplier = random.randint(4, 10)
         q = self.questions[self.q_idx]
         self.round_answers = build_round_answers(q["answers"])
         self.revealed = [False] * len(self.round_answers)
@@ -10161,7 +11216,8 @@ class FamiliadaGame:
         self.bank_awarded = False
         self.strike_flash = None
         self.screen_entered_at = time.perf_counter()
-        self.feedback = f"Soal #{self.q_idx + 1} / {len(self.questions)} — Ronde {self.round_num} ({len(self.round_answers)} jawaban, {self.multiplier}x)."
+        tag = "Random " if self.round_num >= 7 else ""
+        self.feedback = f"Soal #{self.q_idx + 1} / {len(self.questions)} — Ronde {self.round_num} ({len(self.round_answers)} jawaban, {tag}{self.multiplier}x)."
 
     @property
     def current_question(self) -> dict:
@@ -10232,6 +11288,20 @@ class FamiliadaGame:
         codes = [code for code, _, _, _, _, _ in BOARD_LANGUAGES]
         idx = codes.index(self.language) if self.language in codes else 0
         self.set_language(codes[(idx + 1) % len(codes)], update_title=True, update_data=True)
+
+    def set_version(self, ver: str) -> None:
+        norm = normalize_version(ver)
+        self.version = norm
+        self.theme["version"] = norm
+        for vcode, vlabel, vdesc in BOARD_VERSIONS:
+            if vcode == norm:
+                self.feedback = f"{vlabel}: {vdesc}"
+                return
+
+    def cycle_version(self) -> None:
+        codes = [code for code, _, _ in BOARD_VERSIONS]
+        idx = codes.index(self.version) if self.version in codes else 0
+        self.set_version(codes[(idx + 1) % len(codes)])
 
     def edit_answer_row(self, idx: int, text: Optional[str] = None, points: Optional[int] = None) -> None:
         if idx < 0 or idx >= len(self.round_answers):
@@ -10437,6 +11507,9 @@ class FamiliadaGame:
             has_custom_title = isinstance(data.get("theme"), dict) and bool(data["theme"].get("title"))
             has_custom_qs = isinstance(data.get("questions"), list) and len(data["questions"]) > 0
             self.set_language(saved_lang, update_title=not has_custom_title, update_data=not has_custom_qs)
+        saved_ver = self.theme.get("version")
+        if isinstance(saved_ver, str):
+            self.set_version(saved_ver)
         if isinstance(data.get("left_name"), str):
             self.left_name = data["left_name"].upper()[:15]
         if isinstance(data.get("right_name"), str):
@@ -10460,7 +11533,7 @@ class FamiliadaGame:
         self.q_idx = max(0, min(len(self.questions) - 1, int(data.get("q_idx", 0))))
         self.round_num = max(1, int(data.get("round_num", 1)))
         mult = int(data.get("multiplier", 1))
-        self.multiplier = mult if mult in (1, 2, 3) else 1
+        self.multiplier = mult if mult in range(1, 11) else 1
         self.bank_awarded = bool(data.get("bank_awarded", False))
 
         if isinstance(data.get("round_answers"), list) and len(data["round_answers"]) > 0:
@@ -10751,6 +11824,10 @@ def main() -> None:
                                 game.toggle_sfx_panel()
                             elif key == "cycle_lang":
                                 game.cycle_language()
+                            elif key == "cycle_ver":
+                                game.cycle_version()
+                            elif key.startswith("ver_"):
+                                game.set_version(key.replace("ver_", "", 1))
                             elif key.startswith("lang_"):
                                 game.set_language(key.replace("lang_", "", 1))
                             elif key == "font_pick":
@@ -10819,7 +11896,7 @@ def main() -> None:
                             elif key == "add_row":
                                 game.add_answer_row()
                             elif key == "mult_cycle":
-                                game.multiplier = 1 if game.multiplier == 3 else game.multiplier + 1
+                                game.multiplier = 1 if game.multiplier >= 10 else game.multiplier + 1
                             elif key == "clear_strikes":
                                 game.left_strikes = 0
                                 game.right_strikes = 0
@@ -10934,32 +12011,8 @@ def main() -> None:
                             game.input_text += event.unicode
 
         # -------------------------------------------------------------------
-        # Gambar Papan LED
+        # Gambar Papan LED (3 Versi: v1 Klasik, v2 Oval Perak, v3 Merah-Biru)
         # -------------------------------------------------------------------
-        screen.fill(led_bg)
-        pad_x = w * 0.025
-        pad_y = board_area_h * 0.04
-        avail_w = w - pad_x * 2
-        avail_h = board_area_h - pad_y * 2
-
-        pitch_y_ratio = 1.26
-        total_v_pitches = 1.28 + 0.34 + 1.0 + 0.36 + BOARD_ROWS
-        cell_px = min(avail_w / TOP_TOTAL_COLS, avail_h / (total_v_pitches * pitch_y_ratio))
-        cell_py = cell_px * pitch_y_ratio
-        mod_w = cell_px * 0.86
-        mod_h = cell_py * 0.86
-
-        grid_w = TOP_TOTAL_COLS * cell_px
-        origin_x = (w - grid_w) / 2.0
-        origin_y = (board_area_h - total_v_pitches * cell_py) / 2.0
-
-        score_y = origin_y
-        score_h = mod_h * 1.18
-        team_y = score_y + cell_py * (1.28 + 0.34)
-        board_y = team_y + cell_py * (1.0 + 0.36)
-        board_x = origin_x + BOARD_OFFSET_X * cell_px
-
-        # Top Scores (Left 4, Center 4 BIG, Right 4 — max 9999)
         if game.screen_mode == "OPENING":
             l_str, c_str, r_str = "    ", "    ", "    "
         elif game.screen_mode == "FAST_MONEY":
@@ -10971,55 +12024,246 @@ def main() -> None:
             c_str = f"{min(9999, game.round_bank):>4}"
             r_str = f"{min(9999, game.right_score):>4}"
 
-        for i in range(4):
-            urgent = game.screen_mode == "FAST_MONEY" and 0 < game.fm_timer <= 5 and int(now * 4.5) % 2 == 0
-            draw_char_module(
-                screen, origin_x + i * cell_px, score_y, mod_w, score_h, l_str[i],
-                led_flash if urgent else led_on, led_off, led_hot, 1.0, game.font_mgr
-            )
-
-        c_px = cell_px * 1.18
-        c_mw = mod_w * 1.18
-        c_mh = score_h * 1.1
-        c_start_x = origin_x + (grid_w - c_px * 4) / 2.0
-        c_top_y = score_y - (c_mh - score_h) * 0.25
-        for i in range(4):
-            draw_char_module(screen, c_start_x + i * c_px, c_top_y, c_mw, c_mh, c_str[i], led_on, led_off, led_hot, 1.0, game.font_mgr)
-
-        for i in range(4):
-            draw_char_module(
-                screen, origin_x + (TOP_TOTAL_COLS - 4 + i) * cell_px, score_y, mod_w, score_h, r_str[i],
-                led_on, led_off, led_hot, 1.0, game.font_mgr
-            )
-
-        # Team Names Row
+        urgent = game.screen_mode == "FAST_MONEY" and 0 < game.fm_timer <= 5 and int(now * 4.5) % 2 == 0
         l_name = game.left_name[:15]
         r_name = game.right_name[:15]
-        team_chars = [" "] * TOP_TOTAL_COLS
-        for i, ch in enumerate(l_name):
-            team_chars[i] = ch
-        for i, ch in enumerate(r_name):
-            team_chars[TOP_TOTAL_COLS - len(r_name) + i] = ch
 
-        pulse = 0.88 + 0.12 * math.sin(now * 6.5) if game.screen_mode == "GAMEPLAY" else 1.0
-        for c in range(TOP_TOTAL_COLS):
-            is_active = game.screen_mode == "GAMEPLAY" and (
-                (game.active_team == "left" and c < len(l_name))
-                or (game.active_team == "right" and c >= TOP_TOTAL_COLS - len(r_name))
-            )
-            draw_char_module(
-                screen,
-                origin_x + c * cell_px,
-                team_y,
-                mod_w,
-                mod_h,
-                team_chars[c],
-                led_flash if is_active else led_on,
-                led_off,
-                led_hot,
-                pulse if is_active else 1.0,
-                game.font_mgr,
-            )
+        def draw_h_grad(surf, rect_t, c_stops):
+            rx, ry, rw, rh = rect_t
+            if rw <= 0 or rh <= 0:
+                return
+            strip = pygame.Surface((256, 1))
+            for px in range(256):
+                t = px / 255.0
+                for si in range(len(c_stops) - 1):
+                    t0, c0 = c_stops[si]
+                    t1, c1 = c_stops[si + 1]
+                    if t <= t1:
+                        u = 0.0 if t1 == t0 else (t - t0) / (t1 - t0)
+                        col = (
+                            int(c0[0] + (c1[0] - c0[0]) * u),
+                            int(c0[1] + (c1[1] - c0[1]) * u),
+                            int(c0[2] + (c1[2] - c0[2]) * u),
+                        )
+                        strip.set_at((px, 0), col)
+                        break
+            surf.blit(pygame.transform.smoothscale(strip, (int(rw), int(rh))), (int(rx), int(ry)))
+
+        def draw_framed_score_box(bx_f, by_f, bw_f, bh_f, s_text, border_col, radius_i, active_side=False, is_urg=False):
+            br = pygame.Rect(int(bx_f), int(by_f), int(bw_f), int(bh_f))
+            pygame.draw.rect(screen, (7, 7, 7), br, border_radius=radius_i)
+            pygame.draw.rect(screen, led_on if active_side else border_col, br, width=2, border_radius=radius_i)
+            pbx = bw_f * 0.08
+            pby = bh_f * 0.14
+            in_w = bw_f - pbx * 2
+            in_h = bh_f - pby * 2
+            spx = in_w / 4.0
+            smw = spx * 0.86
+            sx0 = bx_f + pbx + (spx - smw) / 2.0
+            sy0 = by_f + pby
+            for i in range(4):
+                draw_char_module(
+                    screen, sx0 + i * spx, sy0, smw, in_h, s_text[i],
+                    led_flash if is_urg else led_on, led_off, led_hot, 1.0, game.font_mgr
+                )
+
+        if game.version == "v2":
+            # Versi 2: Oval Perak (Studio Pink Wall + Metallic Segmented Oval)
+            draw_h_grad(screen, (0, 0, w, board_area_h), [(0.0, (243, 78, 124)), (0.5, (232, 61, 110)), (1.0, (220, 51, 99))])
+            deck_h = int(board_area_h * 0.055)
+            pygame.draw.rect(screen, (235, 224, 219), (0, board_area_h - deck_h, w, deck_h))
+
+            outer_w = w * 0.945
+            outer_h = board_area_h * 0.90
+            outer_x = (w - outer_w) / 2.0
+            outer_y = board_area_h * 0.042
+            outer_r = int(outer_h * 0.49)
+            ring_t = min(w * 0.095, board_area_h * 0.145)
+
+            outer_rect = pygame.Rect(int(outer_x), int(outer_y), int(outer_w), int(outer_h))
+            pygame.draw.rect(screen, (72, 68, 65), outer_rect, border_radius=outer_r)
+            pygame.draw.rect(screen, (250, 250, 252), outer_rect, width=max(2, int(board_area_h * 0.006)), border_radius=outer_r)
+
+            inner_x = outer_x + ring_t
+            inner_y = outer_y + ring_t * 0.88
+            inner_w = outer_w - ring_t * 2
+            inner_h = outer_h - ring_t * 1.76
+            inner_r = int(inner_h * 0.48)
+            inner_rect = pygame.Rect(int(inner_x), int(inner_y), int(inner_w), int(inner_h))
+            pygame.draw.rect(screen, (176, 178, 172), inner_rect, border_radius=inner_r)
+            pygame.draw.rect(screen, (255, 255, 255), inner_rect, width=max(3, int(board_area_h * 0.009)), border_radius=inner_r)
+
+            max_bw = inner_w * 0.74
+            max_bh = inner_h * 0.72
+            pitch_y_ratio = 1.24
+            cell_px = min(max_bw / BOARD_COLS, max_bh / (BOARD_ROWS * pitch_y_ratio))
+            cell_py = cell_px * pitch_y_ratio
+            mod_w = cell_px * 0.86
+            mod_h = cell_py * 0.86
+            mat_w = BOARD_COLS * cell_px
+            mat_h = BOARD_ROWS * cell_py
+            board_x = (w - mat_w) / 2.0
+            board_y = inner_y + (inner_h * 0.90 - mat_h) / 2.0
+
+            bpx = cell_px * 0.52
+            bpy = cell_py * 0.38
+            pygame.draw.rect(screen, (12, 12, 10), (int(board_x - bpx), int(board_y - bpy), int(mat_w + bpx * 2), int(mat_h + bpy * 2)), border_radius=4)
+
+            sbox_w = min(outer_w * 0.145, ring_t * 1.48)
+            sbox_h = sbox_w * 0.44
+            top_bx = (w - sbox_w) / 2.0
+            top_by = outer_y + ring_t * 0.48 - sbox_h * 0.5
+            left_bx = outer_x + ring_t * 0.06
+            right_bx = outer_x + outer_w - ring_t * 0.06 - sbox_w
+            side_by = outer_y + outer_h / 2.0 - sbox_h / 2.0
+
+            draw_framed_score_box(top_bx, top_by, sbox_w, sbox_h, c_str, (220, 220, 215), 3, False, False)
+            draw_framed_score_box(left_bx, side_by, sbox_w, sbox_h, l_str, (220, 220, 215), 3, game.screen_mode == "GAMEPLAY" and game.active_team == "left", urgent)
+            draw_framed_score_box(right_bx, side_by, sbox_w, sbox_h, r_str, (220, 220, 215), 3, game.screen_mode == "GAMEPLAY" and game.active_team == "right", False)
+            if game.screen_mode != "OPENING":
+                lc_s = ui_font_small.render(l_name, True, led_on if (game.screen_mode == "GAMEPLAY" and game.active_team == "left") else (255, 255, 255))
+                rc_s = ui_font_small.render(r_name, True, led_on if (game.screen_mode == "GAMEPLAY" and game.active_team == "right") else (255, 255, 255))
+                screen.blit(lc_s, (int(left_bx + (sbox_w - lc_s.get_width()) / 2), int(side_by + sbox_h + 5)))
+                screen.blit(rc_s, (int(right_bx + (sbox_w - rc_s.get_width()) / 2), int(side_by + sbox_h + 5)))
+
+        elif game.version == "v3":
+            # Versi 3: Merah-Biru (Red-to-Blue Gradient Studio Board)
+            draw_h_grad(screen, (0, 0, w, board_area_h), [
+                (0.0, (217, 56, 50)),
+                (0.28, (159, 35, 44)),
+                (0.50, (43, 27, 50)),
+                (0.72, (29, 76, 143)),
+                (1.0, (43, 130, 218)),
+            ])
+            track_top = int(board_area_h * 0.045)
+            track_r = int(min(w * 0.14, board_area_h * 0.24))
+            pygame.draw.rect(screen, (6, 6, 8), (int(-track_r * 0.5 + w * 0.015), track_top, int(w + track_r - w * 0.03), int(board_area_h * 0.96)), border_radius=track_r)
+            band_t = int(min(w * 0.036, board_area_h * 0.072))
+            cav_rect = (int(-track_r * 0.5 + w * 0.015 + band_t), track_top + band_t, int(w + track_r - w * 0.03 - band_t * 2), int(board_area_h * 0.96 - band_t * 1.4))
+            draw_h_grad(screen, (max(0, cav_rect[0]), cav_rect[1], min(w, cav_rect[2]), cav_rect[3]), [
+                (0.0, (200, 52, 48)),
+                (0.32, (125, 30, 43)),
+                (0.50, (25, 20, 38)),
+                (0.68, (23, 66, 125)),
+                (1.0, (38, 120, 208)),
+            ])
+            for i in range(4):
+                sy_sl = int(board_area_h * (0.815 + i * 0.036))
+                pygame.draw.rect(screen, (12, 12, 18), (int(w * 0.08), sy_sl, int(w * 0.84), max(2, int(board_area_h * 0.012))))
+
+            max_bw = w * 0.61
+            max_bh = board_area_h * 0.53
+            pitch_y_ratio = 1.24
+            cell_px = min(max_bw / BOARD_COLS, max_bh / (BOARD_ROWS * pitch_y_ratio))
+            cell_py = cell_px * pitch_y_ratio
+            mod_w = cell_px * 0.86
+            mod_h = cell_py * 0.86
+            mat_w = BOARD_COLS * cell_px
+            mat_h = BOARD_ROWS * cell_py
+            board_x = (w - mat_w) / 2.0
+            board_y = board_area_h * 0.51 - mat_h / 2.0
+
+            bpx = cell_px * 0.55
+            bpy = cell_py * 0.42
+            bx_r = board_x - bpx
+            by_r = board_y - bpy
+            bw_r = mat_w + bpx * 2
+            bh_r = mat_h + bpy * 2
+            b_rect = pygame.Rect(int(bx_r), int(by_r), int(bw_r), int(bh_r))
+            pygame.draw.rect(screen, (5, 5, 7), b_rect, border_radius=10)
+            pygame.draw.rect(screen, (222, 232, 246), b_rect, width=2, border_radius=10)
+
+            top_bw = min(w * 0.145, bw_r * 0.24)
+            top_bh = top_bw * 0.56
+            top_bx = (w - top_bw) / 2.0
+            top_by = max(board_area_h * 0.028, by_r - top_bh - board_area_h * 0.02)
+
+            side_space = bx_r - w * 0.025
+            side_bw = min(w * 0.138, side_space * 0.86)
+            side_bh = side_bw * 0.48
+            left_bx = bx_r - (side_space - side_bw) / 2.0 - side_bw
+            right_bx = bx_r + bw_r + (side_space - side_bw) / 2.0
+            side_by = by_r + bh_r * 0.5 - side_bh / 2.0
+
+            draw_framed_score_box(top_bx, top_by, top_bw, top_bh, c_str, (226, 236, 248), 7, False, False)
+            draw_framed_score_box(left_bx, side_by, side_bw, side_bh, l_str, (226, 236, 248), 7, game.screen_mode == "GAMEPLAY" and game.active_team == "left", urgent)
+            draw_framed_score_box(right_bx, side_by, side_bw, side_bh, r_str, (226, 236, 248), 7, game.screen_mode == "GAMEPLAY" and game.active_team == "right", False)
+            if game.screen_mode != "OPENING":
+                lc_s = ui_font_small.render(l_name, True, led_on if (game.screen_mode == "GAMEPLAY" and game.active_team == "left") else (255, 235, 235))
+                rc_s = ui_font_small.render(r_name, True, led_on if (game.screen_mode == "GAMEPLAY" and game.active_team == "right") else (230, 242, 255))
+                screen.blit(lc_s, (int(left_bx + (side_bw - lc_s.get_width()) / 2), int(side_by + side_bh + 6)))
+                screen.blit(rc_s, (int(right_bx + (side_bw - rc_s.get_width()) / 2), int(side_by + side_bh + 6)))
+
+        else:
+            # Versi 1: Klasik (Full-Black LED Bezel)
+            screen.fill(led_bg)
+            pad_x = w * 0.025
+            pad_y = board_area_h * 0.04
+            avail_w = w - pad_x * 2
+            avail_h = board_area_h - pad_y * 2
+
+            pitch_y_ratio = 1.26
+            total_v_pitches = 1.28 + 0.34 + 1.0 + 0.36 + BOARD_ROWS
+            cell_px = min(avail_w / TOP_TOTAL_COLS, avail_h / (total_v_pitches * pitch_y_ratio))
+            cell_py = cell_px * pitch_y_ratio
+            mod_w = cell_px * 0.86
+            mod_h = cell_py * 0.86
+
+            grid_w = TOP_TOTAL_COLS * cell_px
+            origin_x = (w - grid_w) / 2.0
+            origin_y = (board_area_h - total_v_pitches * cell_py) / 2.0
+
+            score_y = origin_y
+            score_h = mod_h * 1.18
+            team_y = score_y + cell_py * (1.28 + 0.34)
+            board_y = team_y + cell_py * (1.0 + 0.36)
+            board_x = origin_x + BOARD_OFFSET_X * cell_px
+
+            for i in range(4):
+                draw_char_module(
+                    screen, origin_x + i * cell_px, score_y, mod_w, score_h, l_str[i],
+                    led_flash if urgent else led_on, led_off, led_hot, 1.0, game.font_mgr
+                )
+
+            c_px = cell_px * 1.18
+            c_mw = mod_w * 1.18
+            c_mh = score_h * 1.1
+            c_start_x = origin_x + (grid_w - c_px * 4) / 2.0
+            c_top_y = score_y - (c_mh - score_h) * 0.25
+            for i in range(4):
+                draw_char_module(screen, c_start_x + i * c_px, c_top_y, c_mw, c_mh, c_str[i], led_on, led_off, led_hot, 1.0, game.font_mgr)
+
+            for i in range(4):
+                draw_char_module(
+                    screen, origin_x + (TOP_TOTAL_COLS - 4 + i) * cell_px, score_y, mod_w, score_h, r_str[i],
+                    led_on, led_off, led_hot, 1.0, game.font_mgr
+                )
+
+            team_chars = [" "] * TOP_TOTAL_COLS
+            for i, ch in enumerate(l_name):
+                team_chars[i] = ch
+            for i, ch in enumerate(r_name):
+                team_chars[TOP_TOTAL_COLS - len(r_name) + i] = ch
+
+            pulse = 0.88 + 0.12 * math.sin(now * 6.5) if game.screen_mode == "GAMEPLAY" else 1.0
+            for c in range(TOP_TOTAL_COLS):
+                is_active = game.screen_mode == "GAMEPLAY" and (
+                    (game.active_team == "left" and c < len(l_name))
+                    or (game.active_team == "right" and c >= TOP_TOTAL_COLS - len(r_name))
+                )
+                draw_char_module(
+                    screen,
+                    origin_x + c * cell_px,
+                    team_y,
+                    mod_w,
+                    mod_h,
+                    team_chars[c],
+                    led_flash if is_active else led_on,
+                    led_off,
+                    led_hot,
+                    pulse if is_active else 1.0,
+                    game.font_mgr,
+                )
 
         row_rects.clear()
         elapsed = max(0.0, now - game.screen_entered_at)
@@ -11254,6 +12498,7 @@ def main() -> None:
         bx = draw_btn("save_file", "Save File (Ctrl+S)", bx, by)
         bx += 6
         bx = draw_btn("cycle_lang", f"Bahasa: {game.language.upper()}", bx, by)
+        bx = draw_btn("cycle_ver", f"Versi: {game.version.upper()}", bx, by)
 
         if game.sfx_panel_open:
             # ---------------------------------------------------------------
