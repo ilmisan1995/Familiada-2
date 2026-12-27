@@ -57,21 +57,23 @@ THEME_TITLE = "FAMILY 100"
 THEME_SUBTITLE = ""
 THEME_LED_HEX = "#eeee36"
 THEME_OFF_HEX = "#262621"
-THEME_BG_HEX = "#0b0c0e"
-THEME_ANIMATION = "static"
+THEME_BG_HEX = "#000000"
+THEME_ANIMATION = "shimmer"
 THEME_GLOW = False
 THEME_LANGUAGE = "id"
-THEME_VERSION = "v2"
+THEME_VERSION = "v5"
 
 BOARD_VERSIONS = [
     ("v1", "Versi 1", "Klasik"),
     ("v2", "Versi 2", "Oval Perak"),
     ("v3", "Versi 3", "Merah-Biru"),
+    ("v4", "Versi 4", "Retro Blok"),
+    ("v5", "Versi 5", "Biru Klasik"),
 ]
 
 
 def normalize_version(ver: str) -> str:
-    if ver in ("v2", "v3"):
+    if ver in ("v2", "v3", "v4", "v5"):
         return ver
     return "v1"
 
@@ -643,6 +645,15 @@ FONT_5X7: Dict[str, List[str]] = {
     "#.#.#",
     ".#.#.",
     "#.#.#"
+  ],
+  "▓": [
+    "#####",
+    "#####",
+    "#####",
+    "#####",
+    "#####",
+    "#####",
+    "#####"
   ],
   "·": [
     ".....",
@@ -11700,10 +11711,8 @@ def draw_led_module(
 ) -> None:
     step_x = mw / MODULE_COLS
     step_y = mh / MODULE_ROWS
-    sq = max(1, int(min(step_x, step_y) * 0.78))
-    half_sq = sq // 2
-    inner_sq = max(1, int(sq * 0.48))
-    half_inner_sq = inner_sq // 2
+    radius = max(1, int(min(step_x, step_y) * 0.39))
+    inner_r = max(1, int(radius * 0.52))
 
     lit_color = (
         int(off_rgb[0] + (on_rgb[0] - off_rgb[0]) * alpha),
@@ -11716,12 +11725,12 @@ def draw_led_module(
         for dx in range(MODULE_COLS):
             cx = int(x + (dx + 0.5) * step_x)
             if lit_fn(dx, dy):
-                pygame.draw.rect(surface, lit_color, (cx - half_sq, cy - half_sq, sq, sq))
-                if alpha > 0.65 and inner_sq >= 1:
-                    pygame.draw.rect(surface, hot_rgb, (cx - half_inner_sq, cy - half_inner_sq, inner_sq, inner_sq))
+                pygame.draw.circle(surface, lit_color, (cx, cy), radius)
+                if alpha > 0.65 and inner_r >= 1:
+                    pygame.draw.circle(surface, hot_rgb, (cx, cy), inner_r)
             else:
                 if off_rgb != (0, 0, 0):
-                    pygame.draw.rect(surface, off_rgb, (cx - half_sq, cy - half_sq, sq, sq))
+                    pygame.draw.circle(surface, off_rgb, (cx, cy), radius)
 
 
 def draw_char_module(
@@ -11737,7 +11746,7 @@ def draw_char_module(
     alpha: float = 1.0,
     font_mgr: Optional[FontManager] = None,
 ) -> None:
-    # Selalu render karakter font di atas grid kotak kuning LED
+    # Selalu render karakter font di atas grid titik kuning & titik abu-abu LED
     glyph = font_mgr.get_glyph_pattern(ch) if font_mgr is not None else get_glyph(ch)
     draw_led_module(
         surface,
@@ -12194,6 +12203,115 @@ def main() -> None:
                 screen.blit(lc_s, (int(left_bx + (side_bw - lc_s.get_width()) / 2), int(side_by + side_bh + 6)))
                 screen.blit(rc_s, (int(right_bx + (side_bw - rc_s.get_width()) / 2), int(side_by + side_bh + 6)))
 
+        elif game.version == "v4":
+            # Versi 4: Retro Blok (Opryland07 Vintage Charcoal Grid + Block Bars)
+            screen.fill((25, 27, 24))
+            max_bw = w * 0.90
+            max_bh = board_area_h * 0.72
+            pitch_y_ratio = 1.24
+            cell_px = min(max_bw / BOARD_COLS, max_bh / (BOARD_ROWS * pitch_y_ratio))
+            cell_py = cell_px * pitch_y_ratio
+            mod_w = cell_px * 0.86
+            mod_h = cell_py * 0.86
+            mat_w = BOARD_COLS * cell_px
+            mat_h = BOARD_ROWS * cell_py
+            board_x = (w - mat_w) / 2.0
+            board_y = board_area_h * 0.56 - mat_h / 2.0
+
+            bpx = cell_px * 0.60
+            bpy = cell_py * 0.40
+            bx_r = board_x - bpx
+            by_r = board_y - bpy
+            bw_r = mat_w + bpx * 2
+            bh_r = mat_h + bpy * 2
+            pygame.draw.rect(screen, (32, 34, 30), (int(bx_r), int(by_r), int(bw_r), int(bh_r)))
+            pygame.draw.rect(screen, (56, 59, 52), (int(bx_r), int(by_r), int(bw_r), int(bh_r)), width=2)
+
+            top_bar_h = max(board_area_h * 0.115, by_r - board_area_h * 0.03)
+            top_bar_y = max(board_area_h * 0.015, by_r - top_bar_h - 2)
+            top_bar_w = bw_r * 0.62
+            top_bar_x = (w - top_bar_w) / 2.0
+            pygame.draw.rect(screen, (59, 61, 55), (int(top_bar_x), int(top_bar_y), int(top_bar_w), int(top_bar_h)))
+            pygame.draw.rect(screen, (108, 111, 102), (int(top_bar_x), int(top_bar_y), int(top_bar_w), int(top_bar_h)), width=2)
+
+            sbox_h = top_bar_h * 0.72
+            sbox_w = min(top_bar_w * 0.25, sbox_h * 2.45)
+            sbox_y = top_bar_y + (top_bar_h - sbox_h) / 2.0
+            c_bx = (w - sbox_w) / 2.0
+            l_bx = top_bar_x + top_bar_w * 0.05
+            r_bx = top_bar_x + top_bar_w - top_bar_w * 0.05 - sbox_w
+
+            draw_framed_score_box(l_bx, sbox_y, sbox_w, sbox_h, l_str, (106, 110, 100), 2, game.screen_mode == "GAMEPLAY" and game.active_team == "left", urgent)
+            draw_framed_score_box(c_bx, sbox_y, sbox_w, sbox_h, c_str, (132, 136, 125), 2, False, False)
+            draw_framed_score_box(r_bx, sbox_y, sbox_w, sbox_h, r_str, (106, 110, 100), 2, game.screen_mode == "GAMEPLAY" and game.active_team == "right", False)
+
+            for r_g in range(BOARD_ROWS):
+                for c_g in range(BOARD_COLS):
+                    pygame.draw.rect(screen, (45, 48, 42), (int(board_x + c_g * cell_px), int(board_y + r_g * cell_py), int(mod_w), int(mod_h)), width=1)
+
+            if game.screen_mode != "OPENING":
+                lc_s = ui_font_small.render(l_name, True, led_on if (game.screen_mode == "GAMEPLAY" and game.active_team == "left") else (220, 224, 205))
+                rc_s = ui_font_small.render(r_name, True, led_on if (game.screen_mode == "GAMEPLAY" and game.active_team == "right") else (220, 224, 205))
+                screen.blit(lc_s, (int(l_bx + (sbox_w - lc_s.get_width()) / 2), int(by_r + bh_r + 5)))
+                screen.blit(rc_s, (int(r_bx + (sbox_w - rc_s.get_width()) / 2), int(by_r + bh_r + 5)))
+
+        elif game.version == "v5":
+            # Versi 5: Biru Klasik (Classic Royal Blue Rectangular Board)
+            draw_h_grad(screen, (0, 0, w, board_area_h), [(0.0, (0, 104, 240)), (0.5, (0, 95, 226)), (1.0, (0, 78, 196))])
+            bev = max(4, int(board_area_h * 0.012))
+            pygame.draw.line(screen, (71, 155, 255), (0, 0), (w, 0), bev)
+            pygame.draw.line(screen, (71, 155, 255), (0, 0), (0, board_area_h), bev)
+            pygame.draw.line(screen, (0, 50, 133), (0, board_area_h - 1), (w, board_area_h - 1), bev)
+            pygame.draw.line(screen, (0, 50, 133), (w - 1, 0), (w - 1, board_area_h), bev)
+
+            max_bw = w * 0.65
+            max_bh = board_area_h * 0.64
+            pitch_y_ratio = 1.24
+            cell_px = min(max_bw / BOARD_COLS, max_bh / (BOARD_ROWS * pitch_y_ratio))
+            cell_py = cell_px * pitch_y_ratio
+            mod_w = cell_px * 0.86
+            mod_h = cell_py * 0.86
+            mat_w = BOARD_COLS * cell_px
+            mat_h = BOARD_ROWS * cell_py
+            board_x = (w - mat_w) / 2.0
+            board_y = board_area_h * 0.525 - mat_h / 2.0
+
+            bpx = cell_px * 0.42
+            bpy = cell_py * 0.34
+            bx_r = board_x - bpx
+            by_r = board_y - bpy
+            bw_r = mat_w + bpx * 2
+            bh_r = mat_h + bpy * 2
+            pygame.draw.rect(screen, (0, 0, 0), (int(bx_r), int(by_r), int(bw_r), int(bh_r)))
+            pygame.draw.rect(screen, (0, 44, 120), (int(bx_r), int(by_r), int(bw_r), int(bh_r)), width=max(2, int(board_area_h * 0.006)))
+
+            for r_g in range(BOARD_ROWS + 1):
+                gy = int(board_y + r_g * cell_py - cell_py * 0.07)
+                pygame.draw.line(screen, (27, 29, 25), (int(board_x - 2), gy), (int(board_x + mat_w + 2), gy), 1)
+            for c_g in range(BOARD_COLS + 1):
+                gx = int(board_x + c_g * cell_px - cell_px * 0.07)
+                pygame.draw.line(screen, (27, 29, 25), (gx, int(board_y - 2)), (gx, int(board_y + mat_h + 2)), 1)
+
+            side_space = bx_r - w * 0.018
+            side_bw = min(w * 0.145, side_space * 0.88)
+            side_bh = side_bw * 0.48
+            left_bx = bx_r - (side_space - side_bw) / 2.0 - side_bw
+            right_bx = bx_r + bw_r + (side_space - side_bw) / 2.0
+            side_by = by_r + bh_r * 0.5 - side_bh / 2.0
+            top_bw = side_bw * 1.04
+            top_bh = min(side_bh * 1.05, max(28, by_r - board_area_h * 0.036))
+            top_bx = (w - top_bw) / 2.0
+            top_by = max(board_area_h * 0.018, (by_r - top_bh) / 2.0)
+
+            draw_framed_score_box(top_bx, top_by, top_bw, top_bh, c_str, (0, 42, 116), 2, False, False)
+            draw_framed_score_box(left_bx, side_by, side_bw, side_bh, l_str, (0, 42, 116), 2, game.screen_mode == "GAMEPLAY" and game.active_team == "left", urgent)
+            draw_framed_score_box(right_bx, side_by, side_bw, side_bh, r_str, (0, 42, 116), 2, game.screen_mode == "GAMEPLAY" and game.active_team == "right", False)
+            if game.screen_mode != "OPENING":
+                lc_s = ui_font_small.render(l_name, True, led_on if (game.screen_mode == "GAMEPLAY" and game.active_team == "left") else (235, 244, 255))
+                rc_s = ui_font_small.render(r_name, True, led_on if (game.screen_mode == "GAMEPLAY" and game.active_team == "right") else (235, 244, 255))
+                screen.blit(lc_s, (int(left_bx + (side_bw - lc_s.get_width()) / 2), int(side_by + side_bh + 6)))
+                screen.blit(rc_s, (int(right_bx + (side_bw - rc_s.get_width()) / 2), int(side_by + side_bh + 6)))
+
         else:
             # Versi 1: Klasik (Full-Black LED Bezel)
             screen.fill(led_bg)
@@ -12331,6 +12449,14 @@ def main() -> None:
                     if prog >= 0.85:
                         chars[row][23] = pts_s[0]
                         chars[row][24] = pts_s[1]
+                elif game.version == "v4":
+                    for k in range(16):
+                        chars[row][6 + k] = "▓"
+                        alphas[row][6 + k] = 0.56
+                    chars[row][23] = "▓"
+                    chars[row][24] = "▓"
+                    alphas[row][23] = 0.56
+                    alphas[row][24] = 0.56
                 else:
                     for k in range(13):
                         chars[row][6 + k] = "-"
